@@ -12,7 +12,7 @@ from urllib.parse import urlparse
 
 from common import read_rows, write_json, write_rows
 from prepare_seed import normalize
-from verify_behavior import infer_duration, wrap_html
+from verify_behavior import infer_timeline_duration, wrap_html
 
 STATE_PATH = Path("data/human_triage.json")
 
@@ -64,7 +64,7 @@ def load_items():
             "pixel_diff": r.get("pixel_diff"),
             "dom_in_bounds": r.get("dom_in_bounds"),
             "dom_motion_detected": r.get("dom_motion_detected"),
-            "duration": float(infer_duration(svg)),
+            "duration": float(infer_timeline_duration(svg)),
             "prompt": src["prompt"],
             "svg_orig": svg,
             "srcdoc_orig": wrap_html(svg),

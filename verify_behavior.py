@@ -610,6 +610,21 @@ def svg_policy(svg: str) -> List[str]:
 
 
 def infer_duration(svg: str) -> float:
+    """Return the verifier's existing bounded observation window."""
+    def seconds(value):
+        match = re.fullmatch(r"([0-9.]+)(ms|s)?", value.strip())
+        return float(match.group(1)) / (1000 if match.group(2) == "ms" else 1) if match else 0.0
+    ends = []
+    try:
+        for element in ET.fromstring(svg).iter():
+            if "dur" in element.attrib:
+                ends.append(seconds(element.attrib.get("begin", "0")) + seconds(element.attrib["dur"]))
+    except (ET.ParseError, ValueError, TypeError):
+        pass
+    return min(12.0, max([2.0] + ends))
+
+
+def infer_timeline_duration(svg: str) -> float:
     """Return a bounded SVG timeline length, resolving SMIL end and repeat events."""
     limit = 40.0
 

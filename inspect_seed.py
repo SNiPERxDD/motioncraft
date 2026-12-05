@@ -4,7 +4,7 @@ from html import escape
 from pathlib import Path
 from common import read_rows
 from prepare_seed import normalize
-from verify_behavior import infer_duration, wrap_html
+from verify_behavior import infer_timeline_duration, wrap_html
 
 
 def find_cached_sagoge():
@@ -89,7 +89,7 @@ def main():
             "dom_motion_detected": r.get("dom_motion_detected"),
             "prompt": src["prompt"],
             "svg": src["completion"],
-            "duration": infer_duration(src["completion"]),
+            "duration": infer_timeline_duration(src["completion"]),
         }
         if not r["passed"]:
             for iss in item["issues"]:

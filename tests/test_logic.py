@@ -13,7 +13,7 @@ from unittest.mock import Mock, patch
 import xml.etree.ElementTree as ET
 from common import digest, write_rows, read_rows
 from verify_behavior import (check_behavior_spec, check_tier1_dom, extract_svg, infer_duration,
-                             svg_policy, unwrap_angles, image_stats, max_frame_diff)
+                             infer_timeline_duration, svg_policy, unwrap_angles, image_stats, max_frame_diff)
 from pilot_procedural import build_clean_scenes
 from build_benchmark import make_case, FAMILIES
 from prepare_seed import normalize
@@ -47,8 +47,9 @@ class LogicTests(unittest.TestCase):
         self.assertEqual(infer_duration('<svg><animate begin="1s" dur="3s"/></svg>'),4)
     def test_duration_resolves_dependent_event_chains_to_40_seconds(self):
         chained='<svg><animate id="a" dur="5s" repeatCount="2"/><animate id="b" begin="a.end" dur="3s" repeatCount="3"/><animate id="c" begin="b.repeat(2)" dur="1s"/></svg>'
-        self.assertEqual(infer_duration(chained),19)
-        self.assertEqual(infer_duration('<svg><animate begin="35s" dur="10s"/></svg>'),40)
+        self.assertEqual(infer_timeline_duration(chained),19)
+        self.assertEqual(infer_timeline_duration('<svg><animate begin="35s" dur="10s"/></svg>'),40)
+        self.assertEqual(infer_duration(chained),5)
     def test_angle_unwrap(self):
         self.assertEqual(unwrap_angles([170,-170,-150]),[170,190,210])
     def test_translation_pass(self):
