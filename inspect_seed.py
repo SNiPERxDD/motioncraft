@@ -2,7 +2,6 @@ import json
 from collections import Counter
 from html import escape
 from pathlib import Path
-import xml.etree.ElementTree as ET
 from common import read_rows
 from prepare_seed import normalize
 from verify_behavior import infer_duration, wrap_html
@@ -15,30 +14,13 @@ def find_cached_sagoge():
     return hits[0]
 
 
-def loop_svg(code):
-    root = ET.fromstring(code)
-    namespace, separator, _ = root.tag.rpartition("}")
-    if namespace == "{http://www.w3.org/2000/svg":
-        ET.register_namespace("", "http://www.w3.org/2000/svg")
-        ET.register_namespace("xlink", "http://www.w3.org/1999/xlink")
-    style = ET.Element(f"{namespace}{separator}style" if separator else "style")
-    style.text = "* { animation-iteration-count: infinite !important; animation-play-state: running !important; }"
-    root.insert(0, style)
-    for element in root.iter():
-        if element.tag.split("}")[-1].lower() in {"animate", "animatetransform", "animatemotion", "set"}:
-            element.set("repeatCount", "indefinite")
-            element.attrib.pop("repeatDur", None)
-            element.attrib.pop("end", None)
-    return ET.tostring(root, encoding="unicode")
-
-
 def card_html(item, kind):
     badge_cls = "pass" if item["passed"] else "fail"
     badge_txt = "ACCEPTED" if item["passed"] else "REJECTED"
     duration = float(item.get("duration", 2.0))
     issues = item.get("issues") or []
     issue_str = "; ".join(issues) if issues else "Passed all checks"
-    srcdoc = escape(wrap_html(loop_svg(item["svg"])), quote=True)
+    srcdoc = escape(wrap_html(item["svg"]), quote=True)
     meta = (
         f"tier={escape(item.get('level', ''))} | "
         f"pixel_diff={item.get('pixel_diff', '-')} | "
@@ -56,12 +38,19 @@ def card_html(item, kind):
       <div class="grid">
         <div class="preview" data-duration="{duration:g}">
           <div class="frame-wrap">
-            <iframe sandbox srcdoc="{srcdoc}" loading="lazy" onload="startComet(this)"></iframe>
+            <iframe sandbox="allow-same-origin" srcdoc="{srcdoc}" loading="lazy" onload="setupTimeline(this)"></iframe>
             <svg class="comet-track" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
               <path class="comet-line" d="M2 2H98V98H2Z" pathLength="1000" />
             </svg>
           </div>
-          <button onclick="const f=this.previousElementSibling.querySelector('iframe'); f.srcdoc=f.srcdoc;">Replay</button>
+          <div class="timeline" data-duration="{duration:g}">
+            <button onclick="playTimeline(this)">Play</button>
+            <button onclick="pauseTimeline(this)">Pause</button>
+            <button onclick="replayTimeline(this)">Replay</button>
+            <label><input type="checkbox" checked> Loop</label>
+            <input type="range" min="0" max="{duration:g}" step="0.01" value="0" oninput="scrubTimeline(this)">
+            <output>0.00 / {duration:.2f}s</output>
+          </div>
         </div>
         <div class="info">
           <div class="prompt"><b>Prompt:</b><pre>{escape(item['prompt'])}</pre></div>
@@ -152,19 +141,65 @@ def main():
   .preview iframe{{width:260px;height:260px;border:1px solid #cbd5e1;border-radius:6px;background:#fff;display:block}}
   .comet-track{{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}}
   .comet-line{{fill:none;stroke:#22d3ee;stroke-width:2;stroke-linecap:round;stroke-dasharray:80 920;stroke-dashoffset:0;filter:drop-shadow(0 0 4px #06b6d4);opacity:0}}
-  @keyframes comet-loop{{to{{stroke-dashoffset:-1000;opacity:1}}}}
   .preview button{{margin-top:6px;padding:4px 10px;cursor:pointer}}
+  .timeline{{display:flex;gap:4px;align-items:center;flex-wrap:wrap;margin-top:6px;font-size:12px}}
+  .timeline input[type=range]{{width:100%}}
   pre{{white-space:pre-wrap;overflow-wrap:anywhere;background:#f8fafc;padding:8px;border-radius:6px;max-height:220px;overflow:auto;font-size:12px}}
   .hidden{{display:none}}
 </style>
 <script>
-function startComet(frame) {{
-  const preview = frame.closest('.preview');
-  const line = frame.parentElement.querySelector('.comet-line');
-  line.style.animation = 'none';
-  void line.getBoundingClientRect();
-  line.style.animation = 'comet-loop ' + preview.dataset.duration + 's linear infinite';
-  line.style.opacity = '1';
+function setupTimeline(frame) {{
+  const doc = frame.contentDocument;
+  const svg = doc && doc.querySelector('svg');
+  if (!svg) return;
+  const timeline = frame.closest('.preview').querySelector('.timeline');
+  const player = {{doc, svg, timeline, frame, duration:Number(timeline.dataset.duration), time:0, playing:false, last:0}};
+  frame._player = player;
+  setTimeline(player, 0);
+  playTimeline(frame);
+}}
+function setTimeline(player, time) {{
+  player.time = Math.max(0, Math.min(player.duration, time));
+  player.svg.pauseAnimations();
+  player.svg.setCurrentTime(player.time);
+  player.doc.getAnimations().forEach(animation => {{ animation.pause(); animation.currentTime = player.time * 1000; }});
+  const slider = player.timeline.querySelector('input[type=range]');
+  slider.value = player.time;
+  player.timeline.querySelector('output').value = player.time.toFixed(2) + ' / ' + player.duration.toFixed(2) + 's';
+  const comet = player.frame.parentElement.querySelector('.comet-line');
+  comet.style.strokeDashoffset = -1000 * player.time / player.duration;
+  comet.style.opacity = '1';
+}}
+function playTimeline(button) {{
+  const frame = button.tagName === 'IFRAME' ? button : button.closest('.preview').querySelector('iframe');
+  const player = frame._player;
+  if (!player || player.playing) return;
+  player.playing = true;
+  player.last = performance.now();
+  requestAnimationFrame(now => tickTimeline(player, now));
+}}
+function tickTimeline(player, now) {{
+  if (!player.playing) return;
+  let time = player.time + (now - player.last) / 1000;
+  player.last = now;
+  if (time >= player.duration) {{
+    if (player.timeline.querySelector('input[type=checkbox]').checked) time = 0;
+    else {{ time = player.duration; player.playing = false; }}
+  }}
+  setTimeline(player, time);
+  if (player.playing) requestAnimationFrame(next => tickTimeline(player, next));
+}}
+function pauseTimeline(button) {{
+  const player = button.closest('.preview').querySelector('iframe')._player;
+  if (player) player.playing = false;
+}}
+function replayTimeline(button) {{
+  const player = button.closest('.preview').querySelector('iframe')._player;
+  if (player) {{ player.playing = false; setTimeline(player, 0); playTimeline(button); }}
+}}
+function scrubTimeline(slider) {{
+  const player = slider.closest('.timeline').parentElement.querySelector('iframe')._player;
+  if (player) {{ player.playing = false; setTimeline(player, Number(slider.value)); }}
 }}
 </script>
 <h1>MotionCraft Seed Inspection</h1>

@@ -37,6 +37,39 @@ def wait_import(c, dataset_id, timeout):
         time.sleep(5)
     raise TimeoutError("Import pending; resume using the saved dataset ID.")
 
+def export_status(c, dataset_id, wait=False, timeout=1800):
+    deadline = time.monotonic() + timeout
+    while True:
+        status = c.datasets.get(dataset_id)
+        state = getattr(status, "status", None)
+        if state == "succeeded":
+            return status
+        if state == "failed":
+            raise RuntimeError(f"Dataset export unavailable: job {dataset_id} failed.")
+        if state not in {"pending", "running"}:
+            raise RuntimeError(f"Dataset export unavailable: unexpected status {state!r}.")
+        if not wait:
+            raise RuntimeError(f"Dataset export unavailable: job is {state}; pass --wait to poll.")
+        if time.monotonic() >= deadline:
+            raise TimeoutError(f"Dataset export still {state} after {timeout}s.")
+        time.sleep(min(5, max(0, deadline - time.monotonic())))
+
+def invent_dataset_id(job):
+    dataset_id = getattr(job, "id", None) or getattr(job, "dataset_id", None)
+    if dataset_id is None:
+        raise RuntimeError("Invent launched but the SDK response contained no dataset ID.")
+    return dataset_id
+
+def wait_evaluation(c, dataset_id, timeout=120, interval=5):
+    deadline = time.monotonic() + timeout
+    while True:
+        evaluation = c.datasets.get_evaluation(dataset_id)
+        if getattr(evaluation, "status", None) in {"succeeded", "failed", "skipped"}:
+            return model_dict(evaluation)
+        if time.monotonic() >= deadline:
+            raise TimeoutError(f"Evaluation for {dataset_id} did not finish within {timeout}s.")
+        time.sleep(min(interval, max(0, deadline - time.monotonic())))
+
 def quote_guard(quote, max_credits):
     info = model_dict(quote)
     print("Estimate:", info, flush=True)
@@ -57,6 +90,7 @@ def main():
     p.add_argument("--timeout", type=int, default=1800)
     p.add_argument("--dataset-id", help="Resume or inspect a specific job")
     p.add_argument("--kind", choices=["adapt", "invent"], default="adapt")
+    p.add_argument("--wait", action="store_true", help="Wait for a pending export job")
     a = p.parse_args()
     c = client()
     if a.action in {"export", "status"}:
@@ -67,14 +101,15 @@ def main():
         status = c.datasets.get(dataset_id)
         print(model_dict(status))
         if a.action == "export":
+            export_status(c, dataset_id, wait=a.wait, timeout=a.timeout)
             path = Path(f"data/adaption_{key}_export.jsonl")
             path.parent.mkdir(parents=True, exist_ok=True)
             c.datasets.download(dataset_id, file_format="jsonl").write_to_file(str(path))
             print("Exported", path)
-        if key == "adapt":
+        if a.action == "export" and key == "adapt":
             try:
-                write_json("data/adaption_platform_evaluation.json",
-                           model_dict(c.datasets.get_evaluation(dataset_id)))
+                evaluation = wait_evaluation(c, dataset_id)
+                write_json("data/adaption_platform_evaluation.json", evaluation)
             except Exception as exc:
                 print("Evaluation unavailable:", exc)
         return
@@ -89,9 +124,10 @@ def main():
                 print("Existing Invent job:", existing["dataset_id"])
                 return
             job = c.datasets.invent(**params, idempotency_key="motioncraft-invent-" + launch_key)
-            save_job("invent", {"dataset_id": job.dataset_id, "launch_key": launch_key,
+            dataset_id = invent_dataset_id(job)
+            save_job("invent", {"dataset_id": dataset_id, "launch_key": launch_key,
                                 "params": params, "response": model_dict(job)})
-            print("Invent job:", job.dataset_id)
+            print("Invent job:", dataset_id)
         return
     rows = list(read_rows(a.seed))
     if not rows or any(r.get("split") != "train" for r in rows):

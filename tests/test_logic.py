@@ -1,10 +1,15 @@
 """Fast, browser-independent tests of the extracted verifier and workflow."""
 import io
+import json
 import tempfile
 import unittest
+from html import unescape
 from PIL import Image
 from copy import deepcopy
 from collections import Counter
+from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import Mock, patch
 import xml.etree.ElementTree as ET
 from common import digest, write_rows, read_rows
 from verify_behavior import (check_behavior_spec, check_tier1_dom, extract_svg, infer_duration,
@@ -12,9 +17,11 @@ from verify_behavior import (check_behavior_spec, check_tier1_dom, extract_svg, 
 from pilot_procedural import build_clean_scenes
 from build_benchmark import make_case, FAMILIES
 from prepare_seed import normalize
-from audit_adaption import match_export
-from evaluate import make_pools, retrieve
-from inspect_seed import card_html, loop_svg
+from audit_adaption import build_adapted_row, match_export
+from adaption_pipeline import export_status, invent_dataset_id, wait_evaluation
+from evaluate import make_pools, request_and_verify, retrieve
+from inspect_seed import card_html
+from triage_server import HTML_PAGE, save_labels
 
 def snap(x=10, y=10, opacity=1, fill="red", angle=0, visible=True):
     return {"found":True,"has_geometry":True,"visible":visible,"opacity":opacity,"fill":fill,"stroke":"none",
@@ -38,6 +45,10 @@ class LogicTests(unittest.TestCase):
             self.assertTrue(svg_policy(code))
     def test_duration(self):
         self.assertEqual(infer_duration('<svg><animate begin="1s" dur="3s"/></svg>'),4)
+    def test_duration_resolves_dependent_event_chains_to_40_seconds(self):
+        chained='<svg><animate id="a" dur="5s" repeatCount="2"/><animate id="b" begin="a.end" dur="3s" repeatCount="3"/><animate id="c" begin="b.repeat(2)" dur="1s"/></svg>'
+        self.assertEqual(infer_duration(chained),19)
+        self.assertEqual(infer_duration('<svg><animate begin="35s" dur="10s"/></svg>'),40)
     def test_angle_unwrap(self):
         self.assertEqual(unwrap_angles([170,-170,-150]),[170,190,210])
     def test_translation_pass(self):
@@ -109,6 +120,12 @@ class LogicTests(unittest.TestCase):
         self.assertIsNone(match_export({"scene_id":"s","prompt":"wrong"},by_id,by_pair))
         self.assertIsNone(match_export({"enhanced_prompt":"p","enhanced_completion":"c"},by_id,by_pair))
         self.assertEqual(match_export({"original_prompt":"p","original_completion":"c"},by_id,by_pair),original)
+    def test_adapted_rows_reset_verification_and_preserve_source_label(self):
+        original={"scene_id":"s","prompt":"p","completion":"old","human_verified":True}
+        adapted=build_adapted_row(original,{"enhanced_prompt":"new"},"new svg")
+        self.assertNotIn("human_verified",adapted)
+        self.assertTrue(adapted["source_human_verified"])
+        self.assertFalse(adapted["adapted_human_verified"])
     def test_equal_retrieval_pools(self):
         a=[{"scene_id":str(i),"prompt":"orbit" if i==0 else "scale","completion":"svg"} for i in range(5)]
         pools=make_pools(a,a,a[:3],1000)
@@ -124,19 +141,75 @@ class LogicTests(unittest.TestCase):
               "duration":3.5,"dom_motion_detected":True}
         markup=card_html(item,"accepted")
         self.assertIn('data-duration="3.5"',markup)
-        self.assertIn('onload="startComet(this)"',markup)
+        self.assertIn('onload="setupTimeline(this)"',markup)
         self.assertIn('M2 2H98V98H2Z',markup)
-        self.assertIn('onload="startComet(this)"',card_html({**item,"dom_motion_detected":False},"rejected"))
+        self.assertIn('onload="setupTimeline(this)"',card_html({**item,"dom_motion_detected":False},"rejected"))
 
-    def test_seed_inspection_loops_smil_and_css_animations(self):
-        svg='<svg xmlns="http://www.w3.org/2000/svg"><style>.x{animation: spin 1s}</style><rect class="x"><animate attributeName="x" from="0" to="10" dur="1s" repeatCount="2" repeatDur="3s" end="5s"/></rect></svg>'
-        root=ET.fromstring(loop_svg(svg))
-        animate=next(element for element in root.iter() if element.tag.endswith("animate"))
-        styles=[element.text or "" for element in root.iter() if element.tag.endswith("style")]
-        self.assertEqual(animate.attrib["repeatCount"],"indefinite")
-        self.assertNotIn("repeatDur",animate.attrib)
-        self.assertNotIn("end",animate.attrib)
-        self.assertTrue(any("animation-iteration-count: infinite" in style for style in styles))
+    def test_seed_preview_preserves_original_smil_timing(self):
+        svg='<svg><animate attributeName="x" dur="1s" repeatCount="2" repeatDur="3s" end="5s"/></svg>'
+        item={"passed":True,"scene_id":"scene","prompt":"move","svg":svg,"duration":5}
+        preview=unescape(card_html(item,"accepted"))
+        self.assertIn(svg,preview)
+        self.assertIn('repeatCount="2"',preview)
+        self.assertIn('repeatDur="3s"',preview)
+        self.assertIn('end="5s"',preview)
+        self.assertIn('sandbox="allow-same-origin"',preview)
+        self.assertNotIn('allow-scripts',preview)
+        for control in ('class="timeline"','Play','Pause','Replay','scrubTimeline(this)'):
+            self.assertIn(control,preview)
+
+    def test_adaption_invent_id_export_gate_and_evaluation_poll(self):
+        self.assertEqual(invent_dataset_id(SimpleNamespace(id="official",dataset_id="legacy")),"official")
+        self.assertEqual(invent_dataset_id(SimpleNamespace(dataset_id="legacy")),"legacy")
+        with self.assertRaisesRegex(RuntimeError,"no dataset ID"):
+            invent_dataset_id(SimpleNamespace())
+        for state in ("running","failed"):
+            client=SimpleNamespace(datasets=SimpleNamespace(get=lambda _id,s=state:SimpleNamespace(status=s)))
+            with self.assertRaisesRegex(RuntimeError,state):
+                export_status(client,"dataset")
+        client=SimpleNamespace(datasets=SimpleNamespace(get=lambda _id:SimpleNamespace(status="succeeded")))
+        self.assertEqual(export_status(client,"dataset").status,"succeeded")
+        evaluations=iter([SimpleNamespace(status="running"),SimpleNamespace(status="succeeded",score=1)])
+        client=SimpleNamespace(datasets=SimpleNamespace(get_evaluation=lambda _id:next(evaluations)))
+        with patch("adaption_pipeline.time.sleep"):
+            self.assertEqual(wait_evaluation(client,"dataset").status,"succeeded")
+
+    def test_evaluation_verifier_errors_are_not_api_errors(self):
+        client=SimpleNamespace(responses=SimpleNamespace(create=Mock(return_value=SimpleNamespace(
+            id="response",output_text="tricky",usage=None))))
+        with patch("evaluate.verify_sample",side_effect=ValueError("invalid SVG")):
+            result=request_and_verify(client,None,"model","prompt",100,None)
+        self.assertNotIn("api_error",result)
+        self.assertIn("verifier_error",result)
+        self.assertFalse(result["passed"])
+
+    def test_triage_controls_saves_and_filter_are_wired(self):
+        for token in ('pauseAnimations()','setCurrentTime(','getAnimations()','Play','Pause','Replay',
+                      'sceneLoop','timelineSlider','has_dependent_events','sagoge_accepted_chains',
+                      'labelSaveQueue = labelSaveQueue.then','if (e.repeat) return;',
+                      'sandbox="allow-same-origin"'):
+            self.assertIn(token,HTML_PAGE)
+        with tempfile.TemporaryDirectory() as directory:
+            path=Path(directory)/"labels.json"
+            with patch("triage_server.STATE_PATH",path), patch("triage_server.os.replace",wraps=__import__('os').replace) as replace:
+                save_labels({"scene":{"label":"good"}})
+                replace.assert_called_once()
+            self.assertEqual(json.loads(path.read_text()),{"scene":{"label":"good"}})
+
+    def test_seed_provenance_is_restored_and_agreement_is_preserved(self):
+        backup={row['scene_id']:row for row in read_rows('data/seed_auto_130_backup.jsonl')}
+        seed=list(read_rows('data/seed_original.jsonl'))
+        self.assertEqual(len(seed),116)
+        self.assertEqual(len({row['scene_id'] for row in seed}),116)
+        for filename in ('seed_original.jsonl','seed_human_good_all.jsonl','seed_human_and_tier1.jsonl'):
+            rows=list(read_rows(Path('data')/filename))
+            self.assertFalse(any('/blob/cached/' in str(row.get('source_url','')) for row in rows))
+            for row in rows:
+                if row.get('scene_id') in backup and backup[row['scene_id']].get('source_revision'):
+                    self.assertEqual(row['source_revision'],backup[row['scene_id']]['source_revision'])
+                    self.assertEqual(row['source_url'],backup[row['scene_id']]['source_url'])
+        self.assertEqual(Path('data/tier1_human_agreement.json').read_bytes(),
+                         Path('data/tier1_human_agreement_provisional.json').read_bytes())
 
 if __name__=="__main__":
     unittest.main()

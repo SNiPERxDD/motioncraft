@@ -27,6 +27,17 @@ def match_export(row, by_id, by_pair):
     return None
 
 
+def build_adapted_row(original, export, completion):
+    row = {k: v for k, v in original.items() if k != "human_verified"}
+    row.update(prompt=nonempty(export, "enhanced_prompt") or original["prompt"],
+               completion=completion, adapted_from=original["scene_id"],
+               source_human_verified=bool(original.get("human_verified")),
+               adapted_human_verified=False)
+    if nonempty(export, "reasoning_trace"):
+        row["reasoning_trace"] = export["reasoning_trace"]
+    return row
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--seed", default="data/seed_original.jsonl")
@@ -50,11 +61,8 @@ def main():
                 unmatched.append({"export_line": index, "reason": "Missing enhancement, ambiguous lineage, or duplicate source ID", "row": export})
                 continue
             seen.add(original["scene_id"])
-            row = {**original, "prompt": nonempty(export, "enhanced_prompt") or original["prompt"],
-                   "completion": completion, "adapted_from": original["scene_id"]}
+            row = build_adapted_row(original, export, completion)
             # The source check_spec is retained from the local manifest, not from the export.
-            if nonempty(export, "reasoning_trace"):
-                row["reasoning_trace"] = export["reasoning_trace"]
             before = verify_sample(page, original["completion"], original.get("check_spec"))
             after = verify_sample(page, completion, original.get("check_spec"))
             row.update(verification_status=after["verification_status"], verification_level=after["verification_level"])

@@ -35,6 +35,20 @@ def retrieve(query, pool, k):
         return sum(min(n,w[t]) * math.log(1+(len(pool)+1)/(docfreq[t]+1)) for t,n in q.items()) / math.sqrt(max(1,sum(w.values())))
     return sorted(pool,key=lambda r:(-score(r),r["scene_id"]))[:k]
 
+def request_and_verify(c, page, model, prompt, max_output_tokens, check_spec):
+    try:
+        resp = c.responses.create(model=model, instructions=INSTRUCTIONS, input=prompt,
+                                  temperature=0, max_output_tokens=max_output_tokens, store=False)
+        result = {"response_id": resp.id, "completion": resp.output_text or "",
+                  "usage": model_dict(getattr(resp, "usage", None))}
+    except Exception as exc:
+        return {"api_error": f"{type(exc).__name__}: {exc}", "passed": False}
+    try:
+        result.update(verify_sample(page, result["completion"], check_spec))
+    except Exception as exc:
+        result.update(verifier_error=f"{type(exc).__name__}: {exc}", passed=False)
+    return result
+
 def main():
     p=argparse.ArgumentParser()
     p.add_argument("--model",required=True,help="Hosted model ID from preflight")
@@ -84,15 +98,8 @@ def main():
                 prompt=(example_text+"\n\n" if chosen else "")+"Current task:\n"+t["prompt"]
                 row={"scene_id":t["scene_id"],"task_type":t["task_type"],"condition":label,
                      "retrieved_ids":[r["scene_id"] for r in chosen],"retrieved_characters":len(example_text)}
-                try:
-                    resp=c.responses.create(model=args.model,instructions=INSTRUCTIONS,input=prompt,
-                                            temperature=0,max_output_tokens=args.max_output_tokens,
-                                            store=False)
-                    answer=resp.output_text or ""
-                    row.update(response_id=resp.id, completion=answer, usage=model_dict(getattr(resp,"usage",None)))
-                    row.update(verify_sample(page,answer,t["check_spec"]))
-                except Exception as exc:
-                    row.update(api_error=f"{type(exc).__name__}: {exc}",passed=False)
+                row.update(request_and_verify(c, page, args.model, prompt,
+                                              args.max_output_tokens, t["check_spec"]))
                 rows=[r for r in rows if (r["scene_id"],r["condition"])!=(t["scene_id"],label)]
                 rows.append(row)
                 write_rows(out,rows)

@@ -610,18 +610,77 @@ def svg_policy(svg: str) -> List[str]:
 
 
 def infer_duration(svg: str) -> float:
-    # A conservative observation window for unstructured SVGs; explicit task specs take precedence.
+    """Return a bounded SVG timeline length, resolving SMIL end and repeat events."""
+    limit = 40.0
+
     def seconds(value):
-        m = re.fullmatch(r"([0-9.]+)(ms|s)?", value.strip())
-        return float(m.group(1)) / (1000 if m.group(2) == "ms" else 1) if m else 0.0
-    ends = []
+        match = re.fullmatch(r"([0-9]+(?:\.[0-9]*)?|\.[0-9]+)(ms|s)?", value.strip())
+        return min(limit, float(match.group(1)) / (1000 if match.group(2) == "ms" else 1)) if match else None
+
+    animations = []
+    by_id = {}
     try:
-        for el in ET.fromstring(svg).iter():
-            if "dur" in el.attrib:
-                ends.append(seconds(el.attrib.get("begin", "0")) + seconds(el.attrib["dur"]))
+        for element in ET.fromstring(svg).iter():
+            if "dur" not in element.attrib:
+                continue
+            duration = seconds(element.attrib["dur"])
+            if duration is None:
+                continue
+            repeat_count = element.attrib.get("repeatCount", "1")
+            try:
+                repeats = (limit / duration if duration else 0) if repeat_count == "indefinite" else max(0.0, float(repeat_count))
+            except ValueError:
+                repeats = 1.0
+            active = min(limit, duration * repeats)
+            repeat_duration = seconds(element.attrib.get("repeatDur", ""))
+            if repeat_duration is not None:
+                active = min(active, repeat_duration)
+            node = {"id": element.attrib.get("id"), "begin": element.attrib.get("begin", "0"),
+                    "duration": duration, "active": active, "start": None}
+            animations.append(node)
+            if node["id"]:
+                by_id[node["id"]] = node
     except (ET.ParseError, ValueError, TypeError):
         pass
-    return min(12.0, max([2.0] + ends))
+
+    event = re.compile(r"^([\w:.-]+)\.(end|repeat(?:\(([0-9]+)\))?)([+-].+)?$")
+    for _ in range(len(animations) + 1):
+        changed = False
+        for node in animations:
+            candidates = []
+            for token in node["begin"].split(";"):
+                token = token.strip()
+                numeric = seconds(token)
+                if numeric is not None:
+                    candidates.append(numeric)
+                    continue
+                match = event.fullmatch(token)
+                if not match:
+                    continue
+                source = by_id.get(match.group(1))
+                if not source or source["start"] is None:
+                    continue
+                if match.group(2) == "end":
+                    event_time = source["start"] + source["active"]
+                else:
+                    repeat_index = int(match.group(3) or 1)
+                    boundary = source["duration"] * repeat_index
+                    if boundary >= source["active"]:
+                        continue
+                    event_time = source["start"] + boundary
+                offset = seconds(match.group(4).lstrip("+-")) if match.group(4) else 0
+                if match.group(4) and match.group(4).startswith("-"):
+                    offset = -offset
+                candidates.append(max(0, min(limit, event_time + (offset or 0))))
+            if candidates:
+                start = max(candidates)
+                if node["start"] != start:
+                    node["start"] = start
+                    changed = True
+        if not changed:
+            break
+    ends = [node["start"] + node["active"] for node in animations if node["start"] is not None]
+    return min(limit, max([2.0] + ends))
 
 
 def verify_sample(page, code: str, check_spec: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
