@@ -1,0 +1,101 @@
+"""Normalize platform exports, preserve lineage, compare source and adapted render results."""
+import argparse
+from collections import Counter
+from pathlib import Path
+from common import digest, read_rows, write_rows, write_json
+from verify_behavior import verify_sample, launch_browser, new_context
+from playwright.sync_api import sync_playwright
+
+
+def nonempty(row, *fields):
+    return next((row[f] for f in fields if isinstance(row.get(f), str) and row[f].strip()), None)
+
+
+def match_export(row, by_id, by_pair):
+    # Export columns vary by recipe; source columns, not rewritten text, identify the original.
+    prompt = nonempty(row, "original_prompt", "prompt")
+    completion = nonempty(row, "original_completion", "completion")
+    source_id = row.get("scene_id")
+    if isinstance(source_id, str) and source_id in by_id:
+        candidate = by_id[source_id]
+        if (prompt is None or prompt == candidate["prompt"]) and (completion is None or completion == candidate["completion"]):
+            return candidate
+    if prompt is not None and completion is not None:
+        matches = by_pair.get(digest([prompt, completion]), [])
+        if len(matches) == 1:
+            return matches[0]
+    return None
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument("--seed", default="data/seed_original.jsonl")
+    p.add_argument("--adapted", default="data/adaption_adapt_export.jsonl")
+    p.add_argument("--invented", default="data/adaption_invent_export.jsonl")
+    args = p.parse_args()
+    seed = list(read_rows(args.seed))
+    by_id = {r["scene_id"]: r for r in seed}
+    by_pair = {}
+    for r in seed:
+        by_pair.setdefault(digest([r["prompt"], r["completion"]]), []).append(r)
+    raw, verified, diagnostics, unmatched, paired, invent_raw, invent_verified = [], [], [], [], [], [], []
+    seen = set()
+    with sync_playwright() as pw:
+        browser = launch_browser(pw)
+        page = new_context(browser).new_page()
+        for index, export in enumerate(read_rows(args.adapted), 1):
+            original = match_export(export, by_id, by_pair)
+            completion = nonempty(export, "enhanced_completion")
+            if not original or not completion or original["scene_id"] in seen:
+                unmatched.append({"export_line": index, "reason": "Missing enhancement, ambiguous lineage, or duplicate source ID", "row": export})
+                continue
+            seen.add(original["scene_id"])
+            row = {**original, "prompt": nonempty(export, "enhanced_prompt") or original["prompt"],
+                   "completion": completion, "adapted_from": original["scene_id"]}
+            # The source check_spec is retained from the local manifest, not from the export.
+            if nonempty(export, "reasoning_trace"):
+                row["reasoning_trace"] = export["reasoning_trace"]
+            before = verify_sample(page, original["completion"], original.get("check_spec"))
+            after = verify_sample(page, completion, original.get("check_spec"))
+            row.update(verification_status=after["verification_status"], verification_level=after["verification_level"])
+            raw.append(row)
+            if after["passed"]:
+                verified.append(row)
+            paired.append({"scene_id": row["scene_id"], "before": before["passed"], "after": after["passed"],
+                           "level": after["verification_level"], "prompt_changed": row["prompt"] != original["prompt"]})
+            diagnostics.append({"scene_id": row["scene_id"], "before": before, "after": after})
+            if len(raw) % 10 == 0:
+                print(f"Paired audits: {len(raw)}; accepted {len(verified)}", flush=True)
+        if Path(args.invented).exists():
+            for index, export in enumerate(read_rows(args.invented), 1):
+                prompt = nonempty(export, "enhanced_prompt")
+                completion = nonempty(export, "enhanced_completion")
+                if not prompt or not completion:
+                    unmatched.append({"export_line": index, "reason": "Invalid Invent row", "row": export})
+                    continue
+                row = {"scene_id": "invent_" + digest([prompt, completion])[:20],
+                       "prompt": prompt, "completion": completion, "task_type": "unspecified",
+                       "family": "invent", "split": "train", "source": "Adaption Invent",
+                       "license": "Review platform output rights before publishing", "check_spec": None}
+                result = verify_sample(page, completion)
+                row.update(verification_status=result["verification_status"], verification_level=result["verification_level"])
+                invent_raw.append(row)
+                if result["passed"]:
+                    invent_verified.append(row)
+                diagnostics.append({"scene_id": row["scene_id"], "after": result})
+        browser.close()
+    for name, rows in [("adapted_raw", raw), ("adapted_verified", verified), ("invented_raw", invent_raw),
+                       ("invented_render_verified", invent_verified), ("adaption_audit", diagnostics),
+                       ("adaption_unmatched", unmatched), ("paired_results", paired)]:
+        write_rows(f"data/{name}.jsonl", rows)
+    write_rows("data/combined_verified.jsonl", verified + invent_verified)
+    transitions = Counter(f"{r['before']}->{r['after']}" for r in paired)
+    summary = {"source_rows": len(seed), "paired_rows": len(paired), "unmatched_rows": len(unmatched),
+               "paired_transitions": dict(transitions), "adapted_accepted": len(verified),
+               "adapted_behavior_verified": sum(r["verification_status"] == "behavior_verified_pass" for r in verified),
+               "invented_rows": len(invent_raw), "invented_render_verified": len(invent_verified)}
+    write_json("data/audit_summary.json", summary)
+    print(summary)
+
+if __name__ == "__main__":
+    main()
