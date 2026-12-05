@@ -5,6 +5,7 @@ import unittest
 from PIL import Image
 from copy import deepcopy
 from collections import Counter
+import xml.etree.ElementTree as ET
 from common import digest, write_rows, read_rows
 from verify_behavior import (check_behavior_spec, check_tier1_dom, extract_svg, infer_duration,
                              svg_policy, unwrap_angles, image_stats, max_frame_diff)
@@ -13,6 +14,7 @@ from build_benchmark import make_case, FAMILIES
 from prepare_seed import normalize
 from audit_adaption import match_export
 from evaluate import make_pools, retrieve
+from inspect_seed import card_html, loop_svg
 
 def snap(x=10, y=10, opacity=1, fill="red", angle=0, visible=True):
     return {"found":True,"has_geometry":True,"visible":visible,"opacity":opacity,"fill":fill,"stroke":"none",
@@ -116,6 +118,26 @@ class LogicTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as t:
             path=t+"/rows.jsonl"; data=[{"x":"é"},{"x":1}]
             write_rows(path,data);self.assertEqual(list(read_rows(path)),data)
+
+    def test_seed_inspection_comet_uses_motion_duration(self):
+        item={"passed":True,"scene_id":"scene","prompt":"move","svg":"<svg/>",
+              "duration":3.5,"dom_motion_detected":True}
+        markup=card_html(item,"accepted")
+        self.assertIn('data-duration="3.5"',markup)
+        self.assertIn('data-motion="true"',markup)
+        self.assertIn('onload="startComet(this)"',markup)
+        self.assertIn('M2 2H98V98H2Z',markup)
+        self.assertIn('data-motion="false"',card_html({**item,"dom_motion_detected":False},"rejected"))
+
+    def test_seed_inspection_loops_smil_and_css_animations(self):
+        svg='<svg xmlns="http://www.w3.org/2000/svg"><style>.x{animation: spin 1s}</style><rect class="x"><animate attributeName="x" from="0" to="10" dur="1s" repeatCount="2" repeatDur="3s" end="5s"/></rect></svg>'
+        root=ET.fromstring(loop_svg(svg))
+        animate=next(element for element in root.iter() if element.tag.endswith("animate"))
+        styles=[element.text or "" for element in root.iter() if element.tag.endswith("style")]
+        self.assertEqual(animate.attrib["repeatCount"],"indefinite")
+        self.assertNotIn("repeatDur",animate.attrib)
+        self.assertNotIn("end",animate.attrib)
+        self.assertTrue(any("animation-iteration-count: infinite" in style for style in styles))
 
 if __name__=="__main__":
     unittest.main()

@@ -1,2 +1,4 @@
 # Changelog
+- 2026-12-06 00:29 IST - Seed inspection previews now loop SMIL animations indefinitely and set CSS animations to infinite iterations; the comet remains aligned to each preview's timing. Files: inspect_seed.py, tests/test_logic.py, runs/seed_inspection.html, CHANGELOG.md.
+- 2026-12-06 00:23 IST - Added a glowing comet that loops around animated seed previews at each SVG's inferred or specified duration, restarts with Replay, and stays hidden when motion was not detected. Files: inspect_seed.py, tests/test_logic.py, runs/seed_inspection.html, CHANGELOG.md.
 - 2026-12-05 23:42 IST - Prepared the local Python and Playwright environment, populated the ignored `.env` from Keychain, and verified readiness: 19 unit tests passed, the 30-row pilot and 30-task held-out benchmark passed behavioral checks, and preflight succeeded without launching billable jobs. Files: `.venv/`, `.env`, `pilot_data/`, `eval/`, `HANDOVER.md`, `CHANGELOG.md`.
