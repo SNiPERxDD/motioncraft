@@ -54,7 +54,7 @@ def card_html(item, kind):
       </div>
       <div class="reason"><b>Reason:</b> {escape(issue_str)}</div>
       <div class="grid">
-        <div class="preview" data-duration="{duration:g}" data-motion="{'true' if item.get('dom_motion_detected') else 'false'}">
+        <div class="preview" data-duration="{duration:g}">
           <div class="frame-wrap">
             <iframe sandbox srcdoc="{srcdoc}" loading="lazy" onload="startComet(this)"></iframe>
             <svg class="comet-track" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
@@ -160,7 +160,6 @@ def main():
 <script>
 function startComet(frame) {{
   const preview = frame.closest('.preview');
-  if (preview.dataset.motion !== 'true') return;
   const line = frame.parentElement.querySelector('.comet-line');
   line.style.animation = 'none';
   void line.getBoundingClientRect();

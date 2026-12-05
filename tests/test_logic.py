@@ -124,10 +124,9 @@ class LogicTests(unittest.TestCase):
               "duration":3.5,"dom_motion_detected":True}
         markup=card_html(item,"accepted")
         self.assertIn('data-duration="3.5"',markup)
-        self.assertIn('data-motion="true"',markup)
         self.assertIn('onload="startComet(this)"',markup)
         self.assertIn('M2 2H98V98H2Z',markup)
-        self.assertIn('data-motion="false"',card_html({**item,"dom_motion_detected":False},"rejected"))
+        self.assertIn('onload="startComet(this)"',card_html({**item,"dom_motion_detected":False},"rejected"))
 
     def test_seed_inspection_loops_smil_and_css_animations(self):
         svg='<svg xmlns="http://www.w3.org/2000/svg"><style>.x{animation: spin 1s}</style><rect class="x"><animate attributeName="x" from="0" to="10" dur="1s" repeatCount="2" repeatDur="3s" end="5s"/></rect></svg>'
