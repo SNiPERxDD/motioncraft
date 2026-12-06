@@ -1,0 +1,647 @@
+{
+  "sagoge_43356ab7bf9a8ebc92c0": {
+    "label": "good",
+    "tier1_passed": true,
+    "group": "sagoge"
+  },
+  "sagoge_5fc6620b1d3ccd309699": {
+    "label": "broken",
+    "tier1_passed": false,
+    "group": "sagoge"
+  },
+  "sagoge_a7272fcbe1cc7144dfe3": {
+    "label": "good",
+    "tier1_passed": true,
+    "group": "sagoge"
+  },
+  "sagoge_af07e05bd07913b06715": {
+    "label": "good",
+    "tier1_passed": true,
+    "group": "sagoge"
+  },
+  "sagoge_c2cc62320ed3a502f0b2": {
+    "label": "good",
+    "tier1_passed": true,
+    "group": "sagoge"
+  },
+  "sagoge_61b78c82328818cfcd2e": {
+    "label": "mismatch",
+    "tier1_passed": false,
+    "group": "sagoge"
+  },
+  "sagoge_cd4b007e105c9563ca59": {
+    "label": "good",
+    "tier1_passed": true,
+    "group": "sagoge"
+  },
+  "sagoge_295e9b3ca1b490649dcd": {
+    "label": "good",
+    "tier1_passed": true,
+    "group": "sagoge"
+  },
+  "sagoge_9c2ec47fdde35b826954": {
+    "label": "good",
+    "tier1_passed": true,
+    "group": "sagoge"
+  },
+  "sagoge_611661747b81c12f47d7": {
+    "label": "good",
+    "tier1_passed": true,
+    "group": "sagoge"
+  },
+  "sagoge_79d22958f9108559a781": {
+    "label": "good",
+    "tier1_passed": true,
+    "group": "sagoge"
+  },
+  "sagoge_59a6665b03076fbb4502": {
+    "label": "clipped",
+    "tier1_passed": true,
+    "group": "sagoge"
+  },
+  "sagoge_72dcb4873ae7703f722f": {
+    "label": "good",
+    "tier1_passed": true,
+    "group": "sagoge"
+  },
+  "sagoge_cd6a64faea64896bbaa0": {
+    "label": "good",
+    "tier1_passed": true,
+    "group": "sagoge"
+  },
+  "sagoge_fba35470eddac5b9fcb2": {
+    "label": "good",
+    "tier1_passed": true,
+    "group": "sagoge"
+  },
+  "sagoge_8e9506813e9d9bfda761": {
+    "label": "clipped",
+    "tier1_passed": true,
+    "group": "sagoge"
+  },
+  "sagoge_425b5fa9bc3a18e20f80": {
+    "label": "broken",
+    "tier1_passed": false,
+    "group": "sagoge"
+  },
+  "sagoge_0586a532b1dfa59c63b2": {
+    "label": "good",
+    "tier1_passed": true,
+    "group": "sagoge"
+  },
+  "sagoge_7886f7ab61d79eaade90": {
+    "label": "broken",
+    "tier1_passed": false,
+    "group": "sagoge"
+  },
+  "sagoge_952fe170c2998f4550f1": {
+    "label": "good",
+    "tier1_passed": true,
+    "group": "sagoge"
+  },
+  "sagoge_fc5997156c97468dabfe": {
+    "label": "good",
+    "tier1_passed": true,
+    "group": "sagoge"
+  },
+  "sagoge_f1fd63eb947fade10f65": {
+    "label": "good",
+    "tier1_passed": true,
+    "group": "sagoge"
+  },
+  "sagoge_18f94720ed7d97f5f9b3": {
+    "label": "good",
+    "tier1_passed": true,
+    "group": "sagoge"
+  },
+  "sagoge_c2d0cbfd496eec0acc1b": {
+    "label": "good",
+    "tier1_passed": true,
+    "group": "sagoge"
+  },
+  "sagoge_7d93835171dde81176e4": {
+    "label": "good",
+    "tier1_passed": true,
+    "group": "sagoge"
+  },
+  "sagoge_a589b1a568fbf10d752c": {
+    "label": "clipped",
+    "tier1_passed": true,
+    "group": "sagoge"
+  },
+  "sagoge_3d8d8e819b6873cb68ff": {
+    "label": "clipped",
+    "tier1_passed": false,
+    "group": "sagoge"
+  },
+  "sagoge_e212c380544dbbad2f95": {
+    "label": "clipped",
+    "tier1_passed": true,
+    "group": "sagoge"
+  },
+  "sagoge_2f7aa05a1d318bde3f0b": {
+    "label": "good",
+    "tier1_passed": true,
+    "group": "sagoge"
+  },
+  "sagoge_15e5580f83fe1da92be3": {
+    "label": "good",
+    "tier1_passed": false,
+    "group": "sagoge"
+  },
+  "sagoge_3725b9f8d0669c587b61": {
+    "label": "broken",
+    "tier1_passed": false,
+    "group": "sagoge"
+  },
+  "sagoge_a839446a51ba830ece4f": {
+    "label": "clipped",
+    "tier1_passed": true,
+    "group": "sagoge"
+  },
+  "sagoge_c65074f27a9b9b6c791b": {
+    "label": "good",
+    "tier1_passed": true,
+    "group": "sagoge"
+  },
+  "sagoge_a16fc8bc4ea773b516f3": {
+    "label": "good",
+    "tier1_passed": true,
+    "group": "sagoge"
+  },
+  "sagoge_edee333f1256558cc767": {
+    "label": "clipped",
+    "tier1_passed": false,
+    "group": "sagoge"
+  },
+  "sagoge_2f9b33f1376d42679256": {
+    "label": "broken",
+    "tier1_passed": false,
+    "group": "sagoge"
+  },
+  "sagoge_1d6653ece36bd1e411c6": {
+    "label": "clipped",
+    "tier1_passed": true,
+    "group": "sagoge"
+  },
+  "sagoge_e5d1d9a44427376f3c11": {
+    "label": "good",
+    "tier1_passed": true,
+    "group": "sagoge"
+  },
+  "sagoge_d0441057da7b63333b04": {
+    "label": "good",
+    "tier1_passed": true,
+    "group": "sagoge"
+  },
+  "sagoge_8f1236703e61ed09b1cf": {
+    "label": "good",
+    "tier1_passed": true,
+    "group": "sagoge"
+  },
+  "sagoge_485632eb51a09196fda6": {
+    "label": "good",
+    "tier1_passed": true,
+    "group": "sagoge"
+  },
+  "sagoge_06b505215af8a4a07ac6": {
+    "label": "good",
+    "tier1_passed": true,
+    "group": "sagoge"
+  },
+  "sagoge_301fa6a499de8f3b199e": {
+    "label": "good",
+    "tier1_passed": true,
+    "group": "sagoge"
+  },
+  "sagoge_7648a8a89d589486ae1d": {
+    "label": "good",
+    "tier1_passed": true,
+    "group": "sagoge"
+  },
+  "sagoge_59bc09c8ba061c4dc234": {
+    "label": "good",
+    "tier1_passed": true,
+    "group": "sagoge"
+  },
+  "sagoge_b9fcdd448e6d3ef9b63f": {
+    "label": "good",
+    "tier1_passed": true,
+    "group": "sagoge"
+  },
+  "sagoge_58907b5f2bc8959182e9": {
+    "label": "clipped",
+    "tier1_passed": true,
+    "group": "sagoge"
+  },
+  "sagoge_1cea8ab7bbccf7f23f2e": {
+    "label": "good",
+    "tier1_passed": true,
+    "group": "sagoge"
+  },
+  "sagoge_fc16efc57584073f4e31": {
+    "label": "clipped",
+    "tier1_passed": false,
+    "group": "sagoge"
+  },
+  "sagoge_73715e6466b7f960a0ed": {
+    "label": "good",
+    "tier1_passed": true,
+    "group": "sagoge"
+  },
+  "sagoge_c323cd7dcf152c0df462": {
+    "label": "clipped",
+    "tier1_passed": true,
+    "group": "sagoge"
+  },
+  "sagoge_cb6109f29694abbd7615": {
+    "label": "good",
+    "tier1_passed": false,
+    "group": "sagoge"
+  },
+  "sagoge_c3c94edd2b0b3eef6dac": {
+    "label": "good",
+    "tier1_passed": true,
+    "group": "sagoge"
+  },
+  "sagoge_86ef0116fa757d66142e": {
+    "label": "good",
+    "tier1_passed": true,
+    "group": "sagoge"
+  },
+  "sagoge_dc1ffc40d82503bc18f1": {
+    "label": "good",
+    "tier1_passed": false,
+    "group": "sagoge"
+  },
+  "sagoge_a720c4b98b59f405e0ac": {
+    "label": "good",
+    "tier1_passed": true,
+    "group": "sagoge"
+  },
+  "sagoge_26e73975df2e324cb944": {
+    "label": "good",
+    "tier1_passed": true,
+    "group": "sagoge"
+  },
+  "sagoge_1f7a7087603fb1ffa29f": {
+    "label": "good",
+    "tier1_passed": true,
+    "group": "sagoge"
+  },
+  "sagoge_082671aaf597165e9ecb": {
+    "label": "good",
+    "tier1_passed": true,
+    "group": "sagoge"
+  },
+  "sagoge_aaa93e8480a9a67edc49": {
+    "label": "good",
+    "tier1_passed": true,
+    "group": "sagoge"
+  },
+  "sagoge_1eb82ab4fa8b2caff2d4": {
+    "label": "good",
+    "tier1_passed": true,
+    "group": "sagoge"
+  },
+  "sagoge_5a9451b5776daedc43ed": {
+    "label": "good",
+    "tier1_passed": true,
+    "group": "sagoge"
+  },
+  "sagoge_26ebbcd1ab9a461ad085": {
+    "label": "good",
+    "tier1_passed": true,
+    "group": "sagoge"
+  },
+  "sagoge_b6166ae2640848932c85": {
+    "label": "clipped",
+    "tier1_passed": false,
+    "group": "sagoge"
+  },
+  "sagoge_f57959177209ef751e04": {
+    "label": "good",
+    "tier1_passed": true,
+    "group": "sagoge"
+  },
+  "sagoge_c7b5fde90aefaf53bafd": {
+    "label": "good",
+    "tier1_passed": true,
+    "group": "sagoge"
+  },
+  "sagoge_75c90c36dcf76d7a85e6": {
+    "label": "good",
+    "tier1_passed": true,
+    "group": "sagoge"
+  },
+  "sagoge_23285cac24612e115460": {
+    "label": "good",
+    "tier1_passed": true,
+    "group": "sagoge"
+  },
+  "sagoge_6914eb715426cbc6d4f8": {
+    "label": "good",
+    "tier1_passed": true,
+    "group": "sagoge"
+  },
+  "sagoge_50e82a022820c315fae1": {
+    "label": "good",
+    "tier1_passed": false,
+    "group": "sagoge"
+  },
+  "sagoge_cbf4b0e82a750be7c828": {
+    "label": "broken",
+    "tier1_passed": false,
+    "group": "sagoge"
+  },
+  "sagoge_c9265a6cbe00713a66f8": {
+    "label": "good",
+    "tier1_passed": false,
+    "group": "sagoge"
+  },
+  "sagoge_452422bba9d7f3d328be": {
+    "label": "clipped",
+    "tier1_passed": false,
+    "group": "sagoge"
+  },
+  "sagoge_08f831f9900cd867fcf8": {
+    "label": "good",
+    "tier1_passed": true,
+    "group": "sagoge"
+  },
+  "sagoge_ad7aebbf7e01cb851fac": {
+    "label": "clipped",
+    "tier1_passed": true,
+    "group": "sagoge"
+  },
+  "sagoge_34b2733d3d58221dd8c9": {
+    "label": "clipped",
+    "tier1_passed": false,
+    "group": "sagoge"
+  },
+  "sagoge_096e03d5ac20063667f7": {
+    "label": "good",
+    "tier1_passed": true,
+    "group": "sagoge"
+  },
+  "sagoge_5f18eb73415eb015bf82": {
+    "label": "good",
+    "tier1_passed": true,
+    "group": "sagoge"
+  },
+  "sagoge_9e82a42ebc80cec88eb5": {
+    "label": "good",
+    "tier1_passed": true,
+    "group": "sagoge"
+  },
+  "sagoge_0427b08ec42656c36ddc": {
+    "label": "broken",
+    "tier1_passed": false,
+    "group": "sagoge"
+  },
+  "sagoge_00c99fafdecaa351ef62": {
+    "label": "good",
+    "tier1_passed": true,
+    "group": "sagoge"
+  },
+  "sagoge_5bd2a5d369dd6be0484f": {
+    "label": "good",
+    "tier1_passed": false,
+    "group": "sagoge"
+  },
+  "sagoge_a751421fb848c66c83d0": {
+    "label": "good",
+    "tier1_passed": true,
+    "group": "sagoge"
+  },
+  "sagoge_d04e52cf093bbd6714e2": {
+    "label": "good",
+    "tier1_passed": false,
+    "group": "sagoge"
+  },
+  "sagoge_b46d1689b665481fb7de": {
+    "label": "broken",
+    "tier1_passed": false,
+    "group": "sagoge"
+  },
+  "sagoge_8577bcd7d1e00a7a49fe": {
+    "label": "clipped",
+    "tier1_passed": false,
+    "group": "sagoge"
+  },
+  "sagoge_4d9d718ba29792c0667b": {
+    "label": "good",
+    "tier1_passed": true,
+    "group": "sagoge"
+  },
+  "sagoge_0b04e85033ceb505955d": {
+    "label": "good",
+    "tier1_passed": true,
+    "group": "sagoge"
+  },
+  "sagoge_b60271044579c03f736c": {
+    "label": "good",
+    "tier1_passed": true,
+    "group": "sagoge"
+  },
+  "sagoge_9685b3c03e5b5ed59305": {
+    "label": "clipped",
+    "tier1_passed": true,
+    "group": "sagoge"
+  },
+  "sagoge_a9a22609acfd1f8427d6": {
+    "label": "good",
+    "tier1_passed": false,
+    "group": "sagoge"
+  },
+  "sagoge_25c2f3fbf8461fe74cc9": {
+    "label": "good",
+    "tier1_passed": true,
+    "group": "sagoge"
+  },
+  "sagoge_cd642207c042bbce03cb": {
+    "label": "broken",
+    "tier1_passed": false,
+    "group": "sagoge"
+  },
+  "sagoge_f41737052e61e9340101": {
+    "label": "clipped",
+    "tier1_passed": false,
+    "group": "sagoge"
+  },
+  "sagoge_ad98bc2c458a4cdd17f2": {
+    "label": "broken",
+    "tier1_passed": true,
+    "group": "sagoge"
+  },
+  "sagoge_f5e3e0008282964b5a80": {
+    "label": "good",
+    "tier1_passed": false,
+    "group": "sagoge"
+  },
+  "sagoge_67e2db2ef85996e4caa7": {
+    "label": "good",
+    "tier1_passed": true,
+    "group": "sagoge"
+  },
+  "sagoge_bc287006ac325fb5eac3": {
+    "label": "good",
+    "tier1_passed": true,
+    "group": "sagoge"
+  },
+  "sagoge_5dc4b86f7cf6de301522": {
+    "label": "good",
+    "tier1_passed": true,
+    "group": "sagoge"
+  },
+  "sagoge_972dcd31948aa3327bf6": {
+    "label": "clipped",
+    "tier1_passed": true,
+    "group": "sagoge"
+  },
+  "sagoge_3bf084cca66407f4e29b": {
+    "label": "good",
+    "tier1_passed": true,
+    "group": "sagoge"
+  },
+  "sagoge_c064a4d6991a6c6bf450": {
+    "label": "good",
+    "tier1_passed": true,
+    "group": "sagoge"
+  },
+  "sagoge_df39d6d071e8fd86ab8a": {
+    "label": "good",
+    "tier1_passed": false,
+    "group": "sagoge"
+  },
+  "sagoge_6a8424e2f63ab3ad01aa": {
+    "label": "good",
+    "tier1_passed": true,
+    "group": "sagoge"
+  },
+  "sagoge_b0454daf8fb21d4d1ea3": {
+    "label": "good",
+    "tier1_passed": true,
+    "group": "sagoge"
+  },
+  "sagoge_819f0f8794893316cda7": {
+    "label": "good",
+    "tier1_passed": true,
+    "group": "sagoge"
+  },
+  "sagoge_b67ed765635832c47739": {
+    "label": "good",
+    "tier1_passed": true,
+    "group": "sagoge"
+  },
+  "sagoge_a4751c6d28f11e86624a": {
+    "label": "good",
+    "tier1_passed": true,
+    "group": "sagoge"
+  },
+  "sagoge_065fa1f33c8b61d1eadc": {
+    "label": "good",
+    "tier1_passed": true,
+    "group": "sagoge"
+  },
+  "sagoge_c2555cf38b4077a3b19e": {
+    "label": "good",
+    "tier1_passed": true,
+    "group": "sagoge"
+  },
+  "sagoge_21c8c70e8ca1543a0089": {
+    "label": "broken",
+    "tier1_passed": false,
+    "group": "sagoge"
+  },
+  "sagoge_aa198629eb07b0ed536c": {
+    "label": "good",
+    "tier1_passed": true,
+    "group": "sagoge"
+  },
+  "sagoge_7ce7906cd5c03bcafd7f": {
+    "label": "good",
+    "tier1_passed": true,
+    "group": "sagoge"
+  },
+  "sagoge_7c9b81bd35a7693026c3": {
+    "label": "good",
+    "tier1_passed": true,
+    "group": "sagoge"
+  },
+  "sagoge_16dc2c7d069f36474ddb": {
+    "label": "good",
+    "tier1_passed": true,
+    "group": "sagoge"
+  },
+  "sagoge_8d6e72aa9550f31f2976": {
+    "label": "good",
+    "tier1_passed": true,
+    "group": "sagoge"
+  },
+  "sagoge_2822018403564eae3ede": {
+    "label": "good",
+    "tier1_passed": true,
+    "group": "sagoge"
+  },
+  "sagoge_069d72ab9bd2a6449eb5": {
+    "label": "good",
+    "tier1_passed": true,
+    "group": "sagoge"
+  },
+  "sagoge_4f86499586017bcae9c0": {
+    "label": "good",
+    "tier1_passed": true,
+    "group": "sagoge"
+  },
+  "sagoge_0dbedccebef43176189d": {
+    "label": "good",
+    "tier1_passed": true,
+    "group": "sagoge"
+  },
+  "sagoge_bef5b7fda44bdfa66496": {
+    "label": "good",
+    "tier1_passed": true,
+    "group": "sagoge"
+  },
+  "sagoge_5f5f8df1787ed3f61e7c": {
+    "label": "good",
+    "tier1_passed": true,
+    "group": "sagoge"
+  },
+  "sagoge_1b32d411caf115210272": {
+    "label": "clipped",
+    "tier1_passed": true,
+    "group": "sagoge"
+  },
+  "sagoge_77dbe7c90816dae25aeb": {
+    "label": "good",
+    "tier1_passed": true,
+    "group": "sagoge"
+  },
+  "sagoge_40623dbfc8ca216344e9": {
+    "label": "clipped",
+    "tier1_passed": true,
+    "group": "sagoge"
+  },
+  "sagoge_efb8ed5d9bd495c22dff": {
+    "label": "good",
+    "tier1_passed": true,
+    "group": "sagoge"
+  },
+  "sagoge_aaceb1115927dbad7cbd": {
+    "label": "good",
+    "tier1_passed": true,
+    "group": "sagoge"
+  },
+  "sagoge_bcc900bb50d69c5b155e": {
+    "label": "good",
+    "tier1_passed": true,
+    "group": "sagoge"
+  },
+  "sagoge_b621e328a7c2fcb92786": {
+    "label": "good",
+    "tier1_passed": true,
+    "group": "sagoge"
+  }
+}

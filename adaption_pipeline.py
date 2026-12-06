@@ -10,6 +10,15 @@ Preserve the original brief, SVG element IDs needed by the task, viewBox, colors
 For repairs, change the defective behavior while preserving unaffected elements.
 Use clear prompts and valid XML. Prefer named elements and explicit durations and timing.
 Return the complete SVG, optionally with a concise explanation. Keep resources local to the SVG."""
+# V2 targets the V1 audit failures: out-of-range keySplines, tampered static
+# elements, broken event chains, invalid XML, and stripped or delayed motion.
+BLUEPRINT_V2 = """Return exactly one complete, self-contained SVG document as the response, with no Markdown fences and at most one short sentence before it.
+Edit surgically: keep the original root viewBox, width and height, every element ID, the geometry and colors of elements that do not animate, and the animated element's intended path, direction, displacement and timing.
+SMIL rules: with calcMode="spline", give exactly one keySplines entry per interval (keyTimes count minus one), each with four numbers between 0 and 1 inclusive; never use overshoot curves such as easeOutBack. keyTimes start at 0, end at 1 and increase.
+Every begin reference such as step1.end must name an animation ID that exists in the same SVG. Animations must start within the first two seconds.
+Keep motion visible: never remove or disable the animation, and do not add prefers-reduced-motion rules that stop it. Keep every shape inside the viewBox throughout the animation.
+Produce well-formed XML: escape ampersands, close every tag, quote every attribute, and use no scripts, external links or fonts.
+For repairs, fix only the defective behavior and leave unaffected elements byte-identical."""
 INVENT_PROMPT = """Instruction-response examples for small code models creating editable SVG motion graphics for educators and developers.
 Cover diagram transitions, scientific and UI micro-explainers, translations, rotations, orbits, scale and staggered reveals.
 Use declarative SVG SMIL or inline CSS. Specify meaningful IDs, viewport, direction, displacement, timing, and appearance.
@@ -91,10 +100,13 @@ def main():
     p.add_argument("--dataset-id", help="Resume or inspect a specific job")
     p.add_argument("--kind", choices=["adapt", "invent"], default="adapt")
     p.add_argument("--wait", action="store_true", help="Wait for a pending export job")
+    p.add_argument("--variant", choices=["v1", "v2"], default="v1",
+                   help="v2 uses the concise surgical blueprint and separate job state and export files")
     a = p.parse_args()
+    adapt_key = "adapt" if a.variant == "v1" else "adapt_v2"
     c = client()
     if a.action in {"export", "status"}:
-        key = a.kind
+        key = adapt_key if a.kind == "adapt" else a.kind
         dataset_id = a.dataset_id or state().get(key, {}).get("dataset_id")
         if not dataset_id:
             raise ValueError("Provide --dataset-id or launch a job first.")
@@ -106,10 +118,11 @@ def main():
             path.parent.mkdir(parents=True, exist_ok=True)
             c.datasets.download(dataset_id, file_format="jsonl").write_to_file(str(path))
             print("Exported", path)
-        if a.action == "export" and key == "adapt":
+        if a.action == "export" and a.kind == "adapt":
             try:
                 evaluation = wait_evaluation(c, dataset_id)
-                write_json("data/adaption_platform_evaluation.json", evaluation)
+                suffix = "" if a.variant == "v1" else "_v2"
+                write_json(f"data/adaption_platform_evaluation{suffix}.json", evaluation)
             except Exception as exc:
                 print("Evaluation unavailable:", exc)
         return
@@ -136,7 +149,7 @@ def main():
     upload = [{"scene_id": r["scene_id"], "prompt": r["prompt"], "completion": r["completion"]} for r in rows]
     seed_hash = digest(upload)
     write_rows("runs/adaption_upload.jsonl", upload)
-    saved = state().get("adapt", {})
+    saved = state().get(adapt_key, {})
     if a.dataset_id:
         dataset_id = a.dataset_id
         if saved and saved.get("dataset_id") == dataset_id and saved.get("seed_hash") != seed_hash:
@@ -146,23 +159,26 @@ def main():
     else:
         imported = c.datasets.upload_file("runs/adaption_upload.jsonl")
         dataset_id = imported.dataset_id
-        save_job("adapt", {"dataset_id": dataset_id, "seed_hash": seed_hash})
+        save_job(adapt_key, {"dataset_id": dataset_id, "seed_hash": seed_hash})
     wait_import(c, dataset_id, a.timeout)
     params = {"column_mapping": {"prompt": "prompt", "completion": "completion"},
               "recipe_specification": {"recipes": {"deduplication": False, "prompt_rephrase": True,
                                                    "reasoning_traces": True}},
-              "brand_controls": {"blueprint": BLUEPRINT, "length": "extensive"},
+              "brand_controls": ({"blueprint": BLUEPRINT, "length": "extensive"} if a.variant == "v1"
+                                 else {"blueprint": BLUEPRINT_V2, "length": "concise"}),
               "training_type": "instruction_dataset",
               "job_specification": {"max_rows": len(rows)}}
     quote_guard(c.datasets.adapt(dataset_id, **params, estimate=True), a.max_credits)
     if a.run:
         key = digest([dataset_id, params, seed_hash])
-        existing = state().get("adapt", {})
+        existing = state().get(adapt_key, {})
         if existing.get("launch_key") == key:
             print("Existing Adaptive Data run:", existing)
             return
-        run = c.datasets.adapt(dataset_id, **params, idempotency_key="motioncraft-adapt-" + key)
-        save_job("adapt", {"dataset_id": dataset_id, "seed_hash": seed_hash, "launch_key": key,
+        if getattr(c.datasets.get(dataset_id), "status", None) != "awaiting_input":
+            raise RuntimeError(f"Dataset {dataset_id} is not awaiting_input; inspect status.")
+        run = c.datasets.adapt(dataset_id, **params)
+        save_job(adapt_key, {"dataset_id": dataset_id, "seed_hash": seed_hash, "launch_key": key,
                            "params": params, "response": model_dict(run)})
         print("Adaptive Data run:", model_dict(run))
 

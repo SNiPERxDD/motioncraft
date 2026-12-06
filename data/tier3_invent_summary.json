@@ -1,0 +1,26 @@
+{
+  "rows": 53,
+  "judged": 53,
+  "tier3_pass": 51,
+  "final_accept": 51,
+  "final_accept_unknown_tier1": 0,
+  "not_renderable": 0,
+  "api_errors": 0,
+  "rule": {
+    "feature": "mean_all",
+    "threshold": 0.5,
+    "combine": "tier1_and_tier3",
+    "fitted_on": "calibration split only"
+  },
+  "primary_issues": {
+    "none": 17,
+    "broken_render": 0,
+    "no_visible_motion": 5,
+    "clipped": 0,
+    "does_not_match_brief": 9,
+    "unintended_overlap": 3,
+    "abrupt_jump": 16,
+    "unreadable_labels": 3,
+    "inconsistent_objects": 0
+  }
+}

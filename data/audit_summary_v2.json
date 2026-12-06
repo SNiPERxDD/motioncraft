@@ -1,0 +1,40 @@
+{
+  "source_rows": 116,
+  "paired_rows": 116,
+  "unmatched_rows": 0,
+  "paired_transitions": {
+    "True->True": 91,
+    "True->False": 25
+  },
+  "adapted_accepted": 91,
+  "adapted_behavior_verified": 21,
+  "invented_rows": 0,
+  "invented_render_verified": 0,
+  "adapted_failure_categories": {
+    "static_element_tampered": 8,
+    "no_motion": 13,
+    "out_of_bounds": 3,
+    "other": 1
+  },
+  "fidelity": {
+    "all_adapted": {
+      "viewbox_preserved": 35,
+      "size_preserved": 35,
+      "shape_count_preserved": 39,
+      "n": 116
+    },
+    "accepted": {
+      "viewbox_preserved": 25,
+      "size_preserved": 25,
+      "shape_count_preserved": 33,
+      "n": 91
+    },
+    "accepted_sagoge": {
+      "viewbox_preserved": 4,
+      "size_preserved": 4,
+      "shape_count_preserved": 16,
+      "n": 70
+    }
+  },
+  "median_completion_chars": 965
+}

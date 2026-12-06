@@ -1,0 +1,882 @@
+{
+  "sha256": "ca60ff9f881e3982a46af423cb85f7baa5ed11ecd7254ca44b30da6c4cd8e48c",
+  "tasks": 30,
+  "verification": [
+    {
+      "scene_id": "heldout_translation_0",
+      "reference": {
+        "verification_level": "tier2_behavior",
+        "verification_status": "behavior_verified_pass",
+        "passed": true,
+        "xml_ok": true,
+        "has_svg": true,
+        "js_errors": [],
+        "external_requests_blocked": [],
+        "non_blank": true,
+        "dom_in_bounds": true,
+        "dom_motion_detected": true,
+        "pixel_diff": 0.926,
+        "tier1_pass": true,
+        "tier1_issues": [],
+        "tier2_pass": true,
+        "behavior_failures": []
+      },
+      "spec_digest": "6031bd5cc6d3661d654ae44a249973c16648ec309c6e825adfd16489866c349f"
+    },
+    {
+      "scene_id": "heldout_translation_1",
+      "reference": {
+        "verification_level": "tier2_behavior",
+        "verification_status": "behavior_verified_pass",
+        "passed": true,
+        "xml_ok": true,
+        "has_svg": true,
+        "js_errors": [],
+        "external_requests_blocked": [],
+        "non_blank": true,
+        "dom_in_bounds": true,
+        "dom_motion_detected": true,
+        "pixel_diff": 1.0342,
+        "tier1_pass": true,
+        "tier1_issues": [],
+        "tier2_pass": true,
+        "behavior_failures": []
+      },
+      "spec_digest": "e66b26c7f6ea3f509099d971ac2974e49f94c00690c8840353664f431117cd91"
+    },
+    {
+      "scene_id": "heldout_translation_2",
+      "reference": {
+        "verification_level": "tier2_behavior",
+        "verification_status": "behavior_verified_pass",
+        "passed": true,
+        "xml_ok": true,
+        "has_svg": true,
+        "js_errors": [],
+        "external_requests_blocked": [],
+        "non_blank": true,
+        "dom_in_bounds": true,
+        "dom_motion_detected": true,
+        "pixel_diff": 1.1267,
+        "tier1_pass": true,
+        "tier1_issues": [],
+        "tier2_pass": true,
+        "behavior_failures": []
+      },
+      "spec_digest": "d3bc04c57d259a6e86d32251e999b720c3af0c199f01c6eaa912d73d58d8f30d"
+    },
+    {
+      "scene_id": "heldout_translation_3",
+      "reference": {
+        "verification_level": "tier2_behavior",
+        "verification_status": "behavior_verified_pass",
+        "passed": true,
+        "xml_ok": true,
+        "has_svg": true,
+        "js_errors": [],
+        "external_requests_blocked": [],
+        "non_blank": true,
+        "dom_in_bounds": true,
+        "dom_motion_detected": true,
+        "pixel_diff": 1.2266,
+        "tier1_pass": true,
+        "tier1_issues": [],
+        "tier2_pass": true,
+        "behavior_failures": []
+      },
+      "broken": {
+        "verification_level": "tier2_behavior",
+        "verification_status": "failed",
+        "passed": false,
+        "xml_ok": true,
+        "has_svg": true,
+        "js_errors": [],
+        "external_requests_blocked": [],
+        "non_blank": true,
+        "dom_in_bounds": false,
+        "dom_motion_detected": true,
+        "pixel_diff": 1.2223,
+        "tier1_pass": false,
+        "tier1_issues": [
+          "Tier 1 containment failed: rect[3] outside viewBox (-5.7,90.3)-(40.3,132.3)"
+        ],
+        "tier2_pass": false,
+        "behavior_failures": [
+          "#packet clipped outside viewBox at t=1.72s (-5.7,90.3)-(40.3,132.3)",
+          "Tier 1 containment failed: rect[3] outside viewBox (-5.7,90.3)-(40.3,132.3)"
+        ]
+      },
+      "spec_digest": "0ddc02bac9b1923fc903e1a3f133cafe8fee41a48c7652b14a3f3573d7641a6f"
+    },
+    {
+      "scene_id": "heldout_translation_4",
+      "reference": {
+        "verification_level": "tier2_behavior",
+        "verification_status": "behavior_verified_pass",
+        "passed": true,
+        "xml_ok": true,
+        "has_svg": true,
+        "js_errors": [],
+        "external_requests_blocked": [],
+        "non_blank": true,
+        "dom_in_bounds": true,
+        "dom_motion_detected": true,
+        "pixel_diff": 1.3243,
+        "tier1_pass": true,
+        "tier1_issues": [],
+        "tier2_pass": true,
+        "behavior_failures": []
+      },
+      "broken": {
+        "verification_level": "tier2_behavior",
+        "verification_status": "failed",
+        "passed": false,
+        "xml_ok": true,
+        "has_svg": true,
+        "js_errors": [],
+        "external_requests_blocked": [],
+        "non_blank": true,
+        "dom_in_bounds": false,
+        "dom_motion_detected": true,
+        "pixel_diff": 1.318,
+        "tier1_pass": false,
+        "tier1_issues": [
+          "Tier 1 containment failed: rect[3] outside viewBox (-9.0,150.9)-(37.0,192.9)"
+        ],
+        "tier2_pass": false,
+        "behavior_failures": [
+          "#packet clipped outside viewBox at t=1.62s (-2.4,148.9)-(43.6,190.9)",
+          "Tier 1 containment failed: rect[3] outside viewBox (-9.0,150.9)-(37.0,192.9)"
+        ]
+      },
+      "spec_digest": "b8dae2c6a1cf38cf2992d76f7f55abe82c09a728d10207f2ff3e50166279fca2"
+    },
+    {
+      "scene_id": "heldout_orbit_0",
+      "reference": {
+        "verification_level": "tier2_behavior",
+        "verification_status": "behavior_verified_pass",
+        "passed": true,
+        "xml_ok": true,
+        "has_svg": true,
+        "js_errors": [],
+        "external_requests_blocked": [],
+        "non_blank": true,
+        "dom_in_bounds": true,
+        "dom_motion_detected": true,
+        "pixel_diff": 0.2255,
+        "tier1_pass": true,
+        "tier1_issues": [],
+        "tier2_pass": true,
+        "behavior_failures": []
+      },
+      "spec_digest": "75ced4e6adb591b0f6b5f57e1aba3813ad06fa7cb3fc6164180fa813311651bd"
+    },
+    {
+      "scene_id": "heldout_orbit_1",
+      "reference": {
+        "verification_level": "tier2_behavior",
+        "verification_status": "behavior_verified_pass",
+        "passed": true,
+        "xml_ok": true,
+        "has_svg": true,
+        "js_errors": [],
+        "external_requests_blocked": [],
+        "non_blank": true,
+        "dom_in_bounds": true,
+        "dom_motion_detected": true,
+        "pixel_diff": 0.2262,
+        "tier1_pass": true,
+        "tier1_issues": [],
+        "tier2_pass": true,
+        "behavior_failures": []
+      },
+      "spec_digest": "066c010d194c048488eb86b3158ba03cb24ccaa6e8afda3a47d33cbe116c2504"
+    },
+    {
+      "scene_id": "heldout_orbit_2",
+      "reference": {
+        "verification_level": "tier2_behavior",
+        "verification_status": "behavior_verified_pass",
+        "passed": true,
+        "xml_ok": true,
+        "has_svg": true,
+        "js_errors": [],
+        "external_requests_blocked": [],
+        "non_blank": true,
+        "dom_in_bounds": true,
+        "dom_motion_detected": true,
+        "pixel_diff": 0.2264,
+        "tier1_pass": true,
+        "tier1_issues": [],
+        "tier2_pass": true,
+        "behavior_failures": []
+      },
+      "spec_digest": "2f9856f6f6e0aae58fed5905c8b8a6194e3e81690bab6681a04aedc57e4409b1"
+    },
+    {
+      "scene_id": "heldout_orbit_3",
+      "reference": {
+        "verification_level": "tier2_behavior",
+        "verification_status": "behavior_verified_pass",
+        "passed": true,
+        "xml_ok": true,
+        "has_svg": true,
+        "js_errors": [],
+        "external_requests_blocked": [],
+        "non_blank": true,
+        "dom_in_bounds": true,
+        "dom_motion_detected": true,
+        "pixel_diff": 0.2259,
+        "tier1_pass": true,
+        "tier1_issues": [],
+        "tier2_pass": true,
+        "behavior_failures": []
+      },
+      "broken": {
+        "verification_level": "tier2_behavior",
+        "verification_status": "failed",
+        "passed": false,
+        "xml_ok": true,
+        "has_svg": true,
+        "js_errors": [],
+        "external_requests_blocked": [],
+        "non_blank": true,
+        "dom_in_bounds": true,
+        "dom_motion_detected": true,
+        "pixel_diff": 0.226,
+        "tier1_pass": true,
+        "tier1_issues": [],
+        "tier2_pass": false,
+        "behavior_failures": [
+          "[orbit] #satellite swept -178.2 deg, expected 180.0 deg",
+          "[orbit] #satellite reversed angular direction mid-orbit"
+        ]
+      },
+      "spec_digest": "f09c2c96f48c81cbec710e5fe959cc6c6a9b0de12df3e683f6b5b8542bf01e61"
+    },
+    {
+      "scene_id": "heldout_orbit_4",
+      "reference": {
+        "verification_level": "tier2_behavior",
+        "verification_status": "behavior_verified_pass",
+        "passed": true,
+        "xml_ok": true,
+        "has_svg": true,
+        "js_errors": [],
+        "external_requests_blocked": [],
+        "non_blank": true,
+        "dom_in_bounds": true,
+        "dom_motion_detected": true,
+        "pixel_diff": 0.2259,
+        "tier1_pass": true,
+        "tier1_issues": [],
+        "tier2_pass": true,
+        "behavior_failures": []
+      },
+      "broken": {
+        "verification_level": "tier2_behavior",
+        "verification_status": "failed",
+        "passed": false,
+        "xml_ok": true,
+        "has_svg": true,
+        "js_errors": [],
+        "external_requests_blocked": [],
+        "non_blank": true,
+        "dom_in_bounds": true,
+        "dom_motion_detected": true,
+        "pixel_diff": 0.226,
+        "tier1_pass": true,
+        "tier1_issues": [],
+        "tier2_pass": false,
+        "behavior_failures": [
+          "[orbit] #satellite swept 267.3 deg, expected -270.0 deg",
+          "[orbit] #satellite reversed angular direction mid-orbit"
+        ]
+      },
+      "spec_digest": "566a14540aba73531ca095049ad02cb4c6863422e28986a68439c356dcfd9ef7"
+    },
+    {
+      "scene_id": "heldout_rotation_0",
+      "reference": {
+        "verification_level": "tier2_behavior",
+        "verification_status": "behavior_verified_pass",
+        "passed": true,
+        "xml_ok": true,
+        "has_svg": true,
+        "js_errors": [],
+        "external_requests_blocked": [],
+        "non_blank": true,
+        "dom_in_bounds": true,
+        "dom_motion_detected": true,
+        "pixel_diff": 0.4975,
+        "tier1_pass": true,
+        "tier1_issues": [],
+        "tier2_pass": true,
+        "behavior_failures": []
+      },
+      "spec_digest": "352f1c35b855f6a679d023cd2d2442ce6451c63edb9f6d321a01f878796c9b2f"
+    },
+    {
+      "scene_id": "heldout_rotation_1",
+      "reference": {
+        "verification_level": "tier2_behavior",
+        "verification_status": "behavior_verified_pass",
+        "passed": true,
+        "xml_ok": true,
+        "has_svg": true,
+        "js_errors": [],
+        "external_requests_blocked": [],
+        "non_blank": true,
+        "dom_in_bounds": true,
+        "dom_motion_detected": true,
+        "pixel_diff": 0.5754,
+        "tier1_pass": true,
+        "tier1_issues": [],
+        "tier2_pass": true,
+        "behavior_failures": []
+      },
+      "spec_digest": "9c47d9c3c3a8e923b7a11b58ec85a17f50f9b421242f3f947851fc67714e1bf6"
+    },
+    {
+      "scene_id": "heldout_rotation_2",
+      "reference": {
+        "verification_level": "tier2_behavior",
+        "verification_status": "behavior_verified_pass",
+        "passed": true,
+        "xml_ok": true,
+        "has_svg": true,
+        "js_errors": [],
+        "external_requests_blocked": [],
+        "non_blank": true,
+        "dom_in_bounds": true,
+        "dom_motion_detected": true,
+        "pixel_diff": 0.621,
+        "tier1_pass": true,
+        "tier1_issues": [],
+        "tier2_pass": true,
+        "behavior_failures": []
+      },
+      "spec_digest": "6577bb6706d5b0d9578b278e8af8e60ff0f8c34f93201e3f090b76d9679b0f11"
+    },
+    {
+      "scene_id": "heldout_rotation_3",
+      "reference": {
+        "verification_level": "tier2_behavior",
+        "verification_status": "behavior_verified_pass",
+        "passed": true,
+        "xml_ok": true,
+        "has_svg": true,
+        "js_errors": [],
+        "external_requests_blocked": [],
+        "non_blank": true,
+        "dom_in_bounds": true,
+        "dom_motion_detected": true,
+        "pixel_diff": 0.6512,
+        "tier1_pass": true,
+        "tier1_issues": [],
+        "tier2_pass": true,
+        "behavior_failures": []
+      },
+      "broken": {
+        "verification_level": "tier2_behavior",
+        "verification_status": "failed",
+        "passed": false,
+        "xml_ok": true,
+        "has_svg": true,
+        "js_errors": [],
+        "external_requests_blocked": [],
+        "non_blank": true,
+        "dom_in_bounds": true,
+        "dom_motion_detected": true,
+        "pixel_diff": 0.8159,
+        "tier1_pass": true,
+        "tier1_issues": [],
+        "tier2_pass": false,
+        "behavior_failures": [
+          "[rotation] #lever pivot drifted 111.4px from (240,160)"
+        ]
+      },
+      "spec_digest": "d900d7e8d0a9ffb81bf450397dec6b9d6df185b14b9f7c7b2582a6a34465f716"
+    },
+    {
+      "scene_id": "heldout_rotation_4",
+      "reference": {
+        "verification_level": "tier2_behavior",
+        "verification_status": "behavior_verified_pass",
+        "passed": true,
+        "xml_ok": true,
+        "has_svg": true,
+        "js_errors": [],
+        "external_requests_blocked": [],
+        "non_blank": true,
+        "dom_in_bounds": true,
+        "dom_motion_detected": true,
+        "pixel_diff": 0.6736,
+        "tier1_pass": true,
+        "tier1_issues": [],
+        "tier2_pass": true,
+        "behavior_failures": []
+      },
+      "broken": {
+        "verification_level": "tier2_behavior",
+        "verification_status": "failed",
+        "passed": false,
+        "xml_ok": true,
+        "has_svg": true,
+        "js_errors": [],
+        "external_requests_blocked": [],
+        "non_blank": true,
+        "dom_in_bounds": true,
+        "dom_motion_detected": true,
+        "pixel_diff": 0.8141,
+        "tier1_pass": true,
+        "tier1_issues": [],
+        "tier2_pass": false,
+        "behavior_failures": [
+          "[rotation] #lever pivot drifted 125.1px from (240,160)"
+        ]
+      },
+      "spec_digest": "7181dc1c1fa1278f59dfda8d71320e9a0908eb89e5ddc542c653c26fd4c67cd9"
+    },
+    {
+      "scene_id": "heldout_scale_0",
+      "reference": {
+        "verification_level": "tier2_behavior",
+        "verification_status": "behavior_verified_pass",
+        "passed": true,
+        "xml_ok": true,
+        "has_svg": true,
+        "js_errors": [],
+        "external_requests_blocked": [],
+        "non_blank": true,
+        "dom_in_bounds": true,
+        "dom_motion_detected": true,
+        "pixel_diff": 0.2713,
+        "tier1_pass": true,
+        "tier1_issues": [],
+        "tier2_pass": true,
+        "behavior_failures": []
+      },
+      "spec_digest": "04e15d97bdd8612f403ae4b23f7666969cfe2896aeb05dfe756d50d55aa292a1"
+    },
+    {
+      "scene_id": "heldout_scale_1",
+      "reference": {
+        "verification_level": "tier2_behavior",
+        "verification_status": "behavior_verified_pass",
+        "passed": true,
+        "xml_ok": true,
+        "has_svg": true,
+        "js_errors": [],
+        "external_requests_blocked": [],
+        "non_blank": true,
+        "dom_in_bounds": true,
+        "dom_motion_detected": true,
+        "pixel_diff": 0.4532,
+        "tier1_pass": true,
+        "tier1_issues": [],
+        "tier2_pass": true,
+        "behavior_failures": []
+      },
+      "spec_digest": "4b7342901ffd8522c5f1be20e38180b7bb666c540bed0fe40a1f7a6f31d08f7e"
+    },
+    {
+      "scene_id": "heldout_scale_2",
+      "reference": {
+        "verification_level": "tier2_behavior",
+        "verification_status": "behavior_verified_pass",
+        "passed": true,
+        "xml_ok": true,
+        "has_svg": true,
+        "js_errors": [],
+        "external_requests_blocked": [],
+        "non_blank": true,
+        "dom_in_bounds": true,
+        "dom_motion_detected": true,
+        "pixel_diff": 0.692,
+        "tier1_pass": true,
+        "tier1_issues": [],
+        "tier2_pass": true,
+        "behavior_failures": []
+      },
+      "spec_digest": "af3d03e8150d17522de130ed1b3f683f50d025c444ce6a84cdb430d4dc67c81b"
+    },
+    {
+      "scene_id": "heldout_scale_3",
+      "reference": {
+        "verification_level": "tier2_behavior",
+        "verification_status": "behavior_verified_pass",
+        "passed": true,
+        "xml_ok": true,
+        "has_svg": true,
+        "js_errors": [],
+        "external_requests_blocked": [],
+        "non_blank": true,
+        "dom_in_bounds": true,
+        "dom_motion_detected": true,
+        "pixel_diff": 0.9624,
+        "tier1_pass": true,
+        "tier1_issues": [],
+        "tier2_pass": true,
+        "behavior_failures": []
+      },
+      "broken": {
+        "verification_level": "tier2_behavior",
+        "verification_status": "failed",
+        "passed": false,
+        "xml_ok": true,
+        "has_svg": true,
+        "js_errors": [],
+        "external_requests_blocked": [],
+        "non_blank": true,
+        "dom_in_bounds": true,
+        "dom_motion_detected": false,
+        "pixel_diff": 0.0,
+        "tier1_pass": false,
+        "tier1_issues": [
+          "No visual or DOM motion detected (pixel_diff=0.000)"
+        ],
+        "tier2_pass": false,
+        "behavior_failures": [
+          "[scale] #bubble ratio=(1.00,1.00), expected=(1.85,1.30)",
+          "No visual or DOM motion detected (pixel_diff=0.000)"
+        ]
+      },
+      "spec_digest": "09faa117347fdd03a090e5d32be9018c45842c3757b6fd9f70ac30869142491f"
+    },
+    {
+      "scene_id": "heldout_scale_4",
+      "reference": {
+        "verification_level": "tier2_behavior",
+        "verification_status": "behavior_verified_pass",
+        "passed": true,
+        "xml_ok": true,
+        "has_svg": true,
+        "js_errors": [],
+        "external_requests_blocked": [],
+        "non_blank": true,
+        "dom_in_bounds": true,
+        "dom_motion_detected": true,
+        "pixel_diff": 1.2621,
+        "tier1_pass": true,
+        "tier1_issues": [],
+        "tier2_pass": true,
+        "behavior_failures": []
+      },
+      "broken": {
+        "verification_level": "tier2_behavior",
+        "verification_status": "failed",
+        "passed": false,
+        "xml_ok": true,
+        "has_svg": true,
+        "js_errors": [],
+        "external_requests_blocked": [],
+        "non_blank": true,
+        "dom_in_bounds": true,
+        "dom_motion_detected": false,
+        "pixel_diff": 0.0,
+        "tier1_pass": false,
+        "tier1_issues": [
+          "No visual or DOM motion detected (pixel_diff=0.000)"
+        ],
+        "tier2_pass": false,
+        "behavior_failures": [
+          "[scale] #bubble ratio=(1.00,1.00), expected=(2.00,1.40)",
+          "No visual or DOM motion detected (pixel_diff=0.000)"
+        ]
+      },
+      "spec_digest": "17873159fdcee546c23f38d1f3e65b200d91ea2c9ae5b2002c91d26fe9745413"
+    },
+    {
+      "scene_id": "heldout_sequence_0",
+      "reference": {
+        "verification_level": "tier2_behavior",
+        "verification_status": "behavior_verified_pass",
+        "passed": true,
+        "xml_ok": true,
+        "has_svg": true,
+        "js_errors": [],
+        "external_requests_blocked": [],
+        "non_blank": true,
+        "dom_in_bounds": true,
+        "dom_motion_detected": true,
+        "pixel_diff": 1.7938,
+        "tier1_pass": true,
+        "tier1_issues": [],
+        "tier2_pass": true,
+        "behavior_failures": []
+      },
+      "spec_digest": "7d6422b879f172f7feb01503fda637c1bcb579c0673093bc4f9fd15534c024cf"
+    },
+    {
+      "scene_id": "heldout_sequence_1",
+      "reference": {
+        "verification_level": "tier2_behavior",
+        "verification_status": "behavior_verified_pass",
+        "passed": true,
+        "xml_ok": true,
+        "has_svg": true,
+        "js_errors": [],
+        "external_requests_blocked": [],
+        "non_blank": true,
+        "dom_in_bounds": true,
+        "dom_motion_detected": true,
+        "pixel_diff": 1.9925,
+        "tier1_pass": true,
+        "tier1_issues": [],
+        "tier2_pass": true,
+        "behavior_failures": []
+      },
+      "spec_digest": "35923cb38e6d1c0f504fa7e546b00b02c94c6fd15fe69b8de7b3d1206df43f2b"
+    },
+    {
+      "scene_id": "heldout_sequence_2",
+      "reference": {
+        "verification_level": "tier2_behavior",
+        "verification_status": "behavior_verified_pass",
+        "passed": true,
+        "xml_ok": true,
+        "has_svg": true,
+        "js_errors": [],
+        "external_requests_blocked": [],
+        "non_blank": true,
+        "dom_in_bounds": true,
+        "dom_motion_detected": true,
+        "pixel_diff": 2.1785,
+        "tier1_pass": true,
+        "tier1_issues": [],
+        "tier2_pass": true,
+        "behavior_failures": []
+      },
+      "spec_digest": "cf6bf1bfc555763a8cbcaaa337b830c2e57ab2a0668c733d9a9d4d2957c24375"
+    },
+    {
+      "scene_id": "heldout_sequence_3",
+      "reference": {
+        "verification_level": "tier2_behavior",
+        "verification_status": "behavior_verified_pass",
+        "passed": true,
+        "xml_ok": true,
+        "has_svg": true,
+        "js_errors": [],
+        "external_requests_blocked": [],
+        "non_blank": true,
+        "dom_in_bounds": true,
+        "dom_motion_detected": true,
+        "pixel_diff": 2.3211,
+        "tier1_pass": true,
+        "tier1_issues": [],
+        "tier2_pass": true,
+        "behavior_failures": []
+      },
+      "broken": {
+        "verification_level": "tier2_behavior",
+        "verification_status": "failed",
+        "passed": false,
+        "xml_ok": true,
+        "has_svg": true,
+        "js_errors": [],
+        "external_requests_blocked": [],
+        "non_blank": true,
+        "dom_in_bounds": true,
+        "dom_motion_detected": true,
+        "pixel_diff": 4.2313,
+        "tier1_pass": true,
+        "tier1_issues": [],
+        "tier2_pass": false,
+        "behavior_failures": [
+          "[translation] #output moved before begin=1.3s",
+          "[sequence] #output started at 0.00s before #input ended at 1.33s"
+        ]
+      },
+      "spec_digest": "cf50af7beb2647bf7c9e5ae393ca4b200c930b12556c75cfa1147c735487c96c"
+    },
+    {
+      "scene_id": "heldout_sequence_4",
+      "reference": {
+        "verification_level": "tier2_behavior",
+        "verification_status": "behavior_verified_pass",
+        "passed": true,
+        "xml_ok": true,
+        "has_svg": true,
+        "js_errors": [],
+        "external_requests_blocked": [],
+        "non_blank": true,
+        "dom_in_bounds": true,
+        "dom_motion_detected": true,
+        "pixel_diff": 2.4167,
+        "tier1_pass": true,
+        "tier1_issues": [],
+        "tier2_pass": true,
+        "behavior_failures": []
+      },
+      "broken": {
+        "verification_level": "tier2_behavior",
+        "verification_status": "failed",
+        "passed": false,
+        "xml_ok": true,
+        "has_svg": true,
+        "js_errors": [],
+        "external_requests_blocked": [],
+        "non_blank": true,
+        "dom_in_bounds": true,
+        "dom_motion_detected": true,
+        "pixel_diff": 4.312,
+        "tier1_pass": true,
+        "tier1_issues": [],
+        "tier2_pass": false,
+        "behavior_failures": [
+          "[translation] #output moved before begin=1.4s",
+          "[sequence] #output started at 0.00s before #input ended at 1.43s"
+        ]
+      },
+      "spec_digest": "961fdb6b332e03eacfc4c3dcab7eade337eb3bcc287a6d21257cc9baf8f3e50c"
+    },
+    {
+      "scene_id": "heldout_stagger_reveal_0",
+      "reference": {
+        "verification_level": "tier2_behavior",
+        "verification_status": "behavior_verified_pass",
+        "passed": true,
+        "xml_ok": true,
+        "has_svg": true,
+        "js_errors": [],
+        "external_requests_blocked": [],
+        "non_blank": true,
+        "dom_in_bounds": true,
+        "dom_motion_detected": true,
+        "pixel_diff": 1.848,
+        "tier1_pass": true,
+        "tier1_issues": [],
+        "tier2_pass": true,
+        "behavior_failures": []
+      },
+      "spec_digest": "fa8fc6440cd888d40d83d36029580cef316ede09783e0b95689b94666f27e237"
+    },
+    {
+      "scene_id": "heldout_stagger_reveal_1",
+      "reference": {
+        "verification_level": "tier2_behavior",
+        "verification_status": "behavior_verified_pass",
+        "passed": true,
+        "xml_ok": true,
+        "has_svg": true,
+        "js_errors": [],
+        "external_requests_blocked": [],
+        "non_blank": true,
+        "dom_in_bounds": true,
+        "dom_motion_detected": true,
+        "pixel_diff": 1.848,
+        "tier1_pass": true,
+        "tier1_issues": [],
+        "tier2_pass": true,
+        "behavior_failures": []
+      },
+      "spec_digest": "eac9aaaf22b294b7473df9a8804d2412c8b5f93a0f442219a67eeda754ef525e"
+    },
+    {
+      "scene_id": "heldout_stagger_reveal_2",
+      "reference": {
+        "verification_level": "tier2_behavior",
+        "verification_status": "behavior_verified_pass",
+        "passed": true,
+        "xml_ok": true,
+        "has_svg": true,
+        "js_errors": [],
+        "external_requests_blocked": [],
+        "non_blank": true,
+        "dom_in_bounds": true,
+        "dom_motion_detected": true,
+        "pixel_diff": 1.848,
+        "tier1_pass": true,
+        "tier1_issues": [],
+        "tier2_pass": true,
+        "behavior_failures": []
+      },
+      "spec_digest": "471eec677a64248a27336c83feaf8b15aa369e9af07640139c1ae0d70cb28a3f"
+    },
+    {
+      "scene_id": "heldout_stagger_reveal_3",
+      "reference": {
+        "verification_level": "tier2_behavior",
+        "verification_status": "behavior_verified_pass",
+        "passed": true,
+        "xml_ok": true,
+        "has_svg": true,
+        "js_errors": [],
+        "external_requests_blocked": [],
+        "non_blank": true,
+        "dom_in_bounds": true,
+        "dom_motion_detected": true,
+        "pixel_diff": 1.848,
+        "tier1_pass": true,
+        "tier1_issues": [],
+        "tier2_pass": true,
+        "behavior_failures": []
+      },
+      "broken": {
+        "verification_level": "tier2_behavior",
+        "verification_status": "failed",
+        "passed": false,
+        "xml_ok": true,
+        "has_svg": true,
+        "js_errors": [],
+        "external_requests_blocked": [],
+        "non_blank": true,
+        "dom_in_bounds": true,
+        "dom_motion_detected": true,
+        "pixel_diff": 3.6039,
+        "tier1_pass": true,
+        "tier1_issues": [],
+        "tier2_pass": false,
+        "behavior_failures": [
+          "[stagger_reveal] #node-b revealed at 0.03s <= prev 0.03s",
+          "[stagger_reveal] #node-c stagger gap 1.62s != expected 0.81s"
+        ]
+      },
+      "spec_digest": "a0d39302dca01588b9139ade0fcb96a5d2ba8f115ab861f26fc7ed8cee93c7cb"
+    },
+    {
+      "scene_id": "heldout_stagger_reveal_4",
+      "reference": {
+        "verification_level": "tier2_behavior",
+        "verification_status": "behavior_verified_pass",
+        "passed": true,
+        "xml_ok": true,
+        "has_svg": true,
+        "js_errors": [],
+        "external_requests_blocked": [],
+        "non_blank": true,
+        "dom_in_bounds": true,
+        "dom_motion_detected": true,
+        "pixel_diff": 1.848,
+        "tier1_pass": true,
+        "tier1_issues": [],
+        "tier2_pass": true,
+        "behavior_failures": []
+      },
+      "broken": {
+        "verification_level": "tier2_behavior",
+        "verification_status": "failed",
+        "passed": false,
+        "xml_ok": true,
+        "has_svg": true,
+        "js_errors": [],
+        "external_requests_blocked": [],
+        "non_blank": true,
+        "dom_in_bounds": true,
+        "dom_motion_detected": true,
+        "pixel_diff": 3.6039,
+        "tier1_pass": true,
+        "tier1_issues": [],
+        "tier2_pass": false,
+        "behavior_failures": [
+          "[stagger_reveal] #node-b revealed at 0.03s <= prev 0.03s",
+          "[stagger_reveal] #node-c stagger gap 1.86s != expected 0.93s"
+        ]
+      },
+      "spec_digest": "443380cba6225f28a5cee765cf8a35cb1b85b4ce8f7233628b1b6a18c78d8c63"
+    }
+  ]
+}

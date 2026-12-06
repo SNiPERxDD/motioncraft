@@ -1,0 +1,47 @@
+{
+  "model": "gemma-4-26b-a4b-it",
+  "rounds": 2,
+  "failed_adaptations": 54,
+  "repaired_verified": 32,
+  "repaired_by_round": {
+    "1": 26,
+    "2": 6
+  },
+  "repaired_behavior_verified": 9,
+  "by_failure_category": {
+    "blank_render": {
+      "repaired": 4,
+      "total": 9
+    },
+    "broken_event_chain": {
+      "repaired": 3,
+      "total": 4
+    },
+    "invalid_xml_or_missing_svg": {
+      "repaired": 4,
+      "total": 7
+    },
+    "keysplines_out_of_range": {
+      "repaired": 15,
+      "total": 19
+    },
+    "no_motion": {
+      "repaired": 6,
+      "total": 15
+    },
+    "out_of_bounds": {
+      "repaired": 6,
+      "total": 12
+    },
+    "static_element_tampered": {
+      "repaired": 3,
+      "total": 6
+    }
+  },
+  "final_pool": {
+    "original_fallback": 22,
+    "adapted_verified": 62,
+    "adapted_repaired": 32
+  },
+  "api_errors": 0
+}

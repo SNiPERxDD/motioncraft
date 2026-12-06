@@ -82,7 +82,7 @@ def main():
             for i in range(5):
                 row = make_case(family,i)
                 spec=row["check_spec"]
-                spec["static_refs"]=extract_static_refs(page,row["completion"],spec["static_ids"])
+                spec["static_refs"]=extract_static_refs(page,row["completion"],spec["static_ids"]) if row["task_type"]=="repair" else {}
                 good=verify_sample(page,row["completion"],spec)
                 if not good["passed"]:
                     raise AssertionError(f"Reference failed: {row['scene_id']}: {good}")

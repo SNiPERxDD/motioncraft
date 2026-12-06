@@ -1,0 +1,24 @@
+{
+  "historical_all_129": {
+    "n": 129,
+    "tp": 86,
+    "tn": 19,
+    "fp": 14,
+    "fn": 10,
+    "agreement_rate": 0.814,
+    "balanced_accuracy": 0.7358
+  },
+  "finalverifier_all_129": {
+    "n": 129,
+    "tp": 87,
+    "tn": 19,
+    "fp": 14,
+    "fn": 9,
+    "agreement_rate": 0.8217,
+    "balanced_accuracy": 0.741
+  },
+  "human_label_rows": 129,
+  "completions_available": 129,
+  "completions_missing": 0,
+  "source": "triage_server.load_items via render_clips.human_labeled_items (group=sagoge)"
+}

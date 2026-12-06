@@ -55,3 +55,9 @@ id_ed25519
 dumps/
 context/
 last_response_dump.html
+
+# --- MotionCraft local-only files ---
+GeminiGPT.txt
+video/.claude/
+eval/compound_sanity_v2.jsonl*
+eval/smoke*.jsonl*

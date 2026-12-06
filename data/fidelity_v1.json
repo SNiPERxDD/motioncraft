@@ -1,0 +1,41 @@
+{
+  "note": "Structural faithfulness of V1 adaptations to the source SVG; Tier 1/2 do not check it.",
+  "groups": {
+    "all_adapted_sagoge": {
+      "viewbox_preserved": 4,
+      "size_preserved": 2,
+      "shape_count_preserved": 12,
+      "n": 86
+    },
+    "accepted_sagoge": {
+      "viewbox_preserved": 4,
+      "size_preserved": 1,
+      "shape_count_preserved": 6,
+      "n": 45
+    },
+    "all_adapted_procedural": {
+      "viewbox_preserved": 30,
+      "size_preserved": 29,
+      "shape_count_preserved": 16,
+      "n": 30
+    },
+    "accepted_procedural": {
+      "viewbox_preserved": 17,
+      "size_preserved": 17,
+      "shape_count_preserved": 10,
+      "n": 17
+    },
+    "repaired_procedural": {
+      "viewbox_preserved": 9,
+      "size_preserved": 8,
+      "shape_count_preserved": 6,
+      "n": 9
+    },
+    "repaired_sagoge": {
+      "viewbox_preserved": 0,
+      "size_preserved": 1,
+      "shape_count_preserved": 4,
+      "n": 23
+    }
+  }
+}

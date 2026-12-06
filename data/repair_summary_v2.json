@@ -1,0 +1,42 @@
+{
+  "model": "gemma-4-26b-a4b-it",
+  "rounds": 2,
+  "failed_adaptations": 25,
+  "repaired_verified": 15,
+  "repaired_by_round": {
+    "0": 8,
+    "1": 5,
+    "2": 2
+  },
+  "repaired_by_method": {
+    "deterministic_static_restore": 8,
+    "model": 7
+  },
+  "ground_truth_guided": 8,
+  "brief": "original source brief",
+  "repaired_behavior_verified": 8,
+  "by_failure_category": {
+    "no_motion": {
+      "repaired": 7,
+      "total": 13
+    },
+    "other": {
+      "repaired": 0,
+      "total": 1
+    },
+    "out_of_bounds": {
+      "repaired": 0,
+      "total": 3
+    },
+    "static_element_tampered": {
+      "repaired": 8,
+      "total": 8
+    }
+  },
+  "final_pool": {
+    "adapted_repaired": 15,
+    "adapted_verified": 91,
+    "original_fallback": 10
+  },
+  "api_errors": 0
+}

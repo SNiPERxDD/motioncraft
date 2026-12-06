@@ -1,0 +1,13 @@
+{
+  "source_rows": 116,
+  "paired_rows": 116,
+  "unmatched_rows": 0,
+  "paired_transitions": {
+    "True->True": 62,
+    "True->False": 54
+  },
+  "adapted_accepted": 62,
+  "adapted_behavior_verified": 17,
+  "invented_rows": 100,
+  "invented_render_verified": 53
+}

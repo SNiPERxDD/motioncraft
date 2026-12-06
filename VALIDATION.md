@@ -1,16 +1,80 @@
-# Validation status
+# Validation
 
-## Verified during preparation
+What has been run, how it was checked, and what has not been validated. Results are in [README.md](README.md) and [reports/](reports/).
 
-- The two source scripts were extracted directly from Gemini's pasted Python code blocks and retained as the basis of the verifier and pilot.
-- The repository's Python files compile.
-- 19 browser-independent unit tests pass, covering extraction, declarative SVG policy, duration inference, geometry predicates, missing/hidden elements, unchanged anchors, sequence/stagger logic, Tier 1 telemetry, image differences, 30-row pilot allocation, distinct held-out case construction, source normalization, immutable lineage and matched retrieval-pool sizing.
-- The Adaption request shapes were checked against the official Python quickstart, Adaptive Data API, Invent guide, dataset export schema and Responses API documentation.
+## Unit tests
 
-## Pending local integration
+```bash
+./.venv/bin/python -m unittest discover -s tests
+```
 
-The workspace did not have a usable Chromium binary. Installing Playwright Chromium returned HTTP 403 from the download host, so the full render pilot, held-out reference rendering and live end-to-end tests could not be executed here. No Adaption API key was present. Neither source downloads nor billable platform/inference jobs were launched.
+49 tests pass. Besides extraction, policy and pipeline logic, they include a negative control for each behaviour predicate, so that a known-bad animation fails for the intended reason:
 
-Run `python preflight.py` and `python pilot_procedural.py` locally to establish the first actual browser evidence. SDK and export schemas are based on documentation; platform authentication, exact source rows, export lineage and billing remain to be validated with the account. Unmatched export rows are written to a quarantine JSONL rather than silently treated as verified.
+- translation that reaches the right endpoint but finishes too early;
+- a stagger delayed as a whole;
+- oscillating scale where monotonic scale is required;
+- cumulative drift of a "static" element;
+- wrong orbit radius;
+- a frozen secondary animation;
+- unrelated artwork damaged during repair.
 
-The unit test result is not an animation benchmark result. The generated files, platform metrics and gallery represent observations from local runs.
+Three further groups of tests cover the rest:
+
+- Arrival-timing mode: linear and ease-in-out moves pass; early start, late arrival and early settling fail.
+- XML-aware fidelity parsing, for single- and double-quoted attributes.
+- Nested-group static restore.
+
+## Real Chromium runs
+
+The Tier 1 and Tier 2 results reported in the README come from Playwright Chromium. The verifier seeks SMIL and CSS timelines to fixed times, so they do not depend on wall-clock speed.
+
+**Benchmark checks.** Before any inference, every Compound Benchmark V2 reference solution passed and every injected corruption failed for its intended predicate. The benchmark file was then frozen; its SHA-256 is in `eval/heldout_compound_v2.jsonl.manifest.json`.
+
+**Re-verification under the final verifier.** After the verifier fixes, saved datasets and outputs were re-checked without any new inference:
+
+| Dataset | Historical | Final verifier |
+|---|---:|---:|
+| Original seed | 116/116 | 116/116 (Tier 2: 30/30 procedural) |
+| Tier 1 vs 129 human labels | 81.4% agreement (TP 86, TN 19, FP 14, FN 10) | 82.2% (TP 87, TN 19, FP 14, FN 9) |
+| Invent V1 | 53/100 | 56/100 (Tier 1) |
+| Benchmark V2 references | 30/30 | 30/30 |
+| Compound V2 references | — | 24/24 |
+| Saved Benchmark V2 outputs | 90/120 | 90/120 (same per-condition counts) |
+| Retrieval pools E1, E2, F | — | 116/116 each |
+| Compound V2 outputs (default predicate) | 432 verdicts | 432/432 reproduced |
+
+Sources: `reports/reverification_finalverifier.json`, `reports/compound_v2_timing_sensitivity.md`.
+
+## Pre-declared vs post-hoc
+
+**Fixed before results were seen:**
+
+- the Compound V2 tasks, conditions and k;
+- the default verifier;
+- the Tier-3 v2 protocol (`reports/tier3_protocol_v2.md`).
+
+**Post-hoc, and labelled as such wherever it appears:**
+
+- the arrival-timing predicate;
+- the timing re-score.
+
+The Tier-3 v2 validation split is not fully blind: the validation results of an earlier video-input run were viewed first.
+
+## Not validated
+
+**Human labels.** They are provisional, single-annotator, and were collected with a preview that changed `repeatCount`.
+
+**Small samples.**
+
+- The downstream comparisons cover 24–30 tasks and one model. No difference between example pools is statistically significant.
+- The compound benchmark never retrieves SAgoge rows. SAgoge adaptations are evaluated only by the audit.
+
+**Tier 3.** Its semantic check is at chance (ROC-AUC 0.51). Tier 3 is exploratory and was not used to build any pool.
+
+**Fine-tuning.** No model was fine-tuned. All downstream results use in-context retrieval.
+
+**Verifier scope.**
+
+- It supports declarative SVG/CSS animation only.
+- Sampling and geometry tolerances are approximations.
+- It does not judge aesthetic quality or faithfulness to the source; fidelity is reported separately by the audit.

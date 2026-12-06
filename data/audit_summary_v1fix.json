@@ -1,0 +1,43 @@
+{
+  "source_rows": 116,
+  "paired_rows": 116,
+  "unmatched_rows": 0,
+  "paired_transitions": {
+    "True->True": 63,
+    "True->False": 53
+  },
+  "adapted_accepted": 63,
+  "adapted_behavior_verified": 17,
+  "invented_rows": 0,
+  "invented_render_verified": 0,
+  "adapted_failure_categories": {
+    "no_motion": 15,
+    "keysplines_out_of_range": 19,
+    "static_element_tampered": 6,
+    "invalid_xml_or_missing_svg": 7,
+    "blank_render": 7,
+    "broken_event_chain": 4,
+    "out_of_bounds": 12
+  },
+  "fidelity": {
+    "all_adapted": {
+      "viewbox_preserved": 34,
+      "size_preserved": 31,
+      "shape_count_preserved": 28,
+      "n": 116
+    },
+    "accepted": {
+      "viewbox_preserved": 21,
+      "size_preserved": 18,
+      "shape_count_preserved": 16,
+      "n": 63
+    },
+    "accepted_sagoge": {
+      "viewbox_preserved": 4,
+      "size_preserved": 1,
+      "shape_count_preserved": 6,
+      "n": 46
+    }
+  },
+  "median_completion_chars": 5981
+}

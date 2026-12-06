@@ -1,0 +1,189 @@
+{
+  "sagoge_total": 129,
+  "sagoge_labeled": 129,
+  "human_label_counts": {
+    "good": 96,
+    "broken": 11,
+    "mismatch": 1,
+    "clipped": 21
+  },
+  "confusion_matrix": {
+    "true_positive_tier1_pass_human_good": 86,
+    "false_positive_tier1_pass_human_bad": 14,
+    "false_negative_tier1_fail_human_good": 10,
+    "true_negative_tier1_fail_human_bad": 19
+  },
+  "agreement_rate": 0.814,
+  "tier1_precision": 0.86,
+  "tier1_recall": 0.8958,
+  "false_positive_examples": [
+    {
+      "scene_id": "sagoge_59a6665b03076fbb4502",
+      "source_line": 12,
+      "human_label": "clipped",
+      "prompt": "You are an expert in SVG animation creation. Given an instruction, generate an SVG animation that follows it.\n Instruction: The video shows an animated weather "
+    },
+    {
+      "scene_id": "sagoge_8e9506813e9d9bfda761",
+      "source_line": 16,
+      "human_label": "clipped",
+      "prompt": "You are a professional in vector animation. Please generate an SVG animation according to the following instruction.\n Instruction: The video shows a black cloud"
+    },
+    {
+      "scene_id": "sagoge_a589b1a568fbf10d752c",
+      "source_line": 26,
+      "human_label": "clipped",
+      "prompt": "You are an expert in SVG animation creation. Given an instruction, generate an SVG animation that follows it.\n Instruction: The video shows a static image of a "
+    },
+    {
+      "scene_id": "sagoge_e212c380544dbbad2f95",
+      "source_line": 28,
+      "human_label": "clipped",
+      "prompt": "You are a skilled SVG animation designer. Based on the instruction below, produce an SVG animation that meets the requirement.\n Instruction: The video shows an "
+    },
+    {
+      "scene_id": "sagoge_a839446a51ba830ece4f",
+      "source_line": 32,
+      "human_label": "clipped",
+      "prompt": "You are an expert in SVG animation creation. Given an instruction, generate an SVG animation that follows it.\n Instruction: The video is very short and simple. "
+    },
+    {
+      "scene_id": "sagoge_1d6653ece36bd1e411c6",
+      "source_line": 37,
+      "human_label": "clipped",
+      "prompt": "You are a skilled SVG animation designer. Based on the instruction below, produce an SVG animation that meets the requirement.\n Instruction: The video shows a w"
+    },
+    {
+      "scene_id": "sagoge_58907b5f2bc8959182e9",
+      "source_line": 47,
+      "human_label": "clipped",
+      "prompt": "You are a skilled SVG animation designer. Based on the instruction below, produce an SVG animation that meets the requirement.\n Instruction: The video shows a b"
+    },
+    {
+      "scene_id": "sagoge_c323cd7dcf152c0df462",
+      "source_line": 51,
+      "human_label": "clipped",
+      "prompt": "You are an expert in SVG animation creation. Given an instruction, generate an SVG animation that follows it.\n Instruction: The video shows an animated weather "
+    },
+    {
+      "scene_id": "sagoge_ad7aebbf7e01cb851fac",
+      "source_line": 75,
+      "human_label": "clipped",
+      "prompt": "You are an expert in SVG animation creation. Given an instruction, generate an SVG animation that follows it.\n Instruction: The video shows a cloud icon. At fir"
+    },
+    {
+      "scene_id": "sagoge_9685b3c03e5b5ed59305",
+      "source_line": 91,
+      "human_label": "clipped",
+      "prompt": "You are an expert in SVG animation coding. Create SVG animation code that fulfills the instruction.\n Instruction: The video shows an animation of a cloud icon. "
+    },
+    {
+      "scene_id": "sagoge_ad98bc2c458a4cdd17f2",
+      "source_line": 96,
+      "human_label": "broken",
+      "prompt": "You are an expert in SVG animation coding. Create SVG animation code that fulfills the instruction.\n Instruction: The video displays a simple animation of a bla"
+    },
+    {
+      "scene_id": "sagoge_972dcd31948aa3327bf6",
+      "source_line": 101,
+      "human_label": "clipped",
+      "prompt": "As an expert in SVG animation, you will be given an instruction. Please output an SVG animation that matches it.\n Instruction: The video shows a cloud icon bein"
+    },
+    {
+      "scene_id": "sagoge_1b32d411caf115210272",
+      "source_line": 124,
+      "human_label": "clipped",
+      "prompt": "You are a professional in vector animation. Please generate an SVG animation according to the following instruction.\n Instruction: The video shows an animated w"
+    },
+    {
+      "scene_id": "sagoge_40623dbfc8ca216344e9",
+      "source_line": 126,
+      "human_label": "clipped",
+      "prompt": "You are an expert in SVG animation creation. Given an instruction, generate an SVG animation that follows it.\n Instruction: The video shows a weather icon anima"
+    }
+  ],
+  "false_negative_examples": [
+    {
+      "scene_id": "sagoge_15e5580f83fe1da92be3",
+      "source_line": 30,
+      "tier1_issues": [
+        "No visual or DOM motion detected (pixel_diff=0.140)"
+      ],
+      "prompt": "You are a skilled SVG animation designer. Based on the instruction below, produce an SVG animation that meets the requirement.\n Instruction: The video shows a w"
+    },
+    {
+      "scene_id": "sagoge_cb6109f29694abbd7615",
+      "source_line": 52,
+      "tier1_issues": [
+        "No visual or DOM motion detected (pixel_diff=0.111)"
+      ],
+      "prompt": "You are an expert in SVG animation creation. Given an instruction, generate an SVG animation that follows it.\n Instruction: The video shows an animated weather "
+    },
+    {
+      "scene_id": "sagoge_dc1ffc40d82503bc18f1",
+      "source_line": 55,
+      "tier1_issues": [
+        "Tier 1 containment failed: path[71] outside viewBox (-27.2,26.7)-(-4.4,45.7)"
+      ],
+      "prompt": "You are an expert in SVG animation coding. Create SVG animation code that fulfills the instruction.\n Instruction: The video shows a yellow Easter egg with color"
+    },
+    {
+      "scene_id": "sagoge_50e82a022820c315fae1",
+      "source_line": 70,
+      "tier1_issues": [
+        "No visual or DOM motion detected (pixel_diff=0.043)"
+      ],
+      "prompt": "You are an expert in SVG animation creation. Given an instruction, generate an SVG animation that follows it.\n Instruction: The video shows a simple animation o"
+    },
+    {
+      "scene_id": "sagoge_c9265a6cbe00713a66f8",
+      "source_line": 72,
+      "tier1_issues": [
+        "No visual or DOM motion detected (pixel_diff=0.050)"
+      ],
+      "prompt": "You are an expert in SVG animation coding. Create SVG animation code that fulfills the instruction.\n Instruction: The video shows a simple animation of a countd"
+    },
+    {
+      "scene_id": "sagoge_5bd2a5d369dd6be0484f",
+      "source_line": 83,
+      "tier1_issues": [
+        "Rendered frames are blank"
+      ],
+      "prompt": "You are an expert in SVG animation creation. Given an instruction, generate an SVG animation that follows it.\n Instruction: The video shows a red feather writin"
+    },
+    {
+      "scene_id": "sagoge_d04e52cf093bbd6714e2",
+      "source_line": 85,
+      "tier1_issues": [
+        "No visual or DOM motion detected (pixel_diff=0.055)"
+      ],
+      "prompt": "As an expert in SVG animation, you will be given an instruction. Please output an SVG animation that matches it.\n Instruction: The video shows a simple animatio"
+    },
+    {
+      "scene_id": "sagoge_a9a22609acfd1f8427d6",
+      "source_line": 92,
+      "tier1_issues": [
+        "No visual or DOM motion detected (pixel_diff=0.033)"
+      ],
+      "prompt": "You are a skilled SVG animation designer. Based on the instruction below, produce an SVG animation that meets the requirement.\n Instruction: The video shows a s"
+    },
+    {
+      "scene_id": "sagoge_f5e3e0008282964b5a80",
+      "source_line": 97,
+      "tier1_issues": [
+        "No visual or DOM motion detected (pixel_diff=0.032)"
+      ],
+      "prompt": "You are a skilled SVG animation designer. Based on the instruction below, produce an SVG animation that meets the requirement.\n Instruction: The video shows a s"
+    },
+    {
+      "scene_id": "sagoge_df39d6d071e8fd86ab8a",
+      "source_line": 104,
+      "tier1_issues": [
+        "No visual or DOM motion detected (pixel_diff=0.074)"
+      ],
+      "prompt": "You are a professional in vector animation. Please generate an SVG animation according to the following instruction.\n Instruction: The video shows a weather ico"
+    }
+  ],
+  "seed_human_good_all_count": 126,
+  "seed_human_and_tier1_count": 116
+}

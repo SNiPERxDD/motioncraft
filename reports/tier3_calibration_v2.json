@@ -1,0 +1,159 @@
+{
+  "model": "gemini-decision-1",
+  "protocol": "reports/tier3_protocol_v2.md",
+  "input": "12 timestamped low-resolution frames per clip",
+  "candidates": 24,
+  "rule": {
+    "feature": "mean_all",
+    "threshold": 0.5,
+    "combine": "tier1_and_tier3",
+    "fitted_on": "calibration split only"
+  },
+  "labels": "provisional human triage (preview modified repeatCount)",
+  "split_sizes": {
+    "calibration": 66,
+    "validation": 63
+  },
+  "split_negatives": {
+    "calibration": 16,
+    "validation": 17
+  },
+  "results": {
+    "calibration": {
+      "tier1_only": {
+        "n": 66,
+        "accuracy": 0.8333,
+        "balanced_accuracy": 0.7837,
+        "precision": 0.898,
+        "recall": 0.88,
+        "specificity": 0.6875,
+        "tp": 44,
+        "tn": 11,
+        "fp": 5,
+        "fn": 6
+      },
+      "tier3_rule": {
+        "n": 66,
+        "accuracy": 0.8182,
+        "balanced_accuracy": 0.795,
+        "precision": 0.913,
+        "recall": 0.84,
+        "specificity": 0.75,
+        "tp": 42,
+        "tn": 12,
+        "fp": 4,
+        "fn": 8
+      }
+    },
+    "validation": {
+      "tier1_only": {
+        "n": 63,
+        "accuracy": 0.7937,
+        "balanced_accuracy": 0.6918,
+        "precision": 0.8235,
+        "recall": 0.913,
+        "specificity": 0.4706,
+        "tp": 42,
+        "tn": 8,
+        "fp": 9,
+        "fn": 4
+      },
+      "tier3_rule": {
+        "n": 63,
+        "accuracy": 0.8095,
+        "balanced_accuracy": 0.7398,
+        "precision": 0.8542,
+        "recall": 0.8913,
+        "specificity": 0.5882,
+        "tp": 41,
+        "tn": 10,
+        "fp": 7,
+        "fn": 5
+      }
+    },
+    "all": {
+      "tier1_only": {
+        "n": 129,
+        "accuracy": 0.814,
+        "balanced_accuracy": 0.7358,
+        "precision": 0.86,
+        "recall": 0.8958,
+        "specificity": 0.5758,
+        "tp": 86,
+        "tn": 19,
+        "fp": 14,
+        "fn": 10
+      },
+      "tier3_rule": {
+        "n": 129,
+        "accuracy": 0.814,
+        "balanced_accuracy": 0.7656,
+        "precision": 0.883,
+        "recall": 0.8646,
+        "specificity": 0.6667,
+        "tp": 83,
+        "tn": 22,
+        "fp": 11,
+        "fn": 13
+      }
+    }
+  },
+  "validation_features": {
+    "communicates_concept": {
+      "roc_auc": 0.5077,
+      "mean_human_good": 0.657,
+      "mean_human_bad": 0.607
+    },
+    "visible_motion": {
+      "roc_auc": 0.7417,
+      "mean_human_good": 0.763,
+      "mean_human_bad": 0.488
+    },
+    "unintended_overlap": {
+      "roc_auc": 0.6215,
+      "mean_human_good": 0.779,
+      "mean_human_bad": 0.708
+    },
+    "labels_readable": {
+      "roc_auc": 0.6317,
+      "mean_human_good": 0.873,
+      "mean_human_bad": 0.87
+    },
+    "abrupt_jumps": {
+      "roc_auc": 0.5691,
+      "mean_human_good": 0.711,
+      "mean_human_bad": 0.678
+    },
+    "event_order_clear": {
+      "roc_auc": 0.7506,
+      "mean_human_good": 0.678,
+      "mean_human_bad": 0.531
+    },
+    "important_content_clipped": {
+      "roc_auc": 0.6189,
+      "mean_human_good": 0.806,
+      "mean_human_bad": 0.735
+    },
+    "visual_consistency": {
+      "roc_auc": 0.4757,
+      "mean_human_good": 0.547,
+      "mean_human_bad": 0.562
+    },
+    "mean_all": {
+      "roc_auc": 0.7251,
+      "mean_human_good": 0.727,
+      "mean_human_bad": 0.647
+    },
+    "min_all": {
+      "roc_auc": 0.7685,
+      "mean_human_good": 0.475,
+      "mean_human_bad": 0.275
+    },
+    "p_issue_none": {
+      "roc_auc": 0.5742,
+      "mean_human_good": 0.243,
+      "mean_human_bad": 0.22
+    }
+  },
+  "api_errors": 0
+}

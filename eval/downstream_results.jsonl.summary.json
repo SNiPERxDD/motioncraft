@@ -1,0 +1,70 @@
+{
+  "A": {
+    "completed_paired": 30,
+    "passed": 19,
+    "tier1_passed": 20,
+    "pass_rate": 0.6333333333333333,
+    "api_errors": 0,
+    "by_task_type": {
+      "generate": {
+        "passed": 9,
+        "total": 18
+      },
+      "repair": {
+        "passed": 10,
+        "total": 12
+      }
+    }
+  },
+  "B": {
+    "completed_paired": 30,
+    "passed": 26,
+    "tier1_passed": 29,
+    "pass_rate": 0.8666666666666667,
+    "api_errors": 0,
+    "by_task_type": {
+      "generate": {
+        "passed": 15,
+        "total": 18
+      },
+      "repair": {
+        "passed": 11,
+        "total": 12
+      }
+    }
+  },
+  "C": {
+    "completed_paired": 30,
+    "passed": 21,
+    "tier1_passed": 28,
+    "pass_rate": 0.7,
+    "api_errors": 0,
+    "by_task_type": {
+      "generate": {
+        "passed": 10,
+        "total": 18
+      },
+      "repair": {
+        "passed": 11,
+        "total": 12
+      }
+    }
+  },
+  "D": {
+    "completed_paired": 30,
+    "passed": 24,
+    "tier1_passed": 29,
+    "pass_rate": 0.8,
+    "api_errors": 0,
+    "by_task_type": {
+      "generate": {
+        "passed": 14,
+        "total": 18
+      },
+      "repair": {
+        "passed": 10,
+        "total": 12
+      }
+    }
+  }
+}

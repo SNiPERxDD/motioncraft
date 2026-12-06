@@ -1,16 +1,14 @@
-# HANDOVER — MotionCraft
+# Project log
 
-## Current state
+MotionCraft tests whether adapted SVG animation data remains valid and behaves as specified when rendered in Chromium. This log summarizes the published evidence; setup and reproduction steps are in [README.md](README.md) and [VALIDATION.md](VALIDATION.md).
 
-- **State 2026-12-06.** `.venv` and its matching Playwright Chromium build are ready. `.env` remains ignored and uncommitted.
-- **Validation.** 27 unit tests pass. Chromium smoke covered original-SVG playback, pause, scrub, replay, whole-scene loop, chain-first filtering, and serialized label saves. No billable jobs were launched.
-- **Triage playback.** Previews retain original SVG timing. `infer_timeline_duration` resolves SMIL `.end` and `.repeat(n)` begin chains and caps the whole-scene timeline at 40 seconds; verifier sampling keeps its prior 12-second cap. The accepted-chain filter shows all accepted SAgoge items and sorts dependent-event rows first.
-- **Provenance.** `seed_original.jsonl` has 116 unique IDs and no `/blob/cached/` URLs. The three requested seed files have restored provenance; ten good-all rows absent from the backup use its single consistent SAgoge revision and source URL. The prior agreement metrics are preserved in `data/tier1_human_agreement_provisional.json`.
-- **Preserved inputs.** The requested `pilot_data/`, benchmark files, backup/audit JSONL, human triage labels, and `.env` were left untouched.
-- **Local outputs.** `pilot_data/` and `eval/` contain generated results and remain untracked.
+The current results cover two adaptation runs on 116 source rows, repair of failed V2 rows, and three runs on a 24-task compound benchmark. Reports include the verifier's limits, a post-hoc timing sensitivity analysis, and the exploratory Tier-3 calibration results.
 
-## Next steps
+## Evidence
 
-- Follow `README.md`; start with `./.venv/bin/python prepare_seed.py --sagoge 0` for a procedural-only seed.
-- Review estimates before adding `--run` to adaptation or inference commands; that flag launches platform jobs.
-- Use `./.venv/bin/python`; the system Python lacks `python-dotenv`.
+- [Compound benchmark results](reports/compound_v2_results.md)
+- [Timing sensitivity analysis](reports/compound_v2_timing_sensitivity.md)
+- [Tier-3 protocol](reports/tier3_protocol_v2.md)
+- [Results gallery](docs/index.html)
+
+The benchmark is small, differences are not statistically significant, human labels are provisional, and Tier 3 is exploratory. See [VALIDATION.md](VALIDATION.md) for the full limitations and checks.

@@ -187,12 +187,21 @@ def unwrap_angles(angles: List[float]) -> List[float]:
     return out
 
 
-def image_stats(png_bytes: bytes) -> Tuple[bool, float]:
+def image_stats(png_bytes: bytes, svg_bounds: Optional[Tuple[float, float, float, float]] = None) -> Tuple[bool, float]:
+    """Measure foreground within the visible SVG box when its screenshot bounds are known."""
     im = Image.open(io.BytesIO(png_bytes)).convert("RGB")
+    if svg_bounds:
+        x, y, width, height = svg_bounds
+        left, top = max(0, math.floor(x)), max(0, math.floor(y))
+        right = min(im.width, math.ceil(x + width))
+        bottom = min(im.height, math.ceil(y + height))
+        if right > left and bottom > top:
+            im = im.crop((left, top, right, bottom))
     extrema = im.getextrema()
     non_uniform = any(lo != hi for lo, hi in extrema)
     dark = ImageChops.darker(ImageChops.darker(*im.split()[:2]), im.split()[2])
-    fg = sum(dark.histogram()[:250]) / max(im.width * im.height, 1)
+    area = max(im.width * im.height, 1)
+    fg = sum(dark.histogram()[:250]) / max(area, 1)
     return non_uniform and fg > 0.002, fg
 
 
@@ -244,6 +253,14 @@ def eval_element_activity(series: List[Dict[str, Any]], times: List[float]) -> T
                 first_t = 0.5 * (times[i - 1] + times[i]) if i > 1 else times[0]
             last_t = times[i]
     return first_t, last_t
+
+
+def sample_times(duration: float, boundary_times: List[float]) -> List[float]:
+    """Build a deterministic timeline grid with at most 0.1s between samples."""
+    n_steps = max(25, math.ceil(duration * 10) + 1)
+    base_times = [(duration * 0.99) * i / (n_steps - 1) for i in range(n_steps)]
+    extra_times = [max(0.0, bt + offset) for bt in boundary_times for offset in (-0.03, 0.03)]
+    return sorted({round(t, 4) for t in base_times + [min(duration * 0.99, t) for t in extra_times]})
 
 
 def check_tier1_dom(samples: List[Dict[str, Any]], allow_clip: bool = False) -> Tuple[bool, bool, List[str]]:
@@ -318,7 +335,10 @@ def check_behavior_spec(
     samples: List[Dict[str, Any]],
     times: List[float],
     spec: Dict[str, Any],
+    timing_mode: str = "default",
 ) -> Tuple[bool, List[str]]:
+    if timing_mode not in ("default", "arrival"):
+        raise ValueError(f"Unsupported timing_mode: {timing_mode}")
     failures: List[str] = []
     if not samples or len(samples) != len(times) or any(not snap.get("has_svg") for snap in samples):
         return False, ["Missing root <svg> or incomplete frame telemetry"]
@@ -366,23 +386,21 @@ def check_behavior_spec(
         if not all(st.get("found") and st.get("has_geometry") for st in series):
             failures.append(f"Static element #{aid} missing or non-renderable")
             continue
-        f_t, _ = eval_element_activity(series, times)
-        if f_t is not None:
-            failures.append(f"Static element #{aid} moved/changed during playback at t={f_t:.2f}s")
+        drift_t = next((times[i] for i in range(1, len(series)) if state_changed(series[0], series[i])), None)
+        if drift_t is not None:
+            failures.append(f"Static element #{aid} moved/changed during playback at t={drift_t:.2f}s")
         ref = static_refs.get(aid)
         if ref:
             st0 = series[0]
-            if (
-                abs(st0["cx"] - ref["cx"]) > 2.0
-                or abs(st0["cy"] - ref["cy"]) > 2.0
-                or abs(st0["w"] - ref["w"]) > 2.0
-                or abs(st0["h"] - ref["h"]) > 2.0
-                or abs(st0["opacity"] - ref["opacity"]) > 0.05
-                or abs(((st0["angleDeg"] - ref.get("angleDeg", 0) + 180) % 360) - 180) > 2.0
-                or st0.get("fill") != ref.get("fill")
-                or st0.get("stroke") != ref.get("stroke")
-            ):
-                failures.append(f"Static element #{aid} tampered vs immutable reference state")
+            changed = [f"{k} expected {ref[k]:.1f} got {st0[k]:.1f}" for k in ("cx", "cy", "w", "h") if abs(st0[k] - ref[k]) > 2.0]
+            if abs(st0["opacity"] - ref["opacity"]) > 0.05:
+                changed.append(f"opacity expected {ref['opacity']:.2f} got {st0['opacity']:.2f}")
+            if abs(((st0["angleDeg"] - ref.get("angleDeg", 0) + 180) % 360) - 180) > 2.0:
+                changed.append(f"angle expected {ref.get('angleDeg', 0):.1f} got {st0['angleDeg']:.1f}")
+            changed += [f"{k} expected {ref.get(k)} got {st0.get(k)}" for k in ("fill", "stroke") if st0.get(k) != ref.get(k)]
+            if changed:
+                # Name the drifted attributes so a repair can restore them.
+                failures.append(f"Static element #{aid} tampered vs immutable reference state ({', '.join(changed)})")
 
     # 3. Rule-specific behavioral predicates
     for rule in spec.get("rules", []):
@@ -425,8 +443,59 @@ def check_behavior_spec(
                     failures.append(f"[translation] #{tid} reversed direction mid-trajectory")
                 if path_len > dist + 6.0:
                     failures.append(f"[translation] #{tid} path length {path_len:.1f} > straight distance {dist:.1f}")
-                # Optional temporal bounds if specified
-                if "begin" in rule and "end" in rule:
+                if "duration_s" in rule:
+                    expected_start = float(rule.get("begin", 0.0))
+                    expected_end = float(rule["end"]) if "end" in rule else expected_start + float(rule["duration_s"])
+                    time_tol = float(rule.get("time_tol", 0.15))
+                    if timing_mode == "arrival":
+                        start_px_tol = min(1.0, max(0.25, dist * 0.015))
+                        pre_start = [projs[k] for k, tt in enumerate(times) if tt < expected_start - time_tol]
+                        if pre_start and max(abs(p) for p in pre_start) > start_px_tol:
+                            failures.append(
+                                f"[translation] #{tid} started moving before begin={expected_start:.2f}s-{time_tol:.2f}s"
+                            )
+                        arrive_thresh = min(max(dist - 2.0, dist * 0.98), dist * 0.99) - max(0.05, dist * 0.0005)
+                        by_end = [
+                            times[k]
+                            for k, p in enumerate(projs)
+                            if times[k] <= expected_end + time_tol and p >= arrive_thresh
+                        ]
+                        settle_eps = min(0.05, dist * 0.001)
+                        early_settled = next(
+                            (
+                                times[k]
+                                for k, p in enumerate(projs)
+                                if times[k] < expected_end - time_tol
+                                and p >= arrive_thresh
+                                and abs(projs[-1] - p) <= settle_eps
+                            ),
+                            None,
+                        )
+                        if early_settled is not None:
+                            failures.append(
+                                f"[translation] #{tid} arrived early at {early_settled:.2f}s, "
+                                f"expected {expected_end:.2f}s±{time_tol:.2f}s"
+                            )
+                        elif not by_end:
+                            failures.append(
+                                f"[translation] #{tid} did not arrive by {expected_end + time_tol:.2f}s "
+                                f"(expected {expected_end:.2f}s±{time_tol:.2f}s)"
+                            )
+                        post_end = [projs[k] for k, tt in enumerate(times) if tt > expected_end + time_tol]
+                        if post_end and max(abs(p - dist) for p in post_end) > max(2.0, dist * 0.02):
+                            failures.append(
+                                f"[translation] #{tid} continued moving after end={expected_end:.2f}s+{time_tol:.2f}s"
+                            )
+                    else:
+                        threshold = max(3.0, dist * 0.95)
+                        reached = next((times[k] for k, progress in enumerate(projs) if progress >= threshold), None)
+                        if reached is None or abs(reached - expected_end) > time_tol:
+                            failures.append(
+                                f"[translation] #{tid} reached 95% at {reached if reached is not None else 'never'}s, "
+                                f"expected {expected_end:.2f}s±{time_tol:.2f}s"
+                            )
+                # Optional temporal bounds if specified (arrival mode enforces start/end with time_tol above)
+                if "begin" in rule and "end" in rule and not (timing_mode == "arrival" and "duration_s" in rule):
                     b_t, e_t = float(rule["begin"]), float(rule["end"])
                     pre = [projs[k] for k, tt in enumerate(times) if tt < b_t - 0.05]
                     post = [projs[k] for k, tt in enumerate(times) if tt > e_t + 0.05]
@@ -505,6 +574,13 @@ def check_behavior_spec(
                     f"[scale] #{tid} ratio=({ratio_w:.2f},{ratio_h:.2f}), "
                     f"expected=({rule['scale_x']:.2f},{rule['scale_y']:.2f})"
                 )
+            if rule.get("monotonic"):
+                for dimension, values in (("width", [st["w"] for st in series]),
+                                          ("height", [st["h"] for st in series])):
+                    direction = 1 if values[-1] >= values[0] else -1
+                    if any((values[k] - values[k - 1]) * direction < -1.0 for k in range(1, len(values))):
+                        failures.append(f"[scale] #{tid} {dimension} changed direction during monotonic scale")
+                        break
 
         elif rtype == "sequence":
             id1, id2 = rule["first_id"], rule["second_id"]
@@ -526,6 +602,8 @@ def check_behavior_spec(
             order_ids = rule["order_ids"]
             expected_gap = rule.get("gap_s")
             gap_tol = float(rule.get("gap_tol", 0.22))
+            start_at = float(rule.get("start_s", 0.0))
+            start_tol = float(rule.get("start_tol", 0.15))
             start_times: List[float] = []
             for cid in order_ids:
                 cs = [s["elements"].get(cid, {}) for s in samples]
@@ -554,6 +632,11 @@ def check_behavior_spec(
                 if onset_t is None:
                     failures.append(f"[stagger_reveal] #{cid} never became visible")
                     continue
+                if not start_times and abs(onset_t - start_at) > start_tol:
+                    failures.append(
+                        f"[stagger_reveal] #{cid} first reveal started at {onset_t:.2f}s, "
+                        f"expected {start_at:.2f}s±{start_tol:.2f}s"
+                    )
                 if start_times and onset_t <= start_times[-1] + 0.05:
                     failures.append(
                         f"[stagger_reveal] #{cid} revealed at {onset_t:.2f}s <= prev {start_times[-1]:.2f}s"
@@ -698,7 +781,7 @@ def infer_timeline_duration(svg: str) -> float:
     return min(limit, max([2.0] + ends))
 
 
-def verify_sample(page, code: str, check_spec: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+def _probe_sample(page, code: str, check_spec: Optional[Dict[str, Any]] = None) -> Tuple[Dict[str, Any], List[Dict[str, Any]], List[float]]:
     svg_only = extract_svg(code)
     xml_ok = False
     if svg_only:
@@ -734,23 +817,23 @@ def verify_sample(page, code: str, check_spec: Optional[Dict[str, Any]] = None) 
         + (check_spec.get("static_ids", []) if check_spec else [])
     ))
 
-    # Build deterministic sample grid + explicit boundary timestamps if provided
-    n_steps = 25
-    base_times = [(duration * 0.99) * i / (n_steps - 1) for i in range(n_steps)]
-    extra_times = []
-    if check_spec:
-        for bt in check_spec.get("boundary_times", []):
-            extra_times.extend([max(0.0, bt - 0.03), min(duration * 0.99, bt + 0.03)])
-    times = sorted({round(t, 4) for t in base_times + extra_times})
+    # Keep the existing 25-point minimum while resolving short events on long scenes.
+    times = sample_times(duration, check_spec.get("boundary_times", []) if check_spec else [])
 
     png_targets = {0, len(times) // 4, len(times) // 2, (3 * len(times)) // 4, len(times) - 1}
     samples: List[Dict[str, Any]] = []
     pngs: List[bytes] = []
+    svg_bounds = None
 
     try:
         if policy_issues:
             raise ValueError("SVG outside starter renderer policy")
         page.set_content(wrap_html(svg_only), wait_until="domcontentloaded", timeout=5000)
+        svg_bounds = page.evaluate("""() => { const s = document.querySelector('svg'); if (!s) return null;
+            const r = s.getBoundingClientRect();
+            const left = Math.max(r.left, 0), top = Math.max(r.top, 0);
+            const right = Math.min(r.right, innerWidth), bottom = Math.min(r.bottom, innerHeight);
+            return [left, top, Math.max(0, right - left), Math.max(0, bottom - top)]; }""")
         for idx, t in enumerate(times):
             snap = page.evaluate(JS_PROBE, {"ids": ids, "t": t})
             samples.append(snap)
@@ -764,7 +847,7 @@ def verify_sample(page, code: str, check_spec: Optional[Dict[str, Any]] = None) 
         page.remove_listener("requestfailed", on_req_failed)
 
     has_svg = bool(samples and samples[0].get("has_svg"))
-    non_blank = any(image_stats(p)[0] for p in pngs) if pngs else False
+    non_blank = any(image_stats(p, svg_bounds)[0] for p in pngs) if pngs else False
     pixel_diff = max_frame_diff(pngs)
     dom_in_bounds, dom_motion, tier1_dom_issues = check_tier1_dom(samples, allow_clip=allow_clip)
     motion_detected = (pixel_diff > 0.15) or dom_motion
@@ -791,16 +874,43 @@ def verify_sample(page, code: str, check_spec: Optional[Dict[str, Any]] = None) 
         and dom_in_bounds
         and motion_detected
     )
+    base = {
+        "xml_ok": xml_ok,
+        "has_svg": has_svg,
+        "js_errors": errors,
+        "external_requests_blocked": blocked_requests,
+        "non_blank": non_blank,
+        "dom_in_bounds": dom_in_bounds,
+        "dom_motion_detected": dom_motion,
+        "pixel_diff": round(pixel_diff, 4),
+        "tier1_pass": tier1_pass,
+        "tier1_issues": tier1_issues,
+    }
+    return base, samples, times
 
+
+def _grade_sample(
+    base: Dict[str, Any],
+    samples: List[Dict[str, Any]],
+    times: List[float],
+    check_spec: Optional[Dict[str, Any]] = None,
+    timing_mode: str = "default",
+) -> Dict[str, Any]:
+    if timing_mode not in ("default", "arrival"):
+        raise ValueError(f"Unsupported timing_mode: {timing_mode}")
+    tier1_pass = base["tier1_pass"]
+    tier1_issues = base["tier1_issues"]
     tier2_pass: Optional[bool] = None
     behavior_failures: List[str] = []
     if check_spec is not None:
-        if not xml_ok or not has_svg:
+        if not base["xml_ok"] or not base["has_svg"]:
             tier2_pass = False
             behavior_failures = list(tier1_issues)
         else:
             try:
-                tier2_pass, behavior_failures = check_behavior_spec(samples, times, check_spec)
+                tier2_pass, behavior_failures = check_behavior_spec(
+                    samples, times, check_spec, timing_mode=timing_mode
+                )
             except (KeyError, TypeError, ValueError, IndexError) as exc:
                 tier2_pass, behavior_failures = False, [f"Invalid check spec or telemetry: {exc}"]
             if not tier1_pass:
@@ -821,19 +931,22 @@ def verify_sample(page, code: str, check_spec: Optional[Dict[str, Any]] = None) 
         "verification_level": verification_level,
         "verification_status": verification_status,
         "passed": passed,
-        "xml_ok": xml_ok,
-        "has_svg": has_svg,
-        "js_errors": errors,
-        "external_requests_blocked": blocked_requests,
-        "non_blank": non_blank,
-        "dom_in_bounds": dom_in_bounds,
-        "dom_motion_detected": dom_motion,
-        "pixel_diff": round(pixel_diff, 4),
-        "tier1_pass": tier1_pass,
-        "tier1_issues": tier1_issues,
+        **base,
         "tier2_pass": tier2_pass,
         "behavior_failures": behavior_failures,
     }
+
+
+def verify_sample(
+    page,
+    code: str,
+    check_spec: Optional[Dict[str, Any]] = None,
+    timing_mode: str = "default",
+) -> Dict[str, Any]:
+    if timing_mode not in ("default", "arrival"):
+        raise ValueError(f"Unsupported timing_mode: {timing_mode}")
+    base, samples, times = _probe_sample(page, code, check_spec)
+    return _grade_sample(base, samples, times, check_spec, timing_mode=timing_mode)
 
 
 def verify_jsonl(path: str) -> List[Dict[str, Any]]:

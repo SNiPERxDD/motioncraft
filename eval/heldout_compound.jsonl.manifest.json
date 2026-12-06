@@ -1,0 +1,252 @@
+{
+  "sha256": "7ee34c6c25e7bb1003a84badcd8cd11a1f517ddd607027f5bbf7975b44cec01a",
+  "tasks": 24,
+  "verification": [
+    {
+      "scene_id": "compound_planetary_0",
+      "reference_passed": true,
+      "corruption_passed_as_fail": true,
+      "intended_failure": "[orbit] #inner-planet swept",
+      "corruption_failures": [
+        "[orbit] #inner-planet swept -89.1 deg, expected 90.0 deg"
+      ],
+      "spec_digest": "501dc763090c028631b173a27f00de8223dcdebe8f74dacf7ce3f5d31acbfcfb"
+    },
+    {
+      "scene_id": "compound_planetary_1",
+      "reference_passed": true,
+      "corruption_passed_as_fail": true,
+      "intended_failure": "[orbit] #inner-planet swept",
+      "corruption_failures": [
+        "[orbit] #inner-planet swept 89.1 deg, expected -90.0 deg"
+      ],
+      "spec_digest": "7de4d95756f70c97dcfbc8f2e82615cdca4b4f250b4bf1fcf9975863044f4ad7"
+    },
+    {
+      "scene_id": "compound_planetary_2",
+      "reference_passed": true,
+      "corruption_passed_as_fail": true,
+      "intended_failure": "[orbit] #inner-planet swept",
+      "corruption_failures": [
+        "[orbit] #inner-planet swept -89.1 deg, expected 90.0 deg"
+      ],
+      "spec_digest": "718e1b274d38a0564ae08ce709114b0066b464243ba8bce62e6c13a185e9fa8f"
+    },
+    {
+      "scene_id": "compound_planetary_3",
+      "reference_passed": true,
+      "corruption_passed_as_fail": true,
+      "intended_failure": "[orbit] #inner-planet swept",
+      "corruption_failures": [
+        "[orbit] #inner-planet swept -89.1 deg, expected 90.0 deg"
+      ],
+      "spec_digest": "e3da731e4a625cc59140b1ff34e240772e6019f6914dacfcade18aeb1cf98dbe"
+    },
+    {
+      "scene_id": "compound_planetary_4",
+      "reference_passed": true,
+      "corruption_passed_as_fail": true,
+      "intended_failure": "[orbit] #inner-planet swept",
+      "corruption_failures": [
+        "[orbit] #inner-planet swept 89.1 deg, expected -90.0 deg"
+      ],
+      "spec_digest": "935886e3f906e22a7b52378dc98a6949eace0727c4fc6010aa309af773974bbb"
+    },
+    {
+      "scene_id": "compound_planetary_5",
+      "reference_passed": true,
+      "corruption_passed_as_fail": true,
+      "intended_failure": "[orbit] #inner-planet swept",
+      "corruption_failures": [
+        "[orbit] #inner-planet swept -89.1 deg, expected 90.0 deg"
+      ],
+      "spec_digest": "b34c72a5dafbaffecf59b43cbdbf40d0eb87dd42d4c4f68ebbbb1e6ce2020170"
+    },
+    {
+      "scene_id": "compound_stepper_0",
+      "reference_passed": true,
+      "corruption_passed_as_fail": true,
+      "intended_failure": "[stagger_reveal] #step-two stagger gap",
+      "corruption_failures": [
+        "[stagger_reveal] #step-two stagger gap 1.85s != expected 0.85s",
+        "[stagger_reveal] #step-three stagger gap 1.70s != expected 0.85s"
+      ],
+      "spec_digest": "cdc7f27db9689ff839891e18ea35df2d41b98360780a93314d5d731bc4fd27d7"
+    },
+    {
+      "scene_id": "compound_stepper_1",
+      "reference_passed": true,
+      "corruption_passed_as_fail": true,
+      "intended_failure": "[stagger_reveal] #step-two stagger gap",
+      "corruption_failures": [
+        "[stagger_reveal] #step-two stagger gap 1.95s != expected 0.95s",
+        "[stagger_reveal] #step-three stagger gap 1.90s != expected 0.95s"
+      ],
+      "spec_digest": "273edda8a66665cb06807f0c5de9e9ea63042a8b42f12d9b5d93ba2c338b1a3c"
+    },
+    {
+      "scene_id": "compound_stepper_2",
+      "reference_passed": true,
+      "corruption_passed_as_fail": true,
+      "intended_failure": "[stagger_reveal] #step-two stagger gap",
+      "corruption_failures": [
+        "[stagger_reveal] #step-two stagger gap 2.05s != expected 1.05s",
+        "[stagger_reveal] #step-three stagger gap 2.10s != expected 1.05s"
+      ],
+      "spec_digest": "97d2c258c9fa607b44ecf3c96df9b94978e83907d6e145fc67839efa262d8016"
+    },
+    {
+      "scene_id": "compound_stepper_3",
+      "reference_passed": true,
+      "corruption_passed_as_fail": true,
+      "intended_failure": "[stagger_reveal] #step-two stagger gap",
+      "corruption_failures": [
+        "[stagger_reveal] #step-two stagger gap 1.85s != expected 0.85s",
+        "[stagger_reveal] #step-three stagger gap 1.70s != expected 0.85s"
+      ],
+      "spec_digest": "700aed8db9cb9facde624b6f14923a11b9300fb68d63c24888e259f092c805ee"
+    },
+    {
+      "scene_id": "compound_stepper_4",
+      "reference_passed": true,
+      "corruption_passed_as_fail": true,
+      "intended_failure": "[stagger_reveal] #step-two stagger gap",
+      "corruption_failures": [
+        "[stagger_reveal] #step-two stagger gap 1.95s != expected 0.95s",
+        "[stagger_reveal] #step-three stagger gap 1.90s != expected 0.95s"
+      ],
+      "spec_digest": "6e6e642147a576611309eccc4a6937d94e2f35b404df52e2abaa7c2de23ce50d"
+    },
+    {
+      "scene_id": "compound_stepper_5",
+      "reference_passed": true,
+      "corruption_passed_as_fail": true,
+      "intended_failure": "[stagger_reveal] #step-two stagger gap",
+      "corruption_failures": [
+        "[stagger_reveal] #step-two stagger gap 2.05s != expected 1.05s",
+        "[stagger_reveal] #step-three stagger gap 2.10s != expected 1.05s"
+      ],
+      "spec_digest": "c32b8b0f9c981ce1dd939c23a958e6333968145626ca9cef59bd24e22efb09ea"
+    },
+    {
+      "scene_id": "compound_crane_0",
+      "reference_passed": true,
+      "corruption_passed_as_fail": true,
+      "intended_failure": "[translation] #payload reached 95%",
+      "corruption_failures": [
+        "[translation] #payload reached 95% at 2.574s, expected 4.00s±0.15s"
+      ],
+      "spec_digest": "6dc5e1050e14e4d9d8785ece81934121d6f9fd37294f487db29200f050822b3d"
+    },
+    {
+      "scene_id": "compound_crane_1",
+      "reference_passed": true,
+      "corruption_passed_as_fail": true,
+      "intended_failure": "[translation] #payload reached 95%",
+      "corruption_failures": [
+        "[translation] #payload reached 95% at 2.772s, expected 4.50s±0.15s"
+      ],
+      "spec_digest": "09c361fdf3a363cf9a051be56c3aef3b11a77bc208968665e4e6e1e760cca11f"
+    },
+    {
+      "scene_id": "compound_crane_2",
+      "reference_passed": true,
+      "corruption_passed_as_fail": true,
+      "intended_failure": "[translation] #payload reached 95%",
+      "corruption_failures": [
+        "[translation] #payload reached 95% at 3.069s, expected 5.00s±0.15s"
+      ],
+      "spec_digest": "60b83106eced75a587dfd5e3e81fb9a826bded0e3e82604391874d3fc1b4dfaa"
+    },
+    {
+      "scene_id": "compound_crane_3",
+      "reference_passed": true,
+      "corruption_passed_as_fail": true,
+      "intended_failure": "[translation] #payload reached 95%",
+      "corruption_failures": [
+        "[translation] #payload reached 95% at 2.574s, expected 4.00s±0.15s"
+      ],
+      "spec_digest": "f02b0e2989556955c9ad0a8e7d760fedf000a15d56fe2901f2066d6e935cff98"
+    },
+    {
+      "scene_id": "compound_crane_4",
+      "reference_passed": true,
+      "corruption_passed_as_fail": true,
+      "intended_failure": "[translation] #payload reached 95%",
+      "corruption_failures": [
+        "[translation] #payload reached 95% at 2.772s, expected 4.50s±0.15s"
+      ],
+      "spec_digest": "ff6507c90a44b9a220be8591787c86782463d6a43d3680f33ef475e1ac01d5d7"
+    },
+    {
+      "scene_id": "compound_crane_5",
+      "reference_passed": true,
+      "corruption_passed_as_fail": true,
+      "intended_failure": "[translation] #payload reached 95%",
+      "corruption_failures": [
+        "[translation] #payload reached 95% at 3.069s, expected 5.00s±0.15s"
+      ],
+      "spec_digest": "ba181bc617364b8867863754df9523093fcea4643d7302ee16b940f25172caf2"
+    },
+    {
+      "scene_id": "compound_pipeline_0",
+      "reference_passed": true,
+      "corruption_passed_as_fail": true,
+      "intended_failure": "[scale] #success",
+      "corruption_failures": [
+        "[scale] #success width changed direction during monotonic scale"
+      ],
+      "spec_digest": "849d7c30118c5beb0a72b6d6a0f637a259ade03645a17fde89e8248c2a5eff6a"
+    },
+    {
+      "scene_id": "compound_pipeline_1",
+      "reference_passed": true,
+      "corruption_passed_as_fail": true,
+      "intended_failure": "[scale] #success",
+      "corruption_failures": [
+        "[scale] #success width changed direction during monotonic scale"
+      ],
+      "spec_digest": "427329f908924306c4fe32cbd123bc4b3eab6edc759d5a278ed8b207dbc509a2"
+    },
+    {
+      "scene_id": "compound_pipeline_2",
+      "reference_passed": true,
+      "corruption_passed_as_fail": true,
+      "intended_failure": "[scale] #success",
+      "corruption_failures": [
+        "[scale] #success width changed direction during monotonic scale"
+      ],
+      "spec_digest": "369cb9516d4287f8e91fbe006a8f2ca8d3b1e02236974f537b18b9c90dc47b30"
+    },
+    {
+      "scene_id": "compound_pipeline_3",
+      "reference_passed": true,
+      "corruption_passed_as_fail": true,
+      "intended_failure": "[scale] #success",
+      "corruption_failures": [
+        "[scale] #success width changed direction during monotonic scale"
+      ],
+      "spec_digest": "57a04474332efb0997c4d011e60f3de2018ba214f2390937b4a15b5378501569"
+    },
+    {
+      "scene_id": "compound_pipeline_4",
+      "reference_passed": true,
+      "corruption_passed_as_fail": true,
+      "intended_failure": "[scale] #success",
+      "corruption_failures": [
+        "[scale] #success width changed direction during monotonic scale"
+      ],
+      "spec_digest": "05ca24b419e26b394bab773883f1264efd3f224ac297ae1b9fd733a018b7534a"
+    },
+    {
+      "scene_id": "compound_pipeline_5",
+      "reference_passed": true,
+      "corruption_passed_as_fail": true,
+      "intended_failure": "[scale] #success",
+      "corruption_failures": [
+        "[scale] #success width changed direction during monotonic scale"
+      ],
+      "spec_digest": "9b11c95c5b418457845e075ecf38339f53d445b7ac08b17bd9fcfe515f2d170f"
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "seed_original": {
+    "historical_passed": 116,
+    "finalverifier": {
+      "rows": 116,
+      "passed": 116,
+      "failed": 0,
+      "tier1_passed": 116,
+      "tier2_passed": 30
+    }
+  },
+  "human_sagoge": {
+    "historical": {
+      "n": 129,
+      "tp": 86,
+      "tn": 19,
+      "fp": 14,
+      "fn": 10,
+      "agreement_rate": 0.814,
+      "balanced_accuracy": 0.7358
+    },
+    "finalverifier": {
+      "n": 129,
+      "tp": 87,
+      "tn": 19,
+      "fp": 14,
+      "fn": 9,
+      "agreement_rate": 0.8217,
+      "balanced_accuracy": 0.741
+    },
+    "labeled_rows": 129,
+    "available_rows": 129,
+    "missing_completions": 0
+  },
+  "invented_v1": {
+    "historical_passed": 53,
+    "finalverifier": {
+      "rows": 100,
+      "passed": 56,
+      "failed": 44,
+      "tier1_passed": 56,
+      "tier2_passed": 0
+    }
+  },
+  "heldout_v1_reference": {
+    "historical_passed": 30,
+    "finalverifier": {
+      "rows": 30,
+      "passed": 30,
+      "failed": 0,
+      "tier1_passed": 30,
+      "tier2_passed": 30
+    }
+  },
+  "heldout_compound_v2_reference": {
+    "historical_passed": 24,
+    "finalverifier": {
+      "rows": 24,
+      "passed": 24,
+      "failed": 0,
+      "tier1_passed": 24,
+      "tier2_passed": 24
+    }
+  },
+  "downstream_results": {
+    "historical": {
+      "rows": 120,
+      "passed": 90,
+      "tier1_passed": 106,
+      "tier2_passed": 90
+    },
+    "finalverifier": {
+      "rows": 120,
+      "passed": 90,
+      "failed": 30,
+      "tier1_passed": 106,
+      "tier2_passed": 90
+    },
+    "by_condition": {
+      "A": {
+        "historical": {
+          "passed": 19,
+          "rows": 30
+        },
+        "finalverifier": {
+          "rows": 30,
+          "passed": 19,
+          "failed": 11,
+          "tier1_passed": 20,
+          "tier2_passed": 19
+        }
+      },
+      "B": {
+        "historical": {
+          "passed": 26,
+          "rows": 30
+        },
+        "finalverifier": {
+          "rows": 30,
+          "passed": 26,
+          "failed": 4,
+          "tier1_passed": 29,
+          "tier2_passed": 26
+        }
+      },
+      "C": {
+        "historical": {
+          "passed": 21,
+          "rows": 30
+        },
+        "finalverifier": {
+          "rows": 30,
+          "passed": 21,
+          "failed": 9,
+          "tier1_passed": 28,
+          "tier2_passed": 21
+        }
+      },
+      "D": {
+        "historical": {
+          "passed": 24,
+          "rows": 30
+        },
+        "finalverifier": {
+          "rows": 30,
+          "passed": 24,
+          "failed": 6,
+          "tier1_passed": 29,
+          "tier2_passed": 24
+        }
+      }
+    }
+  },
+  "human_sagoge_source": "triage_server.load_items via render_clips.human_labeled_items (group=sagoge)"
+}
