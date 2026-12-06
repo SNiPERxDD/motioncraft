@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="360" viewBox="0 0 500 360">
+  <!-- Static Pivot -->
+  <circle id="pivot" cx="250" cy="75" r="8" fill="#0f172a"/>
+  
+  <!-- Rotating Arm -->
+  <!-- The arm is drawn from the pivot point downwards -->
+  <rect id="arm" x="246" y="75" width="8" height="170" fill="#64748b">
+    <animateTransform 
+      attributeName="transform" 
+      type="rotate" 
+      from="0 250 75" 
+      to="30 250 75" 
+      dur="2s" 
+      begin="0s" 
+      fill="freeze" 
+      calcMode="spline" 
+      keyTimes="0;1" 
+      keySplines="0.42 0 0.58 1"/>
+  </rect>
+  
+  <!-- Moving Payload -->
+  <circle id="payload" cx="250" cy="260" r="15" fill="#3b82f6">
+    <animateTransform 
+      attributeName="transform" 
+      type="translate" 
+      from="0 0" 
+      to="35 0" 
+      dur="2s" 
+      begin="2s" 
+      fill="freeze" 
+      calcMode="spline" 
+      keyTimes="0;1" 
+      keySplines="0.42 0 0.58 1"/>
+  </circle>
+</svg>

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="User Search Animation">
+  <title>User Search</title>
+  <desc>An animated icon showing a person being searched for.</desc>
+  
+  <style>
+    /* Palette: Strictly Black, White, and Gray */
+    .bg { fill: #FFFFFF; }
+    .head { fill: #000000; }
+    .shoulders { fill: none; stroke: #000000; stroke-width: 4; stroke-linecap: round; }
+    .lens { fill: none; stroke: #888888; stroke-width: 4; }
+    .handle { stroke: #888888; stroke-width: 4; stroke-linecap: round; }
+  </style>
+
+  <!-- Background -->
+  <rect class="bg" width="200" height="200" />
+
+  <!-- Group: User Icon -->
+  <g id="user-icon">
+    <!-- 1. The Head (Black Circle) -->
+    <!-- Scales up with a slight overshoot (elastic ease) for a premium UI feel -->
+    <circle class="head" cx="100" cy="70" r="20">
+      <animate attributeName="r" 
+               values="0;22;20" 
+               keyTimes="0; 0.7; 1" 
+               dur="0.6s" 
+               begin="0s" 
+               calcMode="spline" 
+               keySplines="0.175 0.885 0.32 1.275; 0.175 0.885 0.32 1.275" 
+               fill="freeze" />
+    </circle>
+
+    <!-- 2. The Shoulders (Outline Drawing) -->
+    <!-- Uses stroke-dashoffset to draw itself, guiding the eye downward -->
+    <path class="shoulders" d="M 60 140 Q 100 110 140 140" 
+          stroke-dasharray="90" 
+          stroke-dashoffset="90">
+      <animate attributeName="stroke-dashoffset" 
+               values="90;0" 
+               dur="0.8s" 
+               begin="0.7s" 
+               calcMode="spline" 
+               keySplines="0.42 0 0.58 1" 
+               fill="freeze" />
+    </path>
+  </g>
+
+  <!-- 3. The Magnifying Glass (Search Action) -->
+  <!-- Slides in from the right and fades in to imply an external search action -->
+  <g id="search-icon" opacity="0">
+    <!-- Glass Lens -->
+    <circle class="lens" cx="145" cy="105" r="15" />
+    <!-- Handle -->
+    <line class="handle" x1="156" y1="116" x2="172" y2="132" />
+    
+    <!-- Group Animation: Slide in -->
+    <animateTransform attributeName="transform" 
+                      type="translate" 
+                      from="15 0" 
+                      to="0 0" 
+                      dur="0.6s" 
+                      begin="1.6s" 
+                      calcMode="spline" 
+                      keySplines="0.25 0.46 0.45 0.94" 
+                      fill="freeze" />
+    <!-- Group Animation: Fade in -->
+    <animate attributeName="opacity" 
+             values="0;1" 
+             dur="0.4s" 
+             begin="1.6s" 
+             fill="freeze" />
+  </g>
+</svg>

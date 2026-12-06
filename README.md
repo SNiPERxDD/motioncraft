@@ -59,9 +59,7 @@ Animations are sampled at ≥ 25 points (≤ 0.1 s apart) by seeking the SMIL an
 ## Data
 
 - **Seed (116 rows, `data/seed_original.jsonl`).** 30 procedural rows (original scenes with known behaviour, plus controlled defects and repairs) and 86 rows from [InternSVG/SAgoge](https://huggingface.co/datasets/InternSVG/SAgoge) that pass Tier 1 and a provisional human triage.
-- **Adaptations.** Two Adaption Adaptive Data runs on the same 116 rows:
-  - **V1:** default settings.
-  - **V2:** concise length, plus a blueprint asking the platform to keep easing curves valid and to preserve static elements, geometry and the viewBox.
+- **Adaptations.** Two Adaptive Data runs on the same 116 rows, V1 and V2 (see [How we used Adaption](#how-we-used-adaption)).
 - **Invent.** 100 platform-generated rows, audited with Tier 1 only.
 
 ## Results
@@ -171,6 +169,8 @@ Under the pre-declared verifier, F trailed E2 on crane tasks. We first attribute
 - **The re-score.** Rescoring the saved outputs (no new inference) flips 18 of 432 verdicts, all FAIL → PASS and all F/G crane rows. None flips the other way. The default predicate reproduces all 432 stored verdicts.
 - **What it means.** Repair did not measurably hurt transfer. The pre-declared numbers stay the primary result; the arrival column is a post-hoc sensitivity analysis, disclosed as such.
 
+- **Confirmatory rerun.** We then pre-registered the arrival predicate as primary (commit `138fe56`, [`reports/compound_v2_confirmatory_prereg.md`](reports/compound_v2_confirmatory_prereg.md)) and ran 3 fresh runs (432 new outputs, same model, tasks and pools). Pass rates, default / arrival: A 56/56%, B 69/69%, E1 74/74%, E2 71/71%, F 58/71%, G 61/74%. The pattern replicates: arrival changes only F and G, and F lands level with B and the rewrites. The tasks are the same 24, so this confirms the outputs-side finding, not task independence; no gap is statistically significant. Outputs: `eval/compound_results_v2_confirm_r{1,2,3}.jsonl`, graded by `grade_confirm.py` into `eval/compound_confirm_summary.json`.
+
 Details: [`reports/compound_v2_timing_sensitivity.md`](reports/compound_v2_timing_sensitivity.md).
 
 ## Limitations
@@ -219,8 +219,10 @@ Billable steps print an estimate and do nothing until `--run` is added:
 | `build_benchmark.py`, `evaluate.py` | Benchmark V2 (single-motion) and its evaluator |
 | `build_compound.py`, `build_compound_pools.py`, `evaluate_compound.py` | Compound Benchmark V2, matched pools, matched-source evaluator |
 | `rescore_timingalt.py`, `reverify_finalverifier.py` | Re-grading saved outputs and datasets under the final verifier |
-| `make_gallery.py` | Static GitHub Pages gallery in `docs/` |
+| `grade_confirm.py` | Grades the confirmatory rerun with both timing predicates |
+| `make_gallery.py` | Renders still frame sheets to `docs/frames/` and `docs/frames.html`. The gallery `docs/index.html` is hand-written and plays rows from `docs/svg/` |
 | `triage_server.py`, `inspect_seed.py` | Local tools for human triage and seed inspection |
+| `common.py`, `preflight.py` | Shared I/O and provenance helpers; local environment check |
 | `reports/` | Public result reports |
 | `data/`, `eval/` | Datasets, audits and benchmark outputs; each folder's README lists every file and whether it is current |
 | `docs/` | Gallery and demo video |
@@ -231,7 +233,8 @@ Billable steps print an estimate and do nothing until `--run` is added:
 - Code: Apache-2.0 (`LICENSE`).
 - [InternSVG/SAgoge](https://huggingface.co/datasets/InternSVG/SAgoge): Apache-2.0 per its dataset card. Per-row source revision and location are retained; descriptions may be model-written. Check individual asset rights before redistribution.
 - Procedural scenes and benchmarks are original to this project.
-- Adapted and Invent rows were produced by the Adaption platform from our seed. They are published here as audit evidence.
+- The released dataset (`data/pool_f.jsonl`) follows its sources: procedural rows are Apache-2.0 (this project) and SAgoge-derived rows are Apache-2.0 per the SAgoge dataset card. Every row carries a `license` field.
+- The other adapted and Invent rows were produced by the Adaption platform from our seed. They are published here as audit evidence.
 - [Figma MotionGraphicsBench](https://huggingface.co/datasets/figma-ai/motion-graphics-bench) inspired the spatial-temporal predicates; none of its data is included.
 
 ## Team

@@ -58,6 +58,8 @@ Sources: `reports/reverification_finalverifier.json`, `reports/compound_v2_timin
 - the arrival-timing predicate;
 - the timing re-score.
 
+**Confirmatory rerun.** The arrival predicate was then pre-registered as primary (commit `138fe56`) before three fresh Compound V2 runs (432 new outputs). It replicated the post-hoc pattern: arrival changes only F and G (F 58% → 71%). Same 24 tasks, so this confirms the outputs-side finding only (`reports/compound_v2_confirmatory.md`).
+
 The Tier-3 v2 validation split is not fully blind: the validation results of an earlier video-input run were viewed first.
 
 ## Not validated

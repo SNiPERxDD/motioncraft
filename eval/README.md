@@ -43,6 +43,21 @@ Start with `heldout_compound_v2.jsonl` and its manifest for the frozen compound 
 | `compound_results_v2_r2_timingalt.jsonl` | 144 | Compound outputs rescored with the arrival-timing predicate. | current |
 | `compound_results_v2_r3_timingalt.jsonl` | 144 | Compound outputs rescored with the arrival-timing predicate. | current |
 
+## Confirmatory rerun
+
+| File | Rows | What it is | Status |
+|---|---:|---|---|
+| `compound_results_v2_confirm_r1.jsonl` | 144 | Confirmatory rerun outputs (arrival predicate pre-registered). | current |
+| `compound_results_v2_confirm_r1_graded.jsonl` | 144 | The same outputs graded with both predicates by `grade_confirm.py`. | current |
+| `compound_results_v2_confirm_r1.jsonl.config.json`, `.summary.json` | — | Run configuration and default-predicate summary. | current |
+| `compound_results_v2_confirm_r2.jsonl` | 144 | Confirmatory rerun outputs (arrival predicate pre-registered). | current |
+| `compound_results_v2_confirm_r2_graded.jsonl` | 144 | The same outputs graded with both predicates by `grade_confirm.py`. | current |
+| `compound_results_v2_confirm_r2.jsonl.config.json`, `.summary.json` | — | Run configuration and default-predicate summary. | current |
+| `compound_results_v2_confirm_r3.jsonl` | 144 | Confirmatory rerun outputs (arrival predicate pre-registered). | current |
+| `compound_results_v2_confirm_r3_graded.jsonl` | 144 | The same outputs graded with both predicates by `grade_confirm.py`. | current |
+| `compound_results_v2_confirm_r3.jsonl.config.json`, `.summary.json` | — | Run configuration and default-predicate summary. | current |
+| `compound_confirm_summary.json` | — | Pooled and per-run pass rates under both predicates. | current |
+
 ## Re-verification
 
 | File | Rows | What it is | Status |

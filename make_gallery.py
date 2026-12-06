@@ -249,7 +249,7 @@ def main():
         browser.close()
 
     page_html = build_page(specimen, benchmark_rows, default_rows, arrival_rows)
-    page_path = DOCS / "index.html"
+    page_path = DOCS / "frames.html"  # docs/index.html is hand-written
     page_path.write_text(page_html, encoding="utf-8")
     # Remove only old raster assets that the replacement page no longer references.
     referenced = {"adaptation-pair.png", "repair-proc-rot-1.png", "compound_crane_0.png", "compound_pipeline_0.png"}

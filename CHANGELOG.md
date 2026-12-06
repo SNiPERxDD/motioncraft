@@ -1,4 +1,5 @@
 # Changelog
+- 2026-12-06 23:35 IST - Pre-registered the arrival predicate and ran a confirmatory Compound V2 rerun (432 fresh outputs); replaced the generated gallery with a hand-written page that plays dataset rows; make_gallery.py now writes docs/frames.html. Files: reports/compound_v2_confirmatory_prereg.md, reports/compound_v2_confirmatory.md, grade_confirm.py, eval/, docs/, make_gallery.py, README.md, VALIDATION.md.
 - 2026-12-06 20:40 IST - Added the use case, Adaption usage, released dataset, demo and team sections to the README; added file guides for data/ and eval/ and a web copy of the demo video; removed two dry-run leftovers from eval/. Files: README.md, data/README.md, eval/README.md, docs/demo.mp4, CHANGELOG.md.
 - 2026-12-06 19:05 IST - Prepared the repository for publication: replaced the internal handover with a short project log and trimmed the changelog and Tier-3 protocol to public descriptions. Files: HANDOVER.md, CHANGELOG.md, reports/tier3_protocol_v2.md.
 - 2026-12-06 18:45 IST - Improved gallery labels, timeline annotations, contrast, and mobile scrolling. Files: make_gallery.py, docs/index.html.

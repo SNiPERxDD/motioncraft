@@ -1,0 +1,132 @@
+{
+  "pooled": {
+    "A": {
+      "n": 72,
+      "default": 40,
+      "arrival": 40,
+      "stored_mismatch": 0
+    },
+    "B": {
+      "n": 72,
+      "default": 50,
+      "arrival": 50,
+      "stored_mismatch": 0
+    },
+    "E1": {
+      "n": 72,
+      "default": 53,
+      "arrival": 53,
+      "stored_mismatch": 0
+    },
+    "E2": {
+      "n": 72,
+      "default": 51,
+      "arrival": 51,
+      "stored_mismatch": 0
+    },
+    "F": {
+      "n": 72,
+      "default": 42,
+      "arrival": 51,
+      "stored_mismatch": 0
+    },
+    "G": {
+      "n": 72,
+      "default": 44,
+      "arrival": 53,
+      "stored_mismatch": 0
+    }
+  },
+  "per_run": {
+    "r1:A": {
+      "n": 24,
+      "default": 13,
+      "arrival": 13
+    },
+    "r1:B": {
+      "n": 24,
+      "default": 17,
+      "arrival": 17
+    },
+    "r1:E1": {
+      "n": 24,
+      "default": 19,
+      "arrival": 19
+    },
+    "r1:E2": {
+      "n": 24,
+      "default": 17,
+      "arrival": 17
+    },
+    "r1:F": {
+      "n": 24,
+      "default": 14,
+      "arrival": 17
+    },
+    "r1:G": {
+      "n": 24,
+      "default": 15,
+      "arrival": 18
+    },
+    "r2:A": {
+      "n": 24,
+      "default": 14,
+      "arrival": 14
+    },
+    "r2:B": {
+      "n": 24,
+      "default": 16,
+      "arrival": 16
+    },
+    "r2:E1": {
+      "n": 24,
+      "default": 17,
+      "arrival": 17
+    },
+    "r2:E2": {
+      "n": 24,
+      "default": 17,
+      "arrival": 17
+    },
+    "r2:F": {
+      "n": 24,
+      "default": 14,
+      "arrival": 17
+    },
+    "r2:G": {
+      "n": 24,
+      "default": 15,
+      "arrival": 18
+    },
+    "r3:A": {
+      "n": 24,
+      "default": 13,
+      "arrival": 13
+    },
+    "r3:B": {
+      "n": 24,
+      "default": 17,
+      "arrival": 17
+    },
+    "r3:E1": {
+      "n": 24,
+      "default": 17,
+      "arrival": 17
+    },
+    "r3:E2": {
+      "n": 24,
+      "default": 17,
+      "arrival": 17
+    },
+    "r3:F": {
+      "n": 24,
+      "default": 14,
+      "arrival": 17
+    },
+    "r3:G": {
+      "n": 24,
+      "default": 14,
+      "arrival": 17
+    }
+  }
+}

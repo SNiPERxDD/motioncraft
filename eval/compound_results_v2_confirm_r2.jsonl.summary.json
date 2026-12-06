@@ -1,0 +1,1918 @@
+{
+  "A": {
+    "tasks": 24,
+    "passed": 14,
+    "evaluated": 24,
+    "pass_rate": 0.5833333333333334,
+    "mean_actual_input_tokens": 395.8333333333333,
+    "mean_input_tokens_estimate": 268.5,
+    "mean_retrieved_chars": 0.0,
+    "retrieved_examples": {
+      "adapted": 0,
+      "repaired": 0,
+      "fallback": 0,
+      "original": 0
+    },
+    "by_task_type": {
+      "generate": {
+        "tasks": 12,
+        "passed": 5,
+        "evaluated": 12,
+        "pass_rate": 0.4166666666666667,
+        "mean_actual_input_tokens": 208.5,
+        "mean_input_tokens_estimate": 157.0,
+        "mean_retrieved_chars": 0.0,
+        "retrieved_examples": {
+          "adapted": 0,
+          "repaired": 0,
+          "fallback": 0,
+          "original": 0
+        }
+      },
+      "repair": {
+        "tasks": 12,
+        "passed": 9,
+        "evaluated": 12,
+        "pass_rate": 0.75,
+        "mean_actual_input_tokens": 583.1666666666666,
+        "mean_input_tokens_estimate": 380.0,
+        "mean_retrieved_chars": 0.0,
+        "retrieved_examples": {
+          "adapted": 0,
+          "repaired": 0,
+          "fallback": 0,
+          "original": 0
+        }
+      }
+    },
+    "by_composition": {
+      "crane": {
+        "tasks": 6,
+        "passed": 5,
+        "evaluated": 6,
+        "pass_rate": 0.8333333333333334,
+        "mean_actual_input_tokens": 336.8333333333333,
+        "mean_input_tokens_estimate": 225.5,
+        "mean_retrieved_chars": 0.0,
+        "retrieved_examples": {
+          "adapted": 0,
+          "repaired": 0,
+          "fallback": 0,
+          "original": 0
+        }
+      },
+      "pipeline": {
+        "tasks": 6,
+        "passed": 2,
+        "evaluated": 6,
+        "pass_rate": 0.3333333333333333,
+        "mean_actual_input_tokens": 480.0,
+        "mean_input_tokens_estimate": 312.5,
+        "mean_retrieved_chars": 0.0,
+        "retrieved_examples": {
+          "adapted": 0,
+          "repaired": 0,
+          "fallback": 0,
+          "original": 0
+        }
+      },
+      "planetary": {
+        "tasks": 6,
+        "passed": 3,
+        "evaluated": 6,
+        "pass_rate": 0.5,
+        "mean_actual_input_tokens": 364.0,
+        "mean_input_tokens_estimate": 257.5,
+        "mean_retrieved_chars": 0.0,
+        "retrieved_examples": {
+          "adapted": 0,
+          "repaired": 0,
+          "fallback": 0,
+          "original": 0
+        }
+      },
+      "stepper": {
+        "tasks": 6,
+        "passed": 4,
+        "evaluated": 6,
+        "pass_rate": 0.6666666666666666,
+        "mean_actual_input_tokens": 402.5,
+        "mean_input_tokens_estimate": 278.5,
+        "mean_retrieved_chars": 0.0,
+        "retrieved_examples": {
+          "adapted": 0,
+          "repaired": 0,
+          "fallback": 0,
+          "original": 0
+        }
+      }
+    }
+  },
+  "B": {
+    "tasks": 24,
+    "passed": 16,
+    "evaluated": 24,
+    "pass_rate": 0.6666666666666666,
+    "mean_actual_input_tokens": 1824.4583333333333,
+    "mean_input_tokens_estimate": 1151.9,
+    "mean_retrieved_chars": 3531.9,
+    "retrieved_examples": {
+      "adapted": 0,
+      "repaired": 0,
+      "fallback": 0,
+      "original": 72
+    },
+    "by_task_type": {
+      "generate": {
+        "tasks": 12,
+        "passed": 7,
+        "evaluated": 12,
+        "pass_rate": 0.5833333333333334,
+        "mean_actual_input_tokens": 1173.8333333333333,
+        "mean_input_tokens_estimate": 755.9,
+        "mean_retrieved_chars": 2394.0,
+        "retrieved_examples": {
+          "adapted": 0,
+          "repaired": 0,
+          "fallback": 0,
+          "original": 36
+        }
+      },
+      "repair": {
+        "tasks": 12,
+        "passed": 9,
+        "evaluated": 12,
+        "pass_rate": 0.75,
+        "mean_actual_input_tokens": 2475.0833333333335,
+        "mean_input_tokens_estimate": 1547.8,
+        "mean_retrieved_chars": 4669.8,
+        "retrieved_examples": {
+          "adapted": 0,
+          "repaired": 0,
+          "fallback": 0,
+          "original": 36
+        }
+      }
+    },
+    "by_composition": {
+      "crane": {
+        "tasks": 6,
+        "passed": 4,
+        "evaluated": 6,
+        "pass_rate": 0.6666666666666666,
+        "mean_actual_input_tokens": 1601.0,
+        "mean_input_tokens_estimate": 1011.7,
+        "mean_retrieved_chars": 3142.8,
+        "retrieved_examples": {
+          "adapted": 0,
+          "repaired": 0,
+          "fallback": 0,
+          "original": 18
+        }
+      },
+      "pipeline": {
+        "tasks": 6,
+        "passed": 0,
+        "evaluated": 6,
+        "pass_rate": 0.0,
+        "mean_actual_input_tokens": 2178.0,
+        "mean_input_tokens_estimate": 1365.8,
+        "mean_retrieved_chars": 4209.8,
+        "retrieved_examples": {
+          "adapted": 0,
+          "repaired": 0,
+          "fallback": 0,
+          "original": 18
+        }
+      },
+      "planetary": {
+        "tasks": 6,
+        "passed": 6,
+        "evaluated": 6,
+        "pass_rate": 1.0,
+        "mean_actual_input_tokens": 1517.5,
+        "mean_input_tokens_estimate": 957.8,
+        "mean_retrieved_chars": 2800.0,
+        "retrieved_examples": {
+          "adapted": 0,
+          "repaired": 0,
+          "fallback": 0,
+          "original": 18
+        }
+      },
+      "stepper": {
+        "tasks": 6,
+        "passed": 6,
+        "evaluated": 6,
+        "pass_rate": 1.0,
+        "mean_actual_input_tokens": 2001.3333333333333,
+        "mean_input_tokens_estimate": 1272.2,
+        "mean_retrieved_chars": 3974.8,
+        "retrieved_examples": {
+          "adapted": 0,
+          "repaired": 0,
+          "fallback": 0,
+          "original": 18
+        }
+      }
+    }
+  },
+  "E1": {
+    "tasks": 24,
+    "passed": 17,
+    "evaluated": 24,
+    "pass_rate": 0.7083333333333334,
+    "mean_actual_input_tokens": 4270.666666666667,
+    "mean_input_tokens_estimate": 3434.0,
+    "mean_retrieved_chars": 12660.3,
+    "retrieved_examples": {
+      "adapted": 47,
+      "repaired": 0,
+      "fallback": 25,
+      "original": 0
+    },
+    "by_task_type": {
+      "generate": {
+        "tasks": 12,
+        "passed": 8,
+        "evaluated": 12,
+        "pass_rate": 0.6666666666666666,
+        "mean_actual_input_tokens": 2875.4166666666665,
+        "mean_input_tokens_estimate": 2349.2,
+        "mean_retrieved_chars": 8766.4,
+        "retrieved_examples": {
+          "adapted": 15,
+          "repaired": 0,
+          "fallback": 21,
+          "original": 0
+        }
+      },
+      "repair": {
+        "tasks": 12,
+        "passed": 9,
+        "evaluated": 12,
+        "pass_rate": 0.75,
+        "mean_actual_input_tokens": 5665.916666666667,
+        "mean_input_tokens_estimate": 4518.8,
+        "mean_retrieved_chars": 16554.2,
+        "retrieved_examples": {
+          "adapted": 32,
+          "repaired": 0,
+          "fallback": 4,
+          "original": 0
+        }
+      }
+    },
+    "by_composition": {
+      "crane": {
+        "tasks": 6,
+        "passed": 6,
+        "evaluated": 6,
+        "pass_rate": 1.0,
+        "mean_actual_input_tokens": 4308.333333333333,
+        "mean_input_tokens_estimate": 3532.2,
+        "mean_retrieved_chars": 13225.2,
+        "retrieved_examples": {
+          "adapted": 13,
+          "repaired": 0,
+          "fallback": 5,
+          "original": 0
+        }
+      },
+      "pipeline": {
+        "tasks": 6,
+        "passed": 1,
+        "evaluated": 6,
+        "pass_rate": 0.16666666666666666,
+        "mean_actual_input_tokens": 4729.833333333333,
+        "mean_input_tokens_estimate": 3787.3,
+        "mean_retrieved_chars": 13897.0,
+        "retrieved_examples": {
+          "adapted": 13,
+          "repaired": 0,
+          "fallback": 5,
+          "original": 0
+        }
+      },
+      "planetary": {
+        "tasks": 6,
+        "passed": 5,
+        "evaluated": 6,
+        "pass_rate": 0.8333333333333334,
+        "mean_actual_input_tokens": 3724.5,
+        "mean_input_tokens_estimate": 2953.0,
+        "mean_retrieved_chars": 10780.0,
+        "retrieved_examples": {
+          "adapted": 9,
+          "repaired": 0,
+          "fallback": 9,
+          "original": 0
+        }
+      },
+      "stepper": {
+        "tasks": 6,
+        "passed": 5,
+        "evaluated": 6,
+        "pass_rate": 0.8333333333333334,
+        "mean_actual_input_tokens": 4320.0,
+        "mean_input_tokens_estimate": 3463.3,
+        "mean_retrieved_chars": 12739.2,
+        "retrieved_examples": {
+          "adapted": 12,
+          "repaired": 0,
+          "fallback": 6,
+          "original": 0
+        }
+      }
+    }
+  },
+  "E2": {
+    "tasks": 24,
+    "passed": 17,
+    "evaluated": 24,
+    "pass_rate": 0.7083333333333334,
+    "mean_actual_input_tokens": 2126.75,
+    "mean_input_tokens_estimate": 1450.4,
+    "mean_retrieved_chars": 4726.2,
+    "retrieved_examples": {
+      "adapted": 47,
+      "repaired": 0,
+      "fallback": 25,
+      "original": 0
+    },
+    "by_task_type": {
+      "generate": {
+        "tasks": 12,
+        "passed": 8,
+        "evaluated": 12,
+        "pass_rate": 0.6666666666666666,
+        "mean_actual_input_tokens": 1293.4166666666667,
+        "mean_input_tokens_estimate": 876.3,
+        "mean_retrieved_chars": 2875.9,
+        "retrieved_examples": {
+          "adapted": 11,
+          "repaired": 0,
+          "fallback": 25,
+          "original": 0
+        }
+      },
+      "repair": {
+        "tasks": 12,
+        "passed": 9,
+        "evaluated": 12,
+        "pass_rate": 0.75,
+        "mean_actual_input_tokens": 2960.0833333333335,
+        "mean_input_tokens_estimate": 2024.4,
+        "mean_retrieved_chars": 6576.5,
+        "retrieved_examples": {
+          "adapted": 36,
+          "repaired": 0,
+          "fallback": 0,
+          "original": 0
+        }
+      }
+    },
+    "by_composition": {
+      "crane": {
+        "tasks": 6,
+        "passed": 5,
+        "evaluated": 6,
+        "pass_rate": 0.8333333333333334,
+        "mean_actual_input_tokens": 1865.0,
+        "mean_input_tokens_estimate": 1289.8,
+        "mean_retrieved_chars": 4255.3,
+        "retrieved_examples": {
+          "adapted": 11,
+          "repaired": 0,
+          "fallback": 7,
+          "original": 0
+        }
+      },
+      "pipeline": {
+        "tasks": 6,
+        "passed": 0,
+        "evaluated": 6,
+        "pass_rate": 0.0,
+        "mean_actual_input_tokens": 2573.3333333333335,
+        "mean_input_tokens_estimate": 1742.5,
+        "mean_retrieved_chars": 5718.2,
+        "retrieved_examples": {
+          "adapted": 15,
+          "repaired": 0,
+          "fallback": 3,
+          "original": 0
+        }
+      },
+      "planetary": {
+        "tasks": 6,
+        "passed": 6,
+        "evaluated": 6,
+        "pass_rate": 1.0,
+        "mean_actual_input_tokens": 1755.5,
+        "mean_input_tokens_estimate": 1192.3,
+        "mean_retrieved_chars": 3738.0,
+        "retrieved_examples": {
+          "adapted": 9,
+          "repaired": 0,
+          "fallback": 9,
+          "original": 0
+        }
+      },
+      "stepper": {
+        "tasks": 6,
+        "passed": 6,
+        "evaluated": 6,
+        "pass_rate": 1.0,
+        "mean_actual_input_tokens": 2313.1666666666665,
+        "mean_input_tokens_estimate": 1576.8,
+        "mean_retrieved_chars": 5193.3,
+        "retrieved_examples": {
+          "adapted": 12,
+          "repaired": 0,
+          "fallback": 6,
+          "original": 0
+        }
+      }
+    }
+  },
+  "F": {
+    "tasks": 24,
+    "passed": 14,
+    "evaluated": 24,
+    "pass_rate": 0.5833333333333334,
+    "mean_actual_input_tokens": 2145.4583333333335,
+    "mean_input_tokens_estimate": 1457.5,
+    "mean_retrieved_chars": 4755.1,
+    "retrieved_examples": {
+      "adapted": 47,
+      "repaired": 25,
+      "fallback": 0,
+      "original": 0
+    },
+    "by_task_type": {
+      "generate": {
+        "tasks": 12,
+        "passed": 5,
+        "evaluated": 12,
+        "pass_rate": 0.4166666666666667,
+        "mean_actual_input_tokens": 1330.8333333333333,
+        "mean_input_tokens_estimate": 890.7,
+        "mean_retrieved_chars": 2933.7,
+        "retrieved_examples": {
+          "adapted": 11,
+          "repaired": 25,
+          "fallback": 0,
+          "original": 0
+        }
+      },
+      "repair": {
+        "tasks": 12,
+        "passed": 9,
+        "evaluated": 12,
+        "pass_rate": 0.75,
+        "mean_actual_input_tokens": 2960.0833333333335,
+        "mean_input_tokens_estimate": 2024.4,
+        "mean_retrieved_chars": 6576.5,
+        "retrieved_examples": {
+          "adapted": 36,
+          "repaired": 0,
+          "fallback": 0,
+          "original": 0
+        }
+      }
+    },
+    "by_composition": {
+      "crane": {
+        "tasks": 6,
+        "passed": 3,
+        "evaluated": 6,
+        "pass_rate": 0.5,
+        "mean_actual_input_tokens": 1890.3333333333333,
+        "mean_input_tokens_estimate": 1299.5,
+        "mean_retrieved_chars": 4294.3,
+        "retrieved_examples": {
+          "adapted": 11,
+          "repaired": 7,
+          "fallback": 0,
+          "original": 0
+        }
+      },
+      "pipeline": {
+        "tasks": 6,
+        "passed": 0,
+        "evaluated": 6,
+        "pass_rate": 0.0,
+        "mean_actual_input_tokens": 2578.3333333333335,
+        "mean_input_tokens_estimate": 1744.0,
+        "mean_retrieved_chars": 5724.2,
+        "retrieved_examples": {
+          "adapted": 15,
+          "repaired": 3,
+          "fallback": 0,
+          "original": 0
+        }
+      },
+      "planetary": {
+        "tasks": 6,
+        "passed": 5,
+        "evaluated": 6,
+        "pass_rate": 0.8333333333333334,
+        "mean_actual_input_tokens": 1789.5,
+        "mean_input_tokens_estimate": 1206.8,
+        "mean_retrieved_chars": 3796.5,
+        "retrieved_examples": {
+          "adapted": 9,
+          "repaired": 9,
+          "fallback": 0,
+          "original": 0
+        }
+      },
+      "stepper": {
+        "tasks": 6,
+        "passed": 6,
+        "evaluated": 6,
+        "pass_rate": 1.0,
+        "mean_actual_input_tokens": 2323.6666666666665,
+        "mean_input_tokens_estimate": 1579.8,
+        "mean_retrieved_chars": 5205.3,
+        "retrieved_examples": {
+          "adapted": 12,
+          "repaired": 6,
+          "fallback": 0,
+          "original": 0
+        }
+      }
+    }
+  },
+  "G": {
+    "tasks": 24,
+    "passed": 15,
+    "evaluated": 24,
+    "pass_rate": 0.625,
+    "mean_actual_input_tokens": 2145.4583333333335,
+    "mean_input_tokens_estimate": 1457.5,
+    "mean_retrieved_chars": 4755.1,
+    "retrieved_examples": {
+      "adapted": 47,
+      "repaired": 25,
+      "fallback": 0,
+      "original": 0
+    },
+    "by_task_type": {
+      "generate": {
+        "tasks": 12,
+        "passed": 6,
+        "evaluated": 12,
+        "pass_rate": 0.5,
+        "mean_actual_input_tokens": 1330.8333333333333,
+        "mean_input_tokens_estimate": 890.7,
+        "mean_retrieved_chars": 2933.7,
+        "retrieved_examples": {
+          "adapted": 11,
+          "repaired": 25,
+          "fallback": 0,
+          "original": 0
+        }
+      },
+      "repair": {
+        "tasks": 12,
+        "passed": 9,
+        "evaluated": 12,
+        "pass_rate": 0.75,
+        "mean_actual_input_tokens": 2960.0833333333335,
+        "mean_input_tokens_estimate": 2024.4,
+        "mean_retrieved_chars": 6576.5,
+        "retrieved_examples": {
+          "adapted": 36,
+          "repaired": 0,
+          "fallback": 0,
+          "original": 0
+        }
+      }
+    },
+    "by_composition": {
+      "crane": {
+        "tasks": 6,
+        "passed": 3,
+        "evaluated": 6,
+        "pass_rate": 0.5,
+        "mean_actual_input_tokens": 1890.3333333333333,
+        "mean_input_tokens_estimate": 1299.5,
+        "mean_retrieved_chars": 4294.3,
+        "retrieved_examples": {
+          "adapted": 11,
+          "repaired": 7,
+          "fallback": 0,
+          "original": 0
+        }
+      },
+      "pipeline": {
+        "tasks": 6,
+        "passed": 1,
+        "evaluated": 6,
+        "pass_rate": 0.16666666666666666,
+        "mean_actual_input_tokens": 2578.3333333333335,
+        "mean_input_tokens_estimate": 1744.0,
+        "mean_retrieved_chars": 5724.2,
+        "retrieved_examples": {
+          "adapted": 15,
+          "repaired": 3,
+          "fallback": 0,
+          "original": 0
+        }
+      },
+      "planetary": {
+        "tasks": 6,
+        "passed": 5,
+        "evaluated": 6,
+        "pass_rate": 0.8333333333333334,
+        "mean_actual_input_tokens": 1789.5,
+        "mean_input_tokens_estimate": 1206.8,
+        "mean_retrieved_chars": 3796.5,
+        "retrieved_examples": {
+          "adapted": 9,
+          "repaired": 9,
+          "fallback": 0,
+          "original": 0
+        }
+      },
+      "stepper": {
+        "tasks": 6,
+        "passed": 6,
+        "evaluated": 6,
+        "pass_rate": 1.0,
+        "mean_actual_input_tokens": 2323.6666666666665,
+        "mean_input_tokens_estimate": 1579.8,
+        "mean_retrieved_chars": 5205.3,
+        "retrieved_examples": {
+          "adapted": 12,
+          "repaired": 6,
+          "fallback": 0,
+          "original": 0
+        }
+      }
+    }
+  },
+  "retrieval_audit": {
+    "by_condition": {
+      "A": {
+        "retrieved_scene_ids": [
+          {
+            "task_id": "compound_planetary_0",
+            "scene_ids": []
+          },
+          {
+            "task_id": "compound_planetary_1",
+            "scene_ids": []
+          },
+          {
+            "task_id": "compound_planetary_2",
+            "scene_ids": []
+          },
+          {
+            "task_id": "compound_planetary_3",
+            "scene_ids": []
+          },
+          {
+            "task_id": "compound_planetary_4",
+            "scene_ids": []
+          },
+          {
+            "task_id": "compound_planetary_5",
+            "scene_ids": []
+          },
+          {
+            "task_id": "compound_stepper_0",
+            "scene_ids": []
+          },
+          {
+            "task_id": "compound_stepper_1",
+            "scene_ids": []
+          },
+          {
+            "task_id": "compound_stepper_2",
+            "scene_ids": []
+          },
+          {
+            "task_id": "compound_stepper_3",
+            "scene_ids": []
+          },
+          {
+            "task_id": "compound_stepper_4",
+            "scene_ids": []
+          },
+          {
+            "task_id": "compound_stepper_5",
+            "scene_ids": []
+          },
+          {
+            "task_id": "compound_crane_0",
+            "scene_ids": []
+          },
+          {
+            "task_id": "compound_crane_1",
+            "scene_ids": []
+          },
+          {
+            "task_id": "compound_crane_2",
+            "scene_ids": []
+          },
+          {
+            "task_id": "compound_crane_3",
+            "scene_ids": []
+          },
+          {
+            "task_id": "compound_crane_4",
+            "scene_ids": []
+          },
+          {
+            "task_id": "compound_crane_5",
+            "scene_ids": []
+          },
+          {
+            "task_id": "compound_pipeline_0",
+            "scene_ids": []
+          },
+          {
+            "task_id": "compound_pipeline_1",
+            "scene_ids": []
+          },
+          {
+            "task_id": "compound_pipeline_2",
+            "scene_ids": []
+          },
+          {
+            "task_id": "compound_pipeline_3",
+            "scene_ids": []
+          },
+          {
+            "task_id": "compound_pipeline_4",
+            "scene_ids": []
+          },
+          {
+            "task_id": "compound_pipeline_5",
+            "scene_ids": []
+          }
+        ],
+        "retrieved_source_counts": {
+          "procedural": 0,
+          "sagoge": 0,
+          "other": 0
+        },
+        "retrieved_source_fractions": {
+          "procedural": null,
+          "sagoge": null,
+          "other": null
+        }
+      },
+      "B": {
+        "retrieved_scene_ids": [
+          {
+            "task_id": "compound_planetary_0",
+            "scene_ids": [
+              "proc_rot_2",
+              "proc_orbit_2",
+              "proc_rot_1"
+            ]
+          },
+          {
+            "task_id": "compound_planetary_1",
+            "scene_ids": [
+              "proc_rot_2",
+              "proc_rot_1",
+              "proc_orbit_2"
+            ]
+          },
+          {
+            "task_id": "compound_planetary_2",
+            "scene_ids": [
+              "proc_rot_2",
+              "proc_orbit_2",
+              "proc_rot_1"
+            ]
+          },
+          {
+            "task_id": "compound_planetary_3",
+            "scene_ids": [
+              "proc_orbit_1_rep_incomplete_magnitude",
+              "proc_orbit_1_rep_wrong_direction",
+              "proc_orbit_2_rep_wrong_pivot"
+            ]
+          },
+          {
+            "task_id": "compound_planetary_4",
+            "scene_ids": [
+              "proc_orbit_1_rep_incomplete_magnitude",
+              "proc_orbit_1_rep_wrong_direction",
+              "proc_orbit_2_rep_wrong_pivot"
+            ]
+          },
+          {
+            "task_id": "compound_planetary_5",
+            "scene_ids": [
+              "proc_orbit_1_rep_incomplete_magnitude",
+              "proc_orbit_1_rep_wrong_direction",
+              "proc_orbit_2_rep_wrong_pivot"
+            ]
+          },
+          {
+            "task_id": "compound_stepper_0",
+            "scene_ids": [
+              "proc_stagger_2",
+              "proc_trans_1",
+              "proc_trans_2"
+            ]
+          },
+          {
+            "task_id": "compound_stepper_1",
+            "scene_ids": [
+              "proc_trans_1",
+              "proc_trans_2",
+              "proc_trans_1_rep_clipped_offscreen"
+            ]
+          },
+          {
+            "task_id": "compound_stepper_2",
+            "scene_ids": [
+              "proc_trans_1",
+              "proc_trans_2",
+              "proc_trans_1_rep_clipped_offscreen"
+            ]
+          },
+          {
+            "task_id": "compound_stepper_3",
+            "scene_ids": [
+              "proc_stagger_2_rep_stays_hidden",
+              "proc_stagger_1_rep_wrong_order",
+              "proc_stagger_1_rep_wrong_stagger_interval"
+            ]
+          },
+          {
+            "task_id": "compound_stepper_4",
+            "scene_ids": [
+              "proc_stagger_1_rep_wrong_order",
+              "proc_stagger_2_rep_stays_hidden",
+              "proc_stagger_1_rep_wrong_stagger_interval"
+            ]
+          },
+          {
+            "task_id": "compound_stepper_5",
+            "scene_ids": [
+              "proc_stagger_1_rep_wrong_order",
+              "proc_stagger_2_rep_stays_hidden",
+              "proc_stagger_1_rep_wrong_stagger_interval"
+            ]
+          },
+          {
+            "task_id": "compound_crane_0",
+            "scene_ids": [
+              "proc_rot_1",
+              "proc_trans_1",
+              "proc_rot_1_rep_wrong_pivot"
+            ]
+          },
+          {
+            "task_id": "compound_crane_1",
+            "scene_ids": [
+              "proc_rot_1",
+              "proc_trans_1",
+              "proc_rot_1_rep_wrong_pivot"
+            ]
+          },
+          {
+            "task_id": "compound_crane_2",
+            "scene_ids": [
+              "proc_rot_1",
+              "proc_trans_1",
+              "proc_rot_2"
+            ]
+          },
+          {
+            "task_id": "compound_crane_3",
+            "scene_ids": [
+              "proc_rot_1_rep_wrong_pivot",
+              "proc_trans_1_rep_clipped_offscreen",
+              "proc_seq_1_rep_sequence_overlap"
+            ]
+          },
+          {
+            "task_id": "compound_crane_4",
+            "scene_ids": [
+              "proc_rot_1_rep_wrong_pivot",
+              "proc_trans_1_rep_clipped_offscreen",
+              "proc_orbit_1_rep_incomplete_magnitude"
+            ]
+          },
+          {
+            "task_id": "compound_crane_5",
+            "scene_ids": [
+              "proc_rot_1_rep_wrong_pivot",
+              "proc_trans_1_rep_clipped_offscreen",
+              "proc_trans_2_rep_detour_path"
+            ]
+          },
+          {
+            "task_id": "compound_pipeline_0",
+            "scene_ids": [
+              "proc_trans_1",
+              "proc_seq_2_rep_wrong_direction",
+              "proc_stagger_1"
+            ]
+          },
+          {
+            "task_id": "compound_pipeline_1",
+            "scene_ids": [
+              "proc_trans_1_rep_wrong_direction",
+              "proc_trans_1",
+              "proc_seq_1"
+            ]
+          },
+          {
+            "task_id": "compound_pipeline_2",
+            "scene_ids": [
+              "proc_seq_2",
+              "proc_seq_2_rep_wrong_direction",
+              "proc_trans_1"
+            ]
+          },
+          {
+            "task_id": "compound_pipeline_3",
+            "scene_ids": [
+              "proc_stagger_1_rep_wrong_order",
+              "proc_stagger_2_rep_stays_hidden",
+              "proc_stagger_1_rep_wrong_stagger_interval"
+            ]
+          },
+          {
+            "task_id": "compound_pipeline_4",
+            "scene_ids": [
+              "proc_stagger_1_rep_wrong_order",
+              "proc_stagger_2_rep_stays_hidden",
+              "proc_stagger_1_rep_wrong_stagger_interval"
+            ]
+          },
+          {
+            "task_id": "compound_pipeline_5",
+            "scene_ids": [
+              "proc_stagger_1_rep_wrong_order",
+              "proc_stagger_2_rep_stays_hidden",
+              "proc_stagger_1_rep_wrong_stagger_interval"
+            ]
+          }
+        ],
+        "retrieved_source_counts": {
+          "procedural": 72,
+          "sagoge": 0,
+          "other": 0
+        },
+        "retrieved_source_fractions": {
+          "procedural": 1.0,
+          "sagoge": 0.0,
+          "other": 0.0
+        }
+      },
+      "E1": {
+        "retrieved_scene_ids": [
+          {
+            "task_id": "compound_planetary_0",
+            "scene_ids": [
+              "proc_rot_2",
+              "proc_orbit_2",
+              "proc_rot_1"
+            ]
+          },
+          {
+            "task_id": "compound_planetary_1",
+            "scene_ids": [
+              "proc_rot_2",
+              "proc_rot_1",
+              "proc_orbit_2"
+            ]
+          },
+          {
+            "task_id": "compound_planetary_2",
+            "scene_ids": [
+              "proc_rot_2",
+              "proc_orbit_2",
+              "proc_rot_1"
+            ]
+          },
+          {
+            "task_id": "compound_planetary_3",
+            "scene_ids": [
+              "proc_orbit_1_rep_incomplete_magnitude",
+              "proc_orbit_1_rep_wrong_direction",
+              "proc_orbit_2_rep_wrong_pivot"
+            ]
+          },
+          {
+            "task_id": "compound_planetary_4",
+            "scene_ids": [
+              "proc_orbit_1_rep_incomplete_magnitude",
+              "proc_orbit_1_rep_wrong_direction",
+              "proc_orbit_2_rep_wrong_pivot"
+            ]
+          },
+          {
+            "task_id": "compound_planetary_5",
+            "scene_ids": [
+              "proc_orbit_1_rep_incomplete_magnitude",
+              "proc_orbit_1_rep_wrong_direction",
+              "proc_orbit_2_rep_wrong_pivot"
+            ]
+          },
+          {
+            "task_id": "compound_stepper_0",
+            "scene_ids": [
+              "proc_stagger_2",
+              "proc_trans_1",
+              "proc_trans_2"
+            ]
+          },
+          {
+            "task_id": "compound_stepper_1",
+            "scene_ids": [
+              "proc_trans_1",
+              "proc_trans_2",
+              "proc_trans_1_rep_clipped_offscreen"
+            ]
+          },
+          {
+            "task_id": "compound_stepper_2",
+            "scene_ids": [
+              "proc_trans_1",
+              "proc_trans_2",
+              "proc_trans_1_rep_clipped_offscreen"
+            ]
+          },
+          {
+            "task_id": "compound_stepper_3",
+            "scene_ids": [
+              "proc_stagger_2_rep_stays_hidden",
+              "proc_stagger_1_rep_wrong_order",
+              "proc_stagger_1_rep_wrong_stagger_interval"
+            ]
+          },
+          {
+            "task_id": "compound_stepper_4",
+            "scene_ids": [
+              "proc_stagger_1_rep_wrong_order",
+              "proc_stagger_2_rep_stays_hidden",
+              "proc_stagger_1_rep_wrong_stagger_interval"
+            ]
+          },
+          {
+            "task_id": "compound_stepper_5",
+            "scene_ids": [
+              "proc_stagger_1_rep_wrong_order",
+              "proc_stagger_2_rep_stays_hidden",
+              "proc_stagger_1_rep_wrong_stagger_interval"
+            ]
+          },
+          {
+            "task_id": "compound_crane_0",
+            "scene_ids": [
+              "proc_rot_1",
+              "proc_trans_1",
+              "proc_rot_1_rep_wrong_pivot"
+            ]
+          },
+          {
+            "task_id": "compound_crane_1",
+            "scene_ids": [
+              "proc_rot_1",
+              "proc_trans_1",
+              "proc_rot_1_rep_wrong_pivot"
+            ]
+          },
+          {
+            "task_id": "compound_crane_2",
+            "scene_ids": [
+              "proc_rot_1",
+              "proc_trans_1",
+              "proc_rot_2"
+            ]
+          },
+          {
+            "task_id": "compound_crane_3",
+            "scene_ids": [
+              "proc_rot_1_rep_wrong_pivot",
+              "proc_trans_1_rep_clipped_offscreen",
+              "proc_seq_1_rep_sequence_overlap"
+            ]
+          },
+          {
+            "task_id": "compound_crane_4",
+            "scene_ids": [
+              "proc_rot_1_rep_wrong_pivot",
+              "proc_trans_1_rep_clipped_offscreen",
+              "proc_orbit_1_rep_incomplete_magnitude"
+            ]
+          },
+          {
+            "task_id": "compound_crane_5",
+            "scene_ids": [
+              "proc_rot_1_rep_wrong_pivot",
+              "proc_trans_1_rep_clipped_offscreen",
+              "proc_trans_2_rep_detour_path"
+            ]
+          },
+          {
+            "task_id": "compound_pipeline_0",
+            "scene_ids": [
+              "proc_trans_1",
+              "proc_seq_2_rep_wrong_direction",
+              "proc_stagger_1"
+            ]
+          },
+          {
+            "task_id": "compound_pipeline_1",
+            "scene_ids": [
+              "proc_trans_1_rep_wrong_direction",
+              "proc_trans_1",
+              "proc_seq_1"
+            ]
+          },
+          {
+            "task_id": "compound_pipeline_2",
+            "scene_ids": [
+              "proc_seq_2",
+              "proc_seq_2_rep_wrong_direction",
+              "proc_trans_1"
+            ]
+          },
+          {
+            "task_id": "compound_pipeline_3",
+            "scene_ids": [
+              "proc_stagger_1_rep_wrong_order",
+              "proc_stagger_2_rep_stays_hidden",
+              "proc_stagger_1_rep_wrong_stagger_interval"
+            ]
+          },
+          {
+            "task_id": "compound_pipeline_4",
+            "scene_ids": [
+              "proc_stagger_1_rep_wrong_order",
+              "proc_stagger_2_rep_stays_hidden",
+              "proc_stagger_1_rep_wrong_stagger_interval"
+            ]
+          },
+          {
+            "task_id": "compound_pipeline_5",
+            "scene_ids": [
+              "proc_stagger_1_rep_wrong_order",
+              "proc_stagger_2_rep_stays_hidden",
+              "proc_stagger_1_rep_wrong_stagger_interval"
+            ]
+          }
+        ],
+        "retrieved_source_counts": {
+          "procedural": 72,
+          "sagoge": 0,
+          "other": 0
+        },
+        "retrieved_source_fractions": {
+          "procedural": 1.0,
+          "sagoge": 0.0,
+          "other": 0.0
+        }
+      },
+      "E2": {
+        "retrieved_scene_ids": [
+          {
+            "task_id": "compound_planetary_0",
+            "scene_ids": [
+              "proc_rot_2",
+              "proc_orbit_2",
+              "proc_rot_1"
+            ]
+          },
+          {
+            "task_id": "compound_planetary_1",
+            "scene_ids": [
+              "proc_rot_2",
+              "proc_rot_1",
+              "proc_orbit_2"
+            ]
+          },
+          {
+            "task_id": "compound_planetary_2",
+            "scene_ids": [
+              "proc_rot_2",
+              "proc_orbit_2",
+              "proc_rot_1"
+            ]
+          },
+          {
+            "task_id": "compound_planetary_3",
+            "scene_ids": [
+              "proc_orbit_1_rep_incomplete_magnitude",
+              "proc_orbit_1_rep_wrong_direction",
+              "proc_orbit_2_rep_wrong_pivot"
+            ]
+          },
+          {
+            "task_id": "compound_planetary_4",
+            "scene_ids": [
+              "proc_orbit_1_rep_incomplete_magnitude",
+              "proc_orbit_1_rep_wrong_direction",
+              "proc_orbit_2_rep_wrong_pivot"
+            ]
+          },
+          {
+            "task_id": "compound_planetary_5",
+            "scene_ids": [
+              "proc_orbit_1_rep_incomplete_magnitude",
+              "proc_orbit_1_rep_wrong_direction",
+              "proc_orbit_2_rep_wrong_pivot"
+            ]
+          },
+          {
+            "task_id": "compound_stepper_0",
+            "scene_ids": [
+              "proc_stagger_2",
+              "proc_trans_1",
+              "proc_trans_2"
+            ]
+          },
+          {
+            "task_id": "compound_stepper_1",
+            "scene_ids": [
+              "proc_trans_1",
+              "proc_trans_2",
+              "proc_trans_1_rep_clipped_offscreen"
+            ]
+          },
+          {
+            "task_id": "compound_stepper_2",
+            "scene_ids": [
+              "proc_trans_1",
+              "proc_trans_2",
+              "proc_trans_1_rep_clipped_offscreen"
+            ]
+          },
+          {
+            "task_id": "compound_stepper_3",
+            "scene_ids": [
+              "proc_stagger_2_rep_stays_hidden",
+              "proc_stagger_1_rep_wrong_order",
+              "proc_stagger_1_rep_wrong_stagger_interval"
+            ]
+          },
+          {
+            "task_id": "compound_stepper_4",
+            "scene_ids": [
+              "proc_stagger_1_rep_wrong_order",
+              "proc_stagger_2_rep_stays_hidden",
+              "proc_stagger_1_rep_wrong_stagger_interval"
+            ]
+          },
+          {
+            "task_id": "compound_stepper_5",
+            "scene_ids": [
+              "proc_stagger_1_rep_wrong_order",
+              "proc_stagger_2_rep_stays_hidden",
+              "proc_stagger_1_rep_wrong_stagger_interval"
+            ]
+          },
+          {
+            "task_id": "compound_crane_0",
+            "scene_ids": [
+              "proc_rot_1",
+              "proc_trans_1",
+              "proc_rot_1_rep_wrong_pivot"
+            ]
+          },
+          {
+            "task_id": "compound_crane_1",
+            "scene_ids": [
+              "proc_rot_1",
+              "proc_trans_1",
+              "proc_rot_1_rep_wrong_pivot"
+            ]
+          },
+          {
+            "task_id": "compound_crane_2",
+            "scene_ids": [
+              "proc_rot_1",
+              "proc_trans_1",
+              "proc_rot_2"
+            ]
+          },
+          {
+            "task_id": "compound_crane_3",
+            "scene_ids": [
+              "proc_rot_1_rep_wrong_pivot",
+              "proc_trans_1_rep_clipped_offscreen",
+              "proc_seq_1_rep_sequence_overlap"
+            ]
+          },
+          {
+            "task_id": "compound_crane_4",
+            "scene_ids": [
+              "proc_rot_1_rep_wrong_pivot",
+              "proc_trans_1_rep_clipped_offscreen",
+              "proc_orbit_1_rep_incomplete_magnitude"
+            ]
+          },
+          {
+            "task_id": "compound_crane_5",
+            "scene_ids": [
+              "proc_rot_1_rep_wrong_pivot",
+              "proc_trans_1_rep_clipped_offscreen",
+              "proc_trans_2_rep_detour_path"
+            ]
+          },
+          {
+            "task_id": "compound_pipeline_0",
+            "scene_ids": [
+              "proc_trans_1",
+              "proc_seq_2_rep_wrong_direction",
+              "proc_stagger_1"
+            ]
+          },
+          {
+            "task_id": "compound_pipeline_1",
+            "scene_ids": [
+              "proc_trans_1_rep_wrong_direction",
+              "proc_trans_1",
+              "proc_seq_1"
+            ]
+          },
+          {
+            "task_id": "compound_pipeline_2",
+            "scene_ids": [
+              "proc_seq_2",
+              "proc_seq_2_rep_wrong_direction",
+              "proc_trans_1"
+            ]
+          },
+          {
+            "task_id": "compound_pipeline_3",
+            "scene_ids": [
+              "proc_stagger_1_rep_wrong_order",
+              "proc_stagger_2_rep_stays_hidden",
+              "proc_stagger_1_rep_wrong_stagger_interval"
+            ]
+          },
+          {
+            "task_id": "compound_pipeline_4",
+            "scene_ids": [
+              "proc_stagger_1_rep_wrong_order",
+              "proc_stagger_2_rep_stays_hidden",
+              "proc_stagger_1_rep_wrong_stagger_interval"
+            ]
+          },
+          {
+            "task_id": "compound_pipeline_5",
+            "scene_ids": [
+              "proc_stagger_1_rep_wrong_order",
+              "proc_stagger_2_rep_stays_hidden",
+              "proc_stagger_1_rep_wrong_stagger_interval"
+            ]
+          }
+        ],
+        "retrieved_source_counts": {
+          "procedural": 72,
+          "sagoge": 0,
+          "other": 0
+        },
+        "retrieved_source_fractions": {
+          "procedural": 1.0,
+          "sagoge": 0.0,
+          "other": 0.0
+        }
+      },
+      "F": {
+        "retrieved_scene_ids": [
+          {
+            "task_id": "compound_planetary_0",
+            "scene_ids": [
+              "proc_rot_2",
+              "proc_orbit_2",
+              "proc_rot_1"
+            ]
+          },
+          {
+            "task_id": "compound_planetary_1",
+            "scene_ids": [
+              "proc_rot_2",
+              "proc_rot_1",
+              "proc_orbit_2"
+            ]
+          },
+          {
+            "task_id": "compound_planetary_2",
+            "scene_ids": [
+              "proc_rot_2",
+              "proc_orbit_2",
+              "proc_rot_1"
+            ]
+          },
+          {
+            "task_id": "compound_planetary_3",
+            "scene_ids": [
+              "proc_orbit_1_rep_incomplete_magnitude",
+              "proc_orbit_1_rep_wrong_direction",
+              "proc_orbit_2_rep_wrong_pivot"
+            ]
+          },
+          {
+            "task_id": "compound_planetary_4",
+            "scene_ids": [
+              "proc_orbit_1_rep_incomplete_magnitude",
+              "proc_orbit_1_rep_wrong_direction",
+              "proc_orbit_2_rep_wrong_pivot"
+            ]
+          },
+          {
+            "task_id": "compound_planetary_5",
+            "scene_ids": [
+              "proc_orbit_1_rep_incomplete_magnitude",
+              "proc_orbit_1_rep_wrong_direction",
+              "proc_orbit_2_rep_wrong_pivot"
+            ]
+          },
+          {
+            "task_id": "compound_stepper_0",
+            "scene_ids": [
+              "proc_stagger_2",
+              "proc_trans_1",
+              "proc_trans_2"
+            ]
+          },
+          {
+            "task_id": "compound_stepper_1",
+            "scene_ids": [
+              "proc_trans_1",
+              "proc_trans_2",
+              "proc_trans_1_rep_clipped_offscreen"
+            ]
+          },
+          {
+            "task_id": "compound_stepper_2",
+            "scene_ids": [
+              "proc_trans_1",
+              "proc_trans_2",
+              "proc_trans_1_rep_clipped_offscreen"
+            ]
+          },
+          {
+            "task_id": "compound_stepper_3",
+            "scene_ids": [
+              "proc_stagger_2_rep_stays_hidden",
+              "proc_stagger_1_rep_wrong_order",
+              "proc_stagger_1_rep_wrong_stagger_interval"
+            ]
+          },
+          {
+            "task_id": "compound_stepper_4",
+            "scene_ids": [
+              "proc_stagger_1_rep_wrong_order",
+              "proc_stagger_2_rep_stays_hidden",
+              "proc_stagger_1_rep_wrong_stagger_interval"
+            ]
+          },
+          {
+            "task_id": "compound_stepper_5",
+            "scene_ids": [
+              "proc_stagger_1_rep_wrong_order",
+              "proc_stagger_2_rep_stays_hidden",
+              "proc_stagger_1_rep_wrong_stagger_interval"
+            ]
+          },
+          {
+            "task_id": "compound_crane_0",
+            "scene_ids": [
+              "proc_rot_1",
+              "proc_trans_1",
+              "proc_rot_1_rep_wrong_pivot"
+            ]
+          },
+          {
+            "task_id": "compound_crane_1",
+            "scene_ids": [
+              "proc_rot_1",
+              "proc_trans_1",
+              "proc_rot_1_rep_wrong_pivot"
+            ]
+          },
+          {
+            "task_id": "compound_crane_2",
+            "scene_ids": [
+              "proc_rot_1",
+              "proc_trans_1",
+              "proc_rot_2"
+            ]
+          },
+          {
+            "task_id": "compound_crane_3",
+            "scene_ids": [
+              "proc_rot_1_rep_wrong_pivot",
+              "proc_trans_1_rep_clipped_offscreen",
+              "proc_seq_1_rep_sequence_overlap"
+            ]
+          },
+          {
+            "task_id": "compound_crane_4",
+            "scene_ids": [
+              "proc_rot_1_rep_wrong_pivot",
+              "proc_trans_1_rep_clipped_offscreen",
+              "proc_orbit_1_rep_incomplete_magnitude"
+            ]
+          },
+          {
+            "task_id": "compound_crane_5",
+            "scene_ids": [
+              "proc_rot_1_rep_wrong_pivot",
+              "proc_trans_1_rep_clipped_offscreen",
+              "proc_trans_2_rep_detour_path"
+            ]
+          },
+          {
+            "task_id": "compound_pipeline_0",
+            "scene_ids": [
+              "proc_trans_1",
+              "proc_seq_2_rep_wrong_direction",
+              "proc_stagger_1"
+            ]
+          },
+          {
+            "task_id": "compound_pipeline_1",
+            "scene_ids": [
+              "proc_trans_1_rep_wrong_direction",
+              "proc_trans_1",
+              "proc_seq_1"
+            ]
+          },
+          {
+            "task_id": "compound_pipeline_2",
+            "scene_ids": [
+              "proc_seq_2",
+              "proc_seq_2_rep_wrong_direction",
+              "proc_trans_1"
+            ]
+          },
+          {
+            "task_id": "compound_pipeline_3",
+            "scene_ids": [
+              "proc_stagger_1_rep_wrong_order",
+              "proc_stagger_2_rep_stays_hidden",
+              "proc_stagger_1_rep_wrong_stagger_interval"
+            ]
+          },
+          {
+            "task_id": "compound_pipeline_4",
+            "scene_ids": [
+              "proc_stagger_1_rep_wrong_order",
+              "proc_stagger_2_rep_stays_hidden",
+              "proc_stagger_1_rep_wrong_stagger_interval"
+            ]
+          },
+          {
+            "task_id": "compound_pipeline_5",
+            "scene_ids": [
+              "proc_stagger_1_rep_wrong_order",
+              "proc_stagger_2_rep_stays_hidden",
+              "proc_stagger_1_rep_wrong_stagger_interval"
+            ]
+          }
+        ],
+        "retrieved_source_counts": {
+          "procedural": 72,
+          "sagoge": 0,
+          "other": 0
+        },
+        "retrieved_source_fractions": {
+          "procedural": 1.0,
+          "sagoge": 0.0,
+          "other": 0.0
+        }
+      },
+      "G": {
+        "retrieved_scene_ids": [
+          {
+            "task_id": "compound_planetary_0",
+            "scene_ids": [
+              "proc_rot_2",
+              "proc_orbit_2",
+              "proc_rot_1"
+            ]
+          },
+          {
+            "task_id": "compound_planetary_1",
+            "scene_ids": [
+              "proc_rot_2",
+              "proc_rot_1",
+              "proc_orbit_2"
+            ]
+          },
+          {
+            "task_id": "compound_planetary_2",
+            "scene_ids": [
+              "proc_rot_2",
+              "proc_orbit_2",
+              "proc_rot_1"
+            ]
+          },
+          {
+            "task_id": "compound_planetary_3",
+            "scene_ids": [
+              "proc_orbit_1_rep_incomplete_magnitude",
+              "proc_orbit_1_rep_wrong_direction",
+              "proc_orbit_2_rep_wrong_pivot"
+            ]
+          },
+          {
+            "task_id": "compound_planetary_4",
+            "scene_ids": [
+              "proc_orbit_1_rep_incomplete_magnitude",
+              "proc_orbit_1_rep_wrong_direction",
+              "proc_orbit_2_rep_wrong_pivot"
+            ]
+          },
+          {
+            "task_id": "compound_planetary_5",
+            "scene_ids": [
+              "proc_orbit_1_rep_incomplete_magnitude",
+              "proc_orbit_1_rep_wrong_direction",
+              "proc_orbit_2_rep_wrong_pivot"
+            ]
+          },
+          {
+            "task_id": "compound_stepper_0",
+            "scene_ids": [
+              "proc_stagger_2",
+              "proc_trans_1",
+              "proc_trans_2"
+            ]
+          },
+          {
+            "task_id": "compound_stepper_1",
+            "scene_ids": [
+              "proc_trans_1",
+              "proc_trans_2",
+              "proc_trans_1_rep_clipped_offscreen"
+            ]
+          },
+          {
+            "task_id": "compound_stepper_2",
+            "scene_ids": [
+              "proc_trans_1",
+              "proc_trans_2",
+              "proc_trans_1_rep_clipped_offscreen"
+            ]
+          },
+          {
+            "task_id": "compound_stepper_3",
+            "scene_ids": [
+              "proc_stagger_2_rep_stays_hidden",
+              "proc_stagger_1_rep_wrong_order",
+              "proc_stagger_1_rep_wrong_stagger_interval"
+            ]
+          },
+          {
+            "task_id": "compound_stepper_4",
+            "scene_ids": [
+              "proc_stagger_1_rep_wrong_order",
+              "proc_stagger_2_rep_stays_hidden",
+              "proc_stagger_1_rep_wrong_stagger_interval"
+            ]
+          },
+          {
+            "task_id": "compound_stepper_5",
+            "scene_ids": [
+              "proc_stagger_1_rep_wrong_order",
+              "proc_stagger_2_rep_stays_hidden",
+              "proc_stagger_1_rep_wrong_stagger_interval"
+            ]
+          },
+          {
+            "task_id": "compound_crane_0",
+            "scene_ids": [
+              "proc_rot_1",
+              "proc_trans_1",
+              "proc_rot_1_rep_wrong_pivot"
+            ]
+          },
+          {
+            "task_id": "compound_crane_1",
+            "scene_ids": [
+              "proc_rot_1",
+              "proc_trans_1",
+              "proc_rot_1_rep_wrong_pivot"
+            ]
+          },
+          {
+            "task_id": "compound_crane_2",
+            "scene_ids": [
+              "proc_rot_1",
+              "proc_trans_1",
+              "proc_rot_2"
+            ]
+          },
+          {
+            "task_id": "compound_crane_3",
+            "scene_ids": [
+              "proc_rot_1_rep_wrong_pivot",
+              "proc_trans_1_rep_clipped_offscreen",
+              "proc_seq_1_rep_sequence_overlap"
+            ]
+          },
+          {
+            "task_id": "compound_crane_4",
+            "scene_ids": [
+              "proc_rot_1_rep_wrong_pivot",
+              "proc_trans_1_rep_clipped_offscreen",
+              "proc_orbit_1_rep_incomplete_magnitude"
+            ]
+          },
+          {
+            "task_id": "compound_crane_5",
+            "scene_ids": [
+              "proc_rot_1_rep_wrong_pivot",
+              "proc_trans_1_rep_clipped_offscreen",
+              "proc_trans_2_rep_detour_path"
+            ]
+          },
+          {
+            "task_id": "compound_pipeline_0",
+            "scene_ids": [
+              "proc_trans_1",
+              "proc_seq_2_rep_wrong_direction",
+              "proc_stagger_1"
+            ]
+          },
+          {
+            "task_id": "compound_pipeline_1",
+            "scene_ids": [
+              "proc_trans_1_rep_wrong_direction",
+              "proc_trans_1",
+              "proc_seq_1"
+            ]
+          },
+          {
+            "task_id": "compound_pipeline_2",
+            "scene_ids": [
+              "proc_seq_2",
+              "proc_seq_2_rep_wrong_direction",
+              "proc_trans_1"
+            ]
+          },
+          {
+            "task_id": "compound_pipeline_3",
+            "scene_ids": [
+              "proc_stagger_1_rep_wrong_order",
+              "proc_stagger_2_rep_stays_hidden",
+              "proc_stagger_1_rep_wrong_stagger_interval"
+            ]
+          },
+          {
+            "task_id": "compound_pipeline_4",
+            "scene_ids": [
+              "proc_stagger_1_rep_wrong_order",
+              "proc_stagger_2_rep_stays_hidden",
+              "proc_stagger_1_rep_wrong_stagger_interval"
+            ]
+          },
+          {
+            "task_id": "compound_pipeline_5",
+            "scene_ids": [
+              "proc_stagger_1_rep_wrong_order",
+              "proc_stagger_2_rep_stays_hidden",
+              "proc_stagger_1_rep_wrong_stagger_interval"
+            ]
+          }
+        ],
+        "retrieved_source_counts": {
+          "procedural": 72,
+          "sagoge": 0,
+          "other": 0
+        },
+        "retrieved_source_fractions": {
+          "procedural": 1.0,
+          "sagoge": 0.0,
+          "other": 0.0
+        }
+      }
+    },
+    "content_comparisons": {
+      "E1_vs_E2": {
+        "shared_scene_ids": 21,
+        "different_content_scene_ids": 17,
+        "different_content_ids": [
+          "proc_orbit_1_rep_incomplete_magnitude",
+          "proc_orbit_1_rep_wrong_direction",
+          "proc_orbit_2_rep_wrong_pivot",
+          "proc_rot_1",
+          "proc_rot_1_rep_wrong_pivot",
+          "proc_seq_1",
+          "proc_seq_1_rep_sequence_overlap",
+          "proc_seq_2",
+          "proc_seq_2_rep_wrong_direction",
+          "proc_stagger_1",
+          "proc_stagger_1_rep_wrong_order",
+          "proc_stagger_1_rep_wrong_stagger_interval",
+          "proc_stagger_2",
+          "proc_stagger_2_rep_stays_hidden",
+          "proc_trans_1_rep_clipped_offscreen",
+          "proc_trans_1_rep_wrong_direction",
+          "proc_trans_2_rep_detour_path"
+        ],
+        "left_only_scene_ids": [],
+        "right_only_scene_ids": []
+      },
+      "E1_vs_F": {
+        "shared_scene_ids": 21,
+        "different_content_scene_ids": 21,
+        "different_content_ids": [
+          "proc_orbit_1_rep_incomplete_magnitude",
+          "proc_orbit_1_rep_wrong_direction",
+          "proc_orbit_2",
+          "proc_orbit_2_rep_wrong_pivot",
+          "proc_rot_1",
+          "proc_rot_1_rep_wrong_pivot",
+          "proc_rot_2",
+          "proc_seq_1",
+          "proc_seq_1_rep_sequence_overlap",
+          "proc_seq_2",
+          "proc_seq_2_rep_wrong_direction",
+          "proc_stagger_1",
+          "proc_stagger_1_rep_wrong_order",
+          "proc_stagger_1_rep_wrong_stagger_interval",
+          "proc_stagger_2",
+          "proc_stagger_2_rep_stays_hidden",
+          "proc_trans_1",
+          "proc_trans_1_rep_clipped_offscreen",
+          "proc_trans_1_rep_wrong_direction",
+          "proc_trans_2",
+          "proc_trans_2_rep_detour_path"
+        ],
+        "left_only_scene_ids": [],
+        "right_only_scene_ids": []
+      },
+      "E1_vs_G": {
+        "shared_scene_ids": 21,
+        "different_content_scene_ids": 21,
+        "different_content_ids": [
+          "proc_orbit_1_rep_incomplete_magnitude",
+          "proc_orbit_1_rep_wrong_direction",
+          "proc_orbit_2",
+          "proc_orbit_2_rep_wrong_pivot",
+          "proc_rot_1",
+          "proc_rot_1_rep_wrong_pivot",
+          "proc_rot_2",
+          "proc_seq_1",
+          "proc_seq_1_rep_sequence_overlap",
+          "proc_seq_2",
+          "proc_seq_2_rep_wrong_direction",
+          "proc_stagger_1",
+          "proc_stagger_1_rep_wrong_order",
+          "proc_stagger_1_rep_wrong_stagger_interval",
+          "proc_stagger_2",
+          "proc_stagger_2_rep_stays_hidden",
+          "proc_trans_1",
+          "proc_trans_1_rep_clipped_offscreen",
+          "proc_trans_1_rep_wrong_direction",
+          "proc_trans_2",
+          "proc_trans_2_rep_detour_path"
+        ],
+        "left_only_scene_ids": [],
+        "right_only_scene_ids": []
+      },
+      "E2_vs_F": {
+        "shared_scene_ids": 21,
+        "different_content_scene_ids": 5,
+        "different_content_ids": [
+          "proc_orbit_2",
+          "proc_rot_1",
+          "proc_rot_2",
+          "proc_trans_1",
+          "proc_trans_2"
+        ],
+        "left_only_scene_ids": [],
+        "right_only_scene_ids": []
+      },
+      "E2_vs_G": {
+        "shared_scene_ids": 21,
+        "different_content_scene_ids": 5,
+        "different_content_ids": [
+          "proc_orbit_2",
+          "proc_rot_1",
+          "proc_rot_2",
+          "proc_trans_1",
+          "proc_trans_2"
+        ],
+        "left_only_scene_ids": [],
+        "right_only_scene_ids": []
+      },
+      "F_vs_G": {
+        "shared_scene_ids": 21,
+        "different_content_scene_ids": 0,
+        "different_content_ids": [],
+        "left_only_scene_ids": [],
+        "right_only_scene_ids": []
+      }
+    }
+  }
+}
