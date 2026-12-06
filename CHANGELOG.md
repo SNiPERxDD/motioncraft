@@ -1,4 +1,5 @@
 # Changelog
+- 2026-12-06 20:40 IST - Added the use case, Adaption usage, released dataset, demo and team sections to the README; added file guides for data/ and eval/ and a web copy of the demo video; removed two dry-run leftovers from eval/. Files: README.md, data/README.md, eval/README.md, docs/demo.mp4, CHANGELOG.md.
 - 2026-12-06 19:05 IST - Prepared the repository for publication: replaced the internal handover with a short project log and trimmed the changelog and Tier-3 protocol to public descriptions. Files: HANDOVER.md, CHANGELOG.md, reports/tier3_protocol_v2.md.
 - 2026-12-06 18:45 IST - Improved gallery labels, timeline annotations, contrast, and mobile scrolling. Files: make_gallery.py, docs/index.html.
 - 2026-12-06 18:31 IST - Rebuilt the results gallery with a local builder and four raster evidence sheets. Files: make_gallery.py, docs/index.html, docs/frames/.
