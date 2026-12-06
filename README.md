@@ -4,7 +4,7 @@
 
 Training data that scores better is not necessarily more executable. MotionCraft renders every row of an SVG animation dataset in Chromium, checks that the right things move in the right way at the right time, and uses those checks to audit what a data-adaptation platform did to the rows, repair what it broke, and measure whether the result helps a model on unseen tasks. Negative and null results are reported alongside positive ones.
 
-Built for the Adaption Labs hackathon by SNiPERxDD (solo). Demo video (89 s): [`docs/demo.mp4`](docs/demo.mp4). Visual evidence: [`docs/index.html`](docs/index.html) (GitHub Pages gallery). Detailed reports: [`reports/`](reports/).
+Built for the Adaption Labs hackathon by SNiPERxDD (solo). Demo video (89 s): [`docs/demo.mp4`](docs/demo.mp4). Visual evidence: [live gallery](https://sniperxdd.github.io/motioncraft/) (source: [`docs/index.html`](docs/index.html)). Detailed reports: [`reports/`](reports/).
 
 ## Use case and who it is for
 
