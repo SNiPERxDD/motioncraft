@@ -1,5 +1,13 @@
 # MotionCraft
 
+[![Live gallery](https://img.shields.io/badge/live_gallery-press_play-1f3f8f?style=flat-square&logo=githubpages&logoColor=white)](https://sniperxdd.github.io/motioncraft/)
+[![Demo video](https://img.shields.io/badge/demo-89_s-a8321f?style=flat-square&logo=youtube&logoColor=white)](docs/demo.mp4)
+[![Dataset](https://img.shields.io/badge/dataset-116_rows,_all_play-2c6a3c?style=flat-square&logo=databricks&logoColor=white)](data/pool_f.jsonl)
+[![Licence](https://img.shields.io/badge/licence-Apache--2.0-555?style=flat-square)](LICENSE)
+[![Tests](https://img.shields.io/badge/tests-49_passing-2c6a3c?style=flat-square&logo=python&logoColor=white)](VALIDATION.md)
+[![Verified in Chromium](https://img.shields.io/badge/verified_in-Chromium-4285F4?style=flat-square&logo=googlechrome&logoColor=white)](VALIDATION.md)
+[![Built with Adaption](https://img.shields.io/badge/built_with-Adaption-1c1915?style=flat-square)](#how-we-used-adaption)
+
 **An executable data-quality and adaptation-auditing framework for SVG animation training data.**
 
 Training data that scores better is not necessarily more executable. MotionCraft renders every row of an SVG animation dataset in Chromium, checks that the right things move in the right way at the right time, and uses those checks to audit what a data-adaptation platform did to the rows, repair what it broke, and measure whether the result helps a model on unseen tasks. Negative and null results are reported alongside positive ones.
